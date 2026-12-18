@@ -36,6 +36,7 @@ body = body.replace('{{impacto}}', "'Anton', sans-serif")
 ASSETS = {
     '/_blob/3fac1a20f202c7533af34e988bcb716e': 'img/logo.png',
     '/_blob/d2bc2681019074552daf981fd9644e8c': 'img/logo-estudio.png',
+    '/_blob/f70abde48f647b853cbcbbd575dd3c3d': 'img/logo-1-de-infinitos.png',
     '/_blob/eb774575de99d72d416c721d36f6561f': 'img/elefante-oveja.webp',
     '/_blob/a28c6e5256bfbe8f8e5d1d52dd8d8af3': 'img/kate.webp',
     '/_blob/6b59a3e61e36962bec630d42246f9b2e': 'img/maria.webp',
@@ -123,9 +124,9 @@ html = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudio 1 de Infinitos · Kate Hoyos y María Santamarta</title>
+<title>1 de Infinitos · Kate Hoyos y María Santamarta</title>
 <meta name="description" content="Convierte lo que has vivido en un programa online o híbrido con tu sello. Edición fundadora: empezamos el 19 de enero de 2027.">
-<meta property="og:title" content="Eres un elefante disfrazado de oveja · Estudio 1 de Infinitos">
+<meta property="og:title" content="Eres un elefante disfrazado de oveja · 1 de Infinitos">
 <meta property="og:description" content="Convierte lo que has vivido en un programa online o híbrido con tu sello.">
 <meta property="og:image" content="https://1deinfinitos.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
