@@ -204,11 +204,11 @@ button{font:inherit;color:inherit}
 <div style="height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #C8441C; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase"><span>Parada {{ficha.num}} · {{ficha.titulo}}</span><span style="color: #3D5E66">{{ficha.semanas}}</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding-top: 16px">
 <div style="flex: 1 1 460px; min-width: 0">
-<p style="margin: 0; font-size: 20px; line-height: 32px"><template data-for="fichaSegs" data-as="g"><span style="font-weight: {{g.w}}">{{g.t}}</span></template></p>
+<p style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-size: clamp(28px, 3cqi, 36px); line-height: 1.15"><template data-for="fichaSegs" data-as="g"><span style="font-style: {{g.fs}}; color: {{g.c}}">{{g.t}}</span></template></p>
 </div>
 <div style="flex: 1 1 260px; min-width: 0; font-size: 19px; line-height: 32px">
 <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #A8350F">En tu mochila</div>
-<div style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.15">{{ficha.mochila}}</div>
+<div style="font-size: 19px; line-height: 1.5; margin-top: 4px">{{ficha.mochila}}</div>
 </div>
 </div>
 </div>
@@ -408,7 +408,7 @@ class Component extends DCLogic {
     const tarjeta = s.pago === 'tarjeta';
     return {
       impacto: this.props.impacto ?? "'Anton', sans-serif",
-      fichas, ficha: fichas[s.ficha], fichaSegs: F[s.ficha].texto.split('**').map((t, k) => ({ t, w: k % 2 ? '700' : '400' })),
+      fichas, ficha: fichas[s.ficha], fichaSegs: F[s.ficha].texto.split('**').map((t, k) => ({ t, w: k % 2 ? '700' : '400', fs: k % 2 ? 'italic' : 'normal', c: k % 2 ? '#C8441C' : 'inherit' })),
       despues: s.despues, antes: !s.despues,
       verAntes: () => this.setState({ despues: false }), verDespues: () => this.setState({ despues: true }),
       antesPressed: s.despues ? 'false' : 'true', despuesPressed: s.despues ? 'true' : 'false',
