@@ -17,7 +17,8 @@
 <style>
 body{margin:0;background:#FAF8F3}
 a{color:#0B3640}a:hover{color:#C8441C}
-.ficha{background-color:#FFFFFF;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#BADDF9 31px,#BADDF9 32px);background-position:0 72px}
+.renglon{position:relative;top:5px}
+.ficha{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#BADDF9 31px,#BADDF9 32px);background-size:100% 72px,100% 32px;background-repeat:no-repeat,repeat;background-position:0 0,0 72px}
 .cuaderno{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,rgba(11,54,64,.08) 39px,rgba(11,54,64,.08) 40px)}
 .cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:12px;background:#C8441C;color:#FFFFFF;text-decoration:none;font-family:'DM Mono',monospace;font-weight:500;font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:18px 28px;border-radius:999px;min-height:56px;box-sizing:border-box;transition:transform .2s,background .2s}
 @media (hover: hover){.cta:hover{background:#0B3640;color:#FAF8F3;transform:translateY(-2px)}}
@@ -201,14 +202,14 @@ button{font:inherit;color:inherit}
 </div>
 </div>
 <div class="ficha" style="border-radius: 8px; padding: 0 clamp(20px, 3cqi, 40px) 32px; box-shadow: 0 14px 34px rgba(11,54,64,.14)">
-<div style="height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #C8441C; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase"><span>Parada {{ficha.num}} · {{ficha.titulo}}</span><span style="color: #3D5E66">{{ficha.semanas}}</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding-top: 16px">
+<div style="height: 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #C8441C; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase"><span>Parada {{ficha.num}} · {{ficha.titulo}}</span><span style="color: #3D5E66">{{ficha.semanas}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 48px; padding-top: 32px">
 <div style="flex: 1 1 460px; min-width: 0">
-<p style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-size: clamp(28px, 3cqi, 36px); line-height: 1.15"><template data-for="fichaSegs" data-as="g"><span style="font-style: {{g.fs}}; color: {{g.c}}">{{g.t}}</span></template></p>
+<p class="renglon" style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(27px, 2.6cqi, 31px); line-height: 32px"><template data-for="fichaSegs" data-as="g"><span style="font-style: {{g.fs}}; color: {{g.c}}">{{g.t}}</span></template></p>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; font-size: 19px; line-height: 32px">
-<div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #A8350F; font-weight: 700; margin-top: 24px">En tu mochila</div>
-<div style="font-size: 19px; line-height: 1.5; margin-top: 4px">{{ficha.mochila}}</div>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 19px; line-height: 32px; padding-top: 32px">
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #A8350F; font-weight: 700; line-height: 32px" class="renglon">En tu mochila</div>
+<div class="renglon" style="font-size: 19px; line-height: 32px">{{ficha.mochila}}</div>
 </div>
 </div>
 </div>
