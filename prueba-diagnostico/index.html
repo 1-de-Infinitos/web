@@ -82,6 +82,8 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 .men article{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:start}
 .men img{width:130px;height:164px;object-fit:cover;border-radius:10px}.men p{font-size:17px;line-height:1.45;margin-top:8px}
 .ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,64px);padding-top:clamp(32px,4vw,44px);border-top:1px solid #ffffff40}.dir p{font-size:18px;margin-top:8px}.sec{width:100%;background:none;border:1.5px solid var(--cielo);color:var(--papel)}
+@media(hover:hover){.sec:hover{background:var(--cielo);color:var(--tinta)}}
 .precio{font:400 clamp(110px,18vw,190px)/.95 var(--display)}
 .fechas{border:0;padding:0;margin:0;display:grid;gap:12px}.fechas legend{padding:0 0 12px;font:400 30px/1.1 var(--serif)}
 .fechas label{display:flex;gap:14px;align-items:center;border:1.5px solid #7C9AA1;border-radius:14px;padding:16px;cursor:pointer;line-height:1.3}
@@ -98,7 +100,7 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 .cab{margin-top:18px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:34px}
 #q{padding:16px 16px 20px;border-radius:18px;box-shadow:0 7px 0 var(--teja)}#q h2{font-size:28px;margin-bottom:14px}
 .ops button{padding:11px 14px;min-height:52px;font-size:18px}
-.eco,.exp,.frn,.dos,.ej,.men,.ins{grid-template-columns:1fr}.tres{flex-direction:column;gap:12px;margin-top:28px}.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 18px 20px}.tres li::before{grid-row:1/4;font-size:36px;margin:0}.eco>div:first-child{padding-left:20px}
+.eco,.exp,.frn,.dir,.dos,.ej,.men,.ins{grid-template-columns:1fr}.tres{flex-direction:column;gap:12px;margin-top:28px}.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 18px 20px}.tres li::before{grid-row:1/4;font-size:36px;margin:0}.eco>div:first-child{padding-left:20px}
 .bl div{grid-template-columns:1fr}.men article{grid-template-columns:96px minmax(0,1fr)}.men img{width:96px;height:122px}
 .pares>div{grid-template-columns:1fr}.cta{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -128,7 +130,8 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 <form id="f"><fieldset class="fechas"><legend>¿Qué día vienes?</legend>
 <label><input type="radio" name="d" id="d16" value="16" checked><span><b>Sábado 16 de enero</b>10:00, hora de España</span></label>
 <label><input type="radio" name="d" id="d20" value="20"><span><b>Miércoles 20 de enero</b>18:30, hora de España</span></label></fieldset>
-<button class="cta">Quiero mi plaza</button><p class="msg" id="msg" role="status"></p></form></div></section>
+<button class="cta">Quiero mi plaza</button><p class="msg" id="msg" role="status"></p></form></div>
+<div class="w" id="directa"><div class="dir"><div><h3>¿Prefieres hablarlo con Kate?</h3><p>Un análisis gratuito de 30 minutos, sin pasar antes por el taller. Si Valor Único encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá.</p></div><div><button class="cta sec" id="kate">Quiero hablar con Kate</button><p class="msg" id="msgk" role="status"></p></div></div></div></section>
 <section class="hoja"><div class="w"><button class="lk" id="otra">Repetir el diagnóstico</button></div></section>
 </div>
 <script>
@@ -220,10 +223,11 @@ function fin(ir){
  const base=r===3||r===4;['creer','hoy','taller'].forEach(i=>$(i).hidden=base);$('creer').hidden=base||r===5;
  if(!base){$('pares').innerHTML=a[3].map(i=>`<div><h3>${Q[3].o[i]}</h3><p>${cree(i,ok)}</p></div>`).join('');$('ej').innerHTML=X.e.map(e=>`<li>${e}</li>`).join('');$('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('')}
  $('izq').innerHTML=base?'<h2><b>30 minutos</b> para mirarlo con Kate</h2><p style="margin-top:18px">Un análisis gratuito de tu programa: cómo está planteado, cómo lo cuentas y dónde se frena. Si nuestro programa, Valor Único, encaja contigo, Kate te lo propondrá al final. Si no encaja, te lo dirá.</p>':'<div class="precio">14 €</div><p>Dos horas en directo. El contenido es el mismo en las dos fechas: elige la que te venga mejor.</p>';
- document.querySelector('.fechas').hidden=base;$('f').querySelector('.cta').textContent=base?'Quiero mi análisis gratuito':'Quiero mi plaza';$('msg').textContent='Versión de prueba: todavía no se puede reservar.';
+ document.querySelector('.fechas').hidden=base;$('f').querySelector('.cta').textContent=base?'Quiero mi análisis gratuito':'Quiero mi plaza';$('msg').textContent='Versión de prueba: todavía no se puede reservar.';$('msgk').textContent='';$('directa').hidden=base;
  $('res').hidden=false;if(ir){$('rt').focus({preventScroll:true});$('res').scrollIntoView()}
 }
 $('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Es una prueba: '+($('taller').hidden?'todavía no se puede pedir hora con Kate.':'todavía no se puede reservar plaza ni pagar.')};
+$('kate').onclick=()=>{$('msgk').textContent='Es una prueba: todavía no se puede pedir hora con Kate.'};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
 const start=d=>{nuevo();if(d?.v===V){({a,at,txt,orden}=d)}at>N?fin():pinta()};
