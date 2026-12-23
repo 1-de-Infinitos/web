@@ -45,7 +45,7 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 .cta{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:56px;padding:16px 28px;border:0;border-radius:99px;background:var(--teja);color:#fff;font:500 16px/1.25 var(--mono);text-decoration:none;transition:background .2s}
 @media(hover:hover){.cta:hover{background:#A33412}}
 .lk{background:none;border:0;min-height:44px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
-.pie{max-width:860px;margin:28px auto 0;text-align:center;font-size:15px;line-height:1.45}
+.pie a{color:inherit;display:inline-block;padding:12px;text-underline-offset:4px}.pie{max-width:860px;margin:28px auto 0;text-align:center;font-size:15px;line-height:1.45}
 /* resultado */
 #res h2{max-width:14em}
 .ver h2{font-size:clamp(50px,8.6vw,112px);line-height:.94;max-width:none!important;outline:0}.ver h2 em{font-style:normal;color:var(--teja)}
@@ -111,6 +111,7 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 <div class="cab"><div class="txt"><h1><b>Un mes llenas la agenda.</b> Al siguiente no sabes si podrás seguir.</h1>
 <p>Crees que te falta marketing. Puede que se rompa antes. Diez preguntas y ves en qué paso.</p></div></div>
 <main id="q"></main>
+<p class="pie"><a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
 </div></div>
 
 <div id="res" hidden>
@@ -132,7 +133,7 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 <label><input type="radio" name="d" id="d20" value="20"><span><b>Miércoles 20 de enero</b>18:30, hora de España</span></label></fieldset>
 <button class="cta">Quiero mi plaza</button><p class="msg" id="msg" role="status"></p></form></div>
 <div class="w" id="directa"><div class="dir"><div><h3>¿Prefieres hablarlo con Kate?</h3><p>Un análisis gratuito de 30 minutos, sin pasar antes por el taller. Si Valor Único encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá.</p></div><div><button class="cta sec" id="kate">Quiero hablar con Kate</button><p class="msg" id="msgk" role="status"></p></div></div></div></section>
-<section class="hoja"><div class="w"><button class="lk" id="otra">Repetir el diagnóstico</button></div></section>
+<section class="hoja"><div class="w"><button class="lk" id="otra">Repetir el diagnóstico</button> <a class="lk" href="privacidad.html" target="_blank" rel="noopener" style="display:inline-block;color:inherit;margin-left:20px">Privacidad</a></div></section>
 </div>
 <script>
 {
