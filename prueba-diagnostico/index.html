@@ -129,7 +129,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .pares>div{grid-template-columns:1fr}.cta{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="aviso">Versión de prueba: no guarda respuestas ni cobra</div>
+<div class="aviso">Versión de prueba: guarda las respuestas, pero no cobra</div>
 <div class="hero"><div class="w">
 <header><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"></header>
 <div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu plan para ingresar <em>2.000 € al mes</em> <span>con tu negocio de terapia, coaching o formación</span></h1>
@@ -323,8 +323,21 @@ i===2&&ok[2]?'<strong>Es más fácil decir que sí</strong> cuando se ve de dón
 i===3&&ok[2]?'<strong>Buscar clientes lleva menos horas</strong> cuando se entiende a la primera qué ofreces.':
 i===6&&ok[1]?'<strong>Ya te eligen por algo que es tuyo</strong>. Escríbelo y tenlo delante cuando dudes.':CREE[i];
 let a=[],at=0,txt='',orden=[];
+/* registro anónimo en la hoja: el identificador es al azar, dura lo que la página abierta y no se guarda en el navegador */
+const HOJA='https://script.google.com/macros/s/AKfycbyx_qNa4JsGkwecagWDq14pX0mVvPxjBc8ACqR610HPheEKy2RFv9MtsuBtXDlVKrGj/exec',PRUEBA=true;
+let id='',turno=0,ultimo='',ev={},hecho='',frase='';
+const origen=()=>{const u=new URLSearchParams(location.search);let d='';try{d=document.referrer?new URL(document.referrer).hostname:''}catch{}return(u.get('de')||['utm_source','utm_campaign','utm_content'].map(k=>u.get(k)).filter(Boolean).join(' · ')||(d===location.hostname?'':d)||'Directo').slice(0,120)};
+function fila(){
+ const v=vis(),f={Origen:origen(),Prueba:PRUEBA?'Sí':'','Terminó':hecho?'Sí':'No','Se quedó en':hecho?'':at<N?Q[at].k:'Frase final'};
+ Q.forEach((q,i)=>{const x=v.includes(i)?a[i]:null;if(q.m)q.o.forEach((o,k)=>f['Le falta: '+o]=x?.includes(k)?'Sí':'');else f[q.k]=x==null?'':q.o[x]});
+ return{...f,'Frase abierta':frase,Resultado:hecho,'Le frena ofrecerse':hecho?(a[8]>0?'Sí':'No'):'',...ev}}
+function manda(){
+ if(!HOJA||!a.some(x=>x!=null))return;const f=fila(),j=JSON.stringify(f);if(j===ultimo)return;ultimo=j;
+ fetch(HOJA,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({id,turno:++turno,fila:f})}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')manda()});addEventListener('pagehide',manda);
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#taller"]'))ev['Pulsó ver el taller']='Sí'});
 const mezcla=n=>{const x=[...Array(n).keys()];for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-const nuevo=()=>{a=[];at=META;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.o.map((_,i)=>i))};
+const nuevo=()=>{id=([...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''));turno=0;ultimo=hecho=frase='';ev={};a=[];at=META;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.o.map((_,i)=>i))};
 function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><div class="meta"><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
 function pinta(foco){
  const c=$('q');$('tit').querySelector('em').textContent=eur(meta())+' € al mes';
@@ -338,7 +351,7 @@ function pinta(foco){
  if($('atras'))$('atras').onclick=()=>{at=ant(at);pinta(true)};
  if(foco){c.querySelector('h2').focus({preventScroll:true});const y=c.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)c.scrollIntoView({block:'start'})}
 }
-const copia=async()=>{let ok=true;try{await navigator.clipboard.writeText($('pr').textContent)}catch{ok=false;const g=getSelection();g.selectAllChildren($('pr'))}$('msgc').textContent=ok?'Copiado.':'Está seleccionado: cópialo con el menú o con Cmd + C.'};
+const copia=async()=>{ev['Copió el prompt']='Sí';let ok=true;try{await navigator.clipboard.writeText($('pr').textContent)}catch{ok=false;const g=getSelection();g.selectAllChildren($('pr'))}$('msgc').textContent=ok?'Copiado.':'Está seleccionado: cópialo con el menú o con Cmd + C.'};
 const px=i=>Math.max(0,+$(i).value||0);
 function cuenta(){
  const m=px('cm'),s=px('cs'),v=px('cv'),p=px('cp'),hay=m&&s&&v;$('nums').hidden=!hay;
@@ -353,19 +366,20 @@ function cuenta(){
 }
 ['cm','cs','cv','cp'].forEach(i=>$(i).oninput=cuenta);
 /* preguntas antes de la llamada: [pregunta, opciones, opciones que no pasan, por qué] */
-let caso={};
+let caso={};const KP=['Llamada: momento','Llamada: ha acompañado','Llamada: horas','Llamada: invertir'];
 const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y empezar ya','Quiero crearlo, pero más adelante','Estoy mirando opciones','Solo tengo una duda concreta'],[1,2,3],'La llamada es para quien quiere empezar ya. Si todavía lo estás pensando, en el taller ves cómo trabajamos.'],
 ['¿Has acompañado ya a alguien, aunque fuera gratis?',['Sí','Todavía no'],[1],'Para la llamada hace falta haber acompañado a alguien, porque el programa sale de ahí. En el taller defines a quién y con qué.'],
 ['Son doce semanas, desde el 2 de febrero. ¿Puedes reservarle unas horas cada semana?',['Sí','Tendría que organizarme, pero sí','Ahora mismo no'],[2],'Sin horas, el programa se queda a medias. El taller son dos horas y te llevas el borrador para cuando puedas.'],
 ['Si ves que encaja contigo, ¿puedes invertir en un programa?',['Sí','Sí, si puedo pagarlo a plazos','Ahora mismo no'],[2],'Si ahora no puedes invertir en un programa, el taller te da un primer paso por 14 €.']];
 function filtra(b){
  const qs=PRE.map((_,i)=>i).filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
+ PRE.forEach((_,i)=>{const k=qs.indexOf(i);ev[KP[i]]=k>=0&&k<n?PRE[i][1][b[k]]:''});ev['Llamada: resultado']=no!==undefined?'Al taller':n===qs.length?'Pasa':'Sin terminar';
  const volver=n?'<button class="lk" id="fatras">Volver</button>':'';
  if(no!==undefined)c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">Ahora te conviene más el taller</h3><p>${PRE[no][3]}</p><a class="cta" href="#taller">Ver el taller</a>`;
  else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div><h3 tabindex="-1">${q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Kate mira contigo tu resultado y te dice qué haría primero. Si Valor Único, nuestro programa, encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá. La llamada no tiene coste.</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir a Kate</button>`;
   $('mens').textContent=`Tu mensaje: «Hola, Kate. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero crear mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
-  $('wa').onclick=()=>{$('msgk').textContent='Es una prueba: todavía no se puede pedir hora con Kate.'}}
+  $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Es una prueba: todavía no se puede pedir hora con Kate.'}}
  if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
 }
@@ -393,9 +407,9 @@ function fin(ir){
  $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
  $('nx').textContent='dos formas de seguir';$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,t:(r===5?'estoy empezando':r===4?(freno?'me frena ofrecerme':'los cuatro pasos aguantan'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Versión de prueba: todavía no se puede reservar.';$('msgk').textContent='';
- $('res').hidden=false;if(ir){$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
+ hecho=X.t.replace(/<\/?b>/g,'');frase=txt;$('res').hidden=false;if(ir){manda();$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 }
-$('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Es una prueba: todavía no se puede reservar plaza ni pagar.'};
+$('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fecha elegida']=({16:'Sábado 16 de enero',20:'Miércoles 20 de enero'})[new FormData(e.target).get('d')]||'';manda();$('msg').textContent='Es una prueba: todavía no se puede reservar plaza ni pagar.'};
 $('kate').onclick=()=>{$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);filtra([])};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
