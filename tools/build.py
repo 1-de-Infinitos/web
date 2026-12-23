@@ -125,7 +125,7 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1 de Infinitos · Kate Hoyos y María Santamarta</title>
-<meta name="description" content="Convierte lo que has vivido en un programa online o híbrido con tu sello. Edición fundadora: empezamos el 19 de enero de 2027.">
+<meta name="description" content="Convierte lo que has vivido en un programa online o híbrido con tu sello. Edición fundadora: empezamos el 2 de febrero de 2027.">
 <meta property="og:title" content="Eres un elefante disfrazado de oveja · 1 de Infinitos">
 <meta property="og:description" content="Convierte lo que has vivido en un programa online o híbrido con tu sello.">
 <meta property="og:image" content="https://1deinfinitos.com/img/og.jpg">
