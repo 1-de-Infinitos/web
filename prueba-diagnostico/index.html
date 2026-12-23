@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light;--cielo:#BADDF9;--tinta:#0B3640;--teja:#C8441C;--papel:#FAF8F3;--suave:#3D5E66;--linea:#C9D8DC;
+:root{color-scheme:light;--cielo:#BADDF9;--tinta:#0B3640;--teja:#C8441C;--naranja:#FF8B5E;--papel:#FAF8F3;--suave:#3D5E66;--linea:#C9D8DC;
 --display:'Anton',Impact,sans-serif;--serif:'Instrument Serif',Georgia,serif;--texto:'Newsreader',Georgia,serif;--mono:'DM Mono',monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{background:var(--tinta);color:var(--papel);padding:20px 0 64px}
 .hero header img{height:26px;width:auto;filter:brightness(0) invert(1)}
 .cab{max-width:860px;margin:28px auto 0}
-.cab .txt{padding-bottom:30px}.cab h1{font-size:clamp(34px,4.6vw,56px);text-wrap:wrap;color:var(--cielo)}.cab h1 b{color:#fff;margin-bottom:6px}.cab .txt p{font-size:20px;line-height:1.4;margin-top:16px;max-width:30em}
+.cab .txt{padding-bottom:30px}.cab h1{font-size:clamp(38px,5.6vw,68px);text-wrap:balance;color:#fff}.cab h1 b{color:#fff;margin-bottom:6px}.cab .txt{text-align:center}.cab h1 em{color:var(--naranja);display:block}.cab h1 span{display:block;font-size:.56em;line-height:1.12;margin-top:.3em}.cab .txt .ey{font:500 14px/1 var(--mono);color:var(--cielo);margin:0 auto 18px}.cab .txt p{margin-inline:auto;font-size:20px;line-height:1.4;margin-top:16px;max-width:30em}
 #q{position:relative;color:var(--tinta);background:#fff;border:0;border-radius:22px;max-width:860px;margin:0 auto;padding:24px clamp(18px,4vw,44px) 28px;box-shadow:0 10px 0 var(--teja)}
 .barra{height:6px;border-radius:6px;background:#DDEBF3;overflow:hidden}.barra i{display:block;height:100%;background:var(--teja);transition:width .3s}
 .meta{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:14px var(--mono);color:var(--suave)}
@@ -45,31 +45,57 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 .cta{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:56px;padding:16px 28px;border:0;border-radius:99px;background:var(--teja);color:#fff;font:500 16px/1.25 var(--mono);text-decoration:none;transition:background .2s}
 @media(hover:hover){.cta:hover{background:#A33412}}
 .lk{background:none;border:0;min-height:44px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
-.pie a{color:inherit;display:inline-block;padding:12px;text-underline-offset:4px}.pie{max-width:860px;margin:28px auto 0;text-align:center;font-size:15px;line-height:1.45}
+.pie{background:var(--tinta);color:#B9CDD3;text-align:center;font-size:14px;line-height:1.4;padding:4px 20px 8px}.pie a{color:inherit;display:inline-block;padding:12px;text-underline-offset:4px}
+body:has(#res[hidden]){display:flex;flex-direction:column;min-height:100svh}body:has(#res[hidden]) .hero{flex:1}
 /* resultado */
-#res h2{max-width:14em}
+#res h2{max-width:14em}#res h2 b{color:var(--teja)}#res #rt b{color:inherit}#res .tinta h2 b{color:var(--naranja)}
 .ver h2{font-size:clamp(50px,8.6vw,112px);line-height:.94;max-width:none!important;outline:0}.ver h2 em{font-style:normal;color:var(--teja)}
 .ver h2 small{display:block;font-size:.46em;line-height:1.1;margin-top:.35em;color:var(--suave)}
 .exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);margin-top:clamp(32px,5vw,56px);align-items:start}
-#ag{font:italic 400 clamp(26px,3vw,34px)/1.32 var(--serif)}#ag span{background:var(--cielo);padding:.02em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#ag{text-wrap:balance;font:italic 400 clamp(26px,3vw,34px)/1.25 var(--serif);background:var(--cielo);border-radius:18px;padding:clamp(22px,3vw,34px)}
 #rl{font-size:22px;line-height:1.5}#rl strong{display:block;margin-top:14px;font-weight:500;color:#B03A15}#ag[hidden]+#rl{grid-column:1/-1;max-width:34em}
 .pasos{background:#DDEEFB}
-.tres{list-style:none;padding:0;display:flex;gap:14px;margin-top:40px;counter-reset:p}
-.tres li{flex:1;background:#fff;border-radius:18px;padding:22px 20px 26px;counter-increment:p}
-.tres li::before{content:counter(p);display:block;font:400 44px/1 var(--display);color:var(--tinta);margin-bottom:22px}
-.tres small{display:table;justify-self:start;font:500 13px/1 var(--mono);padding:7px 10px;border-radius:99px;background:#DDEEFB;margin-bottom:14px}
-.tres .no::before{color:var(--teja)}.tres .no small{background:#FBE4DB;color:#9C3010}
-.tres .pr{flex:1.5;background:var(--teja);color:#fff}.tres .pr::before{color:#fff}.tres .pr small{background:#fff;color:#9C3010}
-.tres .pr h3{font-size:44px}.tres p{font-size:17px;line-height:1.4;margin-top:8px}.tres .pr p{font-size:20px}
-#freno{background:#FBE6DD}.frn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(24px,5vw,64px);align-items:center}
-.frn small{display:block;font:500 15px/1 var(--mono);color:#9C3010;margin-bottom:14px}#frt{font:400 clamp(25px,2.7vw,32px)/1.25 var(--serif)}
+.ruta{list-style:none;padding:0;margin-top:44px;max-width:820px}
+.ruta li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;padding-bottom:34px}
+.ruta li::before{content:"";position:absolute;left:26px;top:28px;bottom:-28px;border-left:4px dotted #7FA3B5}.ruta li:last-child{padding-bottom:0}.ruta li:last-child::before{display:none}
+.ruta .ya::before{border-left:4px solid var(--tinta)}
+.ruta i{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #7FA3B5;font:400 24px/1 var(--display)}
+.ruta .ya i{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.ruta .aqui i,.ruta .goal i{background:var(--teja);border-color:var(--teja);color:#fff}.ruta .aqui i{box-shadow:0 0 0 7px #C8441C33}.ruta .aqui i:empty::after,.ruta .goal i::after{content:"";width:16px;height:16px;border-radius:50%;background:#fff}
+.ruta .goal i{background:var(--tinta);border-color:var(--tinta)}.ruta .goal i::after{background:var(--naranja)}
+.ruta small{display:block;font:500 14px/1.3 var(--mono);color:var(--suave);margin:4px 0 6px}.ruta p{max-width:32em;margin-top:6px;line-height:1.42}
+.ruta .hoydia{color:#9C3010}
+.ruta .aqui>div{background:var(--teja);color:#fff;border-radius:18px;padding:22px 24px 26px}.ruta .aqui small{color:#fff;margin-top:0}.ruta .aqui h3{font-size:46px}.ruta .aqui p{font-size:21px}
+.ruta .goal h3{font:400 clamp(34px,5vw,52px)/1.05 var(--display);text-transform:uppercase}
+.col{max-width:900px}.lead{margin-top:18px;font-size:22px;line-height:1.4;max-width:32em}
+.pb{background:#fff;border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:28px}.lead+div .pb:first-child{margin-top:36px}
+.pb .no{display:block;font:500 15px/1.3 var(--mono);color:#B03A15;margin-bottom:12px}
+.pb>h3{font:400 clamp(32px,4.4vw,46px)/1.05 var(--serif)}.sym{margin-top:12px;font-size:20px;line-height:1.4;color:var(--suave)}.sym b{font-weight:500;color:var(--tinta)}
+.mt{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin:26px 0}.mt>div{border-radius:16px;padding:20px 22px 24px}.mt small,.fx small,.pr-h small{display:block;font:500 14px/1.3 var(--mono);margin-bottom:10px}
+.mt .my{border:1.5px dashed #7FA3B5;background:var(--papel)}.mt .my small{color:var(--suave)}.mt .my p{font:italic 400 25px/1.25 var(--serif);color:var(--suave);text-decoration:line-through;text-decoration-color:var(--teja);text-decoration-thickness:1.5px}
+.mt .tr{background:var(--tinta);color:#fff}.mt .tr small{color:var(--naranja)}.mt .tr p{font-size:20px;line-height:1.42}
+.fx small{color:#B03A15}.fx ol{margin:0;padding-left:1.35em;display:grid;gap:10px;font-size:20px;line-height:1.4}.fx li::marker{font-family:var(--display);color:var(--teja)}
+.prompt{margin-top:30px;border:2px solid var(--tinta);border-radius:16px;overflow:hidden}.pr-h{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;padding:14px 18px;background:#DDEEFB}.pr-h small{margin:0}.pr-h .cta{min-height:46px;padding:10px 20px;font-size:15px}
+.prompt pre{margin:0;white-space:pre-wrap;font:15px/1.55 var(--mono);padding:20px;max-height:330px;overflow:auto}.prompt>p{padding:12px 18px;border-top:1.5px solid var(--linea);font-size:16px;line-height:1.4;color:var(--suave)}
+.cta2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px clamp(24px,5vw,64px);margin-top:40px}
+.campos{display:grid;gap:18px;align-content:start}.campos label{display:grid;gap:8px}
+input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);background:#fff;border:1.5px solid var(--suave);border-radius:12px;padding:10px 12px;appearance:textfield;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button{display:none}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.nums div{line-height:1.25;border-radius:18px;padding:20px 18px;background:var(--tinta);color:#fff}.nums b{display:block;font:400 clamp(48px,6vw,78px)/1 var(--display);margin-bottom:8px}.nums div:nth-child(2){background:var(--cielo);color:var(--tinta)}.nums div:nth-child(3){background:var(--naranja);color:var(--tinta)}
+.aler{background:#DDEEFB;border-radius:16px;padding:18px 20px;font-size:20px;line-height:1.4}.aler.no{background:var(--teja);color:#fff}
+.alt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(24px,5vw,64px);align-items:center;margin-top:36px;background:var(--tinta);color:#fff;border-radius:22px;padding:clamp(24px,4vw,44px)}.alt label{font:400 clamp(34px,4.4vw,50px)/1.15 var(--serif)}.alt label b{font:400 1em/1 var(--display);text-transform:uppercase;color:var(--naranja)}.alt label span{white-space:nowrap}.alt input{font-size:36px;margin-top:10px}.alt p{font-size:21px;line-height:1.42}
+#res strong{font-weight:700}.men strong,.bl strong{color:inherit}
+.letra{margin-top:26px;font-size:16px;color:var(--suave)}
+.vias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:40px}.vias article{display:flex;flex-direction:column;align-items:flex-start;border-radius:22px;padding:clamp(24px,3vw,36px);background:var(--tinta);color:var(--papel);max-width:640px}.vias small{color:var(--cielo)}.vias article>strong{font:400 clamp(60px,8vw,92px)/1 var(--display);margin-bottom:18px}.vias p{margin:12px 0 24px}.vias .cta{margin-top:auto;width:100%}.vias .msg{margin:12px 0 0}
+.vias small{display:block;font:500 14px/1.3 var(--mono);margin-bottom:14px}#v2{background:var(--naranja);color:var(--tinta)}#v2 small{color:var(--tinta)}#v2 .cta{background:var(--tinta)}
+#filtro{margin-top:20px;background:#fff;border:2px solid var(--tinta);border-radius:22px;padding:clamp(20px,3.4vw,40px);scroll-margin-top:16px}#filtro h3{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin-bottom:18px;outline:0}#filtro .paso{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:14px var(--mono);color:var(--suave)}#filtro p{max-width:34em}#filtro .cta{margin-top:20px}#filtro .mens{margin-top:18px;padding:16px 18px;border-radius:14px;background:#DDEEFB}
+#freno,.rosa,#freno[hidden]+#creer{background:#FBE6DD}.frn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(24px,5vw,64px);align-items:center}
+.frn small{display:block;font:500 15px/1 var(--mono);margin-bottom:14px}#frt{font:400 clamp(25px,2.7vw,32px)/1.25 var(--serif)}
 .nota{margin-top:20px;padding-top:16px;border-top:1.5px solid #E3B7A5}
 .eco{display:grid;grid-template-columns:1fr 1fr}
-.eco>div{padding:clamp(44px,6vw,80px) clamp(20px,4vw,64px);background:var(--cielo)}.eco>div:first-child{background:var(--papel);padding-left:max(20px,calc(50vw - 520px))}
+.eco>div{padding:clamp(44px,6vw,80px) clamp(20px,4vw,64px);background:var(--cielo)}.eco>div:first-child{background:var(--tinta);color:var(--papel);padding-left:max(20px,calc(50vw - 520px))}
 .eco p{font:500 15px/1.45 var(--mono);max-width:24em;margin-bottom:20px}
 .eco blockquote{margin:0;max-width:12em;font:italic 400 clamp(32px,3.9vw,50px)/1.06 var(--serif)}
-#creer[hidden]+#hoy{background:var(--tinta);color:var(--papel)}#creer[hidden]+#hoy li::marker{color:var(--cielo)}
-#hon{max-width:26em;margin-top:22px;font:italic 400 clamp(24px,2.6vw,30px)/1.25 var(--serif);color:#B03A15}
+#hon{max-width:26em;margin-top:22px;font:italic 400 clamp(24px,2.6vw,30px)/1.25 var(--serif)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);margin-top:36px}
 .dos p{margin-top:10px}.dos div+div h3{color:#FFC2AC}
 .ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
@@ -77,13 +103,12 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 /* taller */
 .bl{display:grid;gap:0;margin-top:32px;border-top:1.5px solid var(--tinta)}
 .bl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 32px;padding:20px 0;border-bottom:1.5px solid var(--tinta)}
-.bl .tuyo h3::after{content:attr(data-l);display:table;margin-top:8px;background:var(--teja);color:#fff;font:500 14px/1 var(--mono);padding:7px 10px;border-radius:99px}
+.bl h3{font:400 30px/1.1 var(--display);text-transform:uppercase}.bl .tuyo h3::after{content:attr(data-l);display:table;text-transform:none;margin-top:8px;background:var(--teja);color:#fff;font:500 14px/1 var(--mono);padding:7px 10px;border-radius:99px}
+.voces{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}.voces blockquote{margin:0;background:#DDEEFB;border-radius:22px;padding:clamp(24px,3.4vw,38px);font:italic 400 28px/1.25 var(--serif)}.voces cite{display:block;margin-top:12px;font:500 14px/1.3 var(--mono);color:var(--suave)}
 .men{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .men article{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:start}
 .men img{width:130px;height:164px;object-fit:cover;border-radius:10px}.men p{font-size:17px;line-height:1.45;margin-top:8px}
 .ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,64px);padding-top:clamp(32px,4vw,44px);border-top:1px solid #ffffff40}.dir p{font-size:18px;margin-top:8px}.sec{width:100%;background:none;border:1.5px solid var(--cielo);color:var(--papel)}
-@media(hover:hover){.sec:hover{background:var(--cielo);color:var(--tinta)}}
 .precio{font:400 clamp(110px,18vw,190px)/.95 var(--display)}
 .fechas{border:0;padding:0;margin:0;display:grid;gap:12px}.fechas legend{padding:0 0 12px;font:400 30px/1.1 var(--serif)}
 .fechas label{display:flex;gap:14px;align-items:center;border:1.5px solid #7C9AA1;border-radius:14px;padding:16px;cursor:pointer;line-height:1.3}
@@ -94,13 +119,12 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 .hoja summary{cursor:pointer;min-height:44px;font:500 15px/1.5 var(--mono)}
 .hoja dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin:12px 0 0}.hoja dt,.hoja dd{margin:0;padding:8px 12px 8px 0;border-top:1px solid var(--linea)}.hoja dt{color:var(--suave)}
 .pista{margin:-10px 0 14px;font-size:17px;color:var(--suave)}.varias button::before{border-radius:6px!important}.ops button:disabled{opacity:.5;cursor:default}.cta:disabled{opacity:.45;cursor:default}
-@media(min-width:721px) and (max-width:960px){.tres{flex-wrap:wrap}.tres li{flex:1 1 40%}.tres .pr{flex:1 1 100%}}
 @media(max-width:720px){
 .hero{padding-top:16px}.hero header img{height:21px}
-.cab{margin-top:18px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:34px}
+.cab{margin-top:18px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:38px}.cab .txt .ey{font-size:13px;margin-bottom:12px}
 #q{padding:16px 16px 20px;border-radius:18px;box-shadow:0 7px 0 var(--teja)}#q h2{font-size:28px;margin-bottom:14px}
 .ops button{padding:11px 14px;min-height:52px;font-size:18px}
-.eco,.exp,.frn,.dir,.dos,.ej,.men,.ins{grid-template-columns:1fr}.tres{flex-direction:column;gap:12px;margin-top:28px}.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 18px 20px}.tres li::before{grid-row:1/4;font-size:36px;margin:0}.eco>div:first-child{padding-left:20px}
+.eco,.exp,.frn,.dos,.ej,.men,.voces,.ins,.cta2,.alt,.mt{grid-template-columns:1fr}.pb{padding:24px 18px}.mt>div{padding:16px 18px 20px}.pr-h .cta{width:100%}.ruta{margin-top:30px}.ruta li{grid-template-columns:40px minmax(0,1fr);gap:14px;padding-bottom:26px}.ruta li::before{left:18px;top:20px;bottom:-20px}.ruta i{width:40px;height:40px;font-size:18px}.ruta .aqui>div{padding:18px 18px 20px}.ruta .aqui p{font-size:19px}.nums{gap:8px;font-size:15px}.nums div{padding:14px 11px}.nums b{font-size:44px}.eco>div:first-child{padding-left:20px}
 .bl div{grid-template-columns:1fr}.men article{grid-template-columns:96px minmax(0,1fr)}.men img{width:96px;height:122px}
 .pares>div{grid-template-columns:1fr}.cta{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -108,33 +132,44 @@ textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--p
 <div class="aviso">Versión de prueba: no guarda respuestas ni cobra</div>
 <div class="hero"><div class="w">
 <header><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"></header>
-<div class="cab"><div class="txt"><h1><b>Un mes llenas la agenda.</b> Al siguiente no sabes si podrás seguir.</h1>
-<p>Crees que te falta marketing. Puede que se rompa antes. Diez preguntas y ves en qué paso.</p></div></div>
+<div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu plan para ingresar <em>2.000 € al mes</em> <span>con tu negocio de terapia, coaching o formación</span></h1>
+<p>Contesta once preguntas. Verás en qué punto del camino estás, dónde se rompe y qué toca después.</p></div></div>
 <main id="q"></main>
-<p class="pie"><a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
 </div></div>
 
 <div id="res" hidden>
 <section class="band ver"><div class="w"><h2 id="rt" tabindex="-1"></h2><div class="exp"><p id="ag"><span></span></p><p id="rl"></p></div></div></section>
-<section class="band pasos" id="pasos"><div class="w"><h2>Tu negocio, <b>paso a paso</b></h2><ol class="tres" id="tres"></ol></div></section>
+<section class="band pasos" id="pasos"><div class="w"><h2>Tu camino a los <b id="mt"></b></h2><ol class="ruta" id="ruta"></ol></div></section>
 <section class="band" id="freno" hidden><div class="w frn"><h2><small>El freno</small><b>Ofrecerte</b></h2><div><p id="frt"></p><p class="nota">El taller no trabaja esta parte. Valor Único, nuestro programa, sí.</p></div></div></section>
+<section class="band cielo" id="creer"><div class="w col"><h2><b>Lo que sueles oír</b> y lo que pasa de verdad</h2><p class="lead">Tres problemas y cómo empezar a arreglarlos. <strong>El primero es el que te toca ahora</strong>.</p><div id="mitos"></div></div></section>
+<section class="band" id="cuenta"><div class="w"><h2><b>Haz la cuenta</b> con tus números</h2><div class="cta2"><div class="campos">
+<label>Quiero ingresar al mes <span><input id="cm" type="number" inputmode="numeric" min="1"> €</span></label>
+<label>Cobro por sesión <span><input id="cs" type="number" inputmode="numeric" min="1"> €</span></label>
+<label>Cada persona suele venir <span><input id="cv" type="number" inputmode="numeric" min="1"> sesiones</span></label></div>
+<div class="sale" aria-live="polite"><div class="nums" id="nums"></div><p class="aler" id="aler"></p></div></div>
+<div class="alt"><label>¿Y con <b>un programa</b> de <span><input id="cp" type="number" inputmode="numeric" min="1"> €?</span></label><p id="altp"></p></div>
+<p class="letra">Es una cuenta con tus números, no una promesa de ingresos. No incluye impuestos ni gastos.</p></div></section>
 <section class="eco"><div><p>Si los próximos tres meses son como los últimos</p><blockquote id="miedo"></blockquote></div><div><p>Lo más valioso para ti si entraran clientes todos los meses</p><blockquote id="deseo"></blockquote></div></section>
-<section class="band tinta" id="creer"><div class="w"><h2><b>Lo que crees que te falta</b> y lo que hay debajo</h2><div class="pares" id="pares"></div></div></section>
-<section class="band cielo" id="hoy"><div class="w ej"><h2><b>Para hoy,</b> <span id="hoyt">sin esperar al taller</span></h2><ol id="ej"></ol></div></section>
-<section class="band" id="taller"><div class="w"><h2><b>El taller:</b> dos horas para escribirlo</h2><p id="hon"></p><p style="max-width:36em;margin-top:18px">En directo y en grupo, con Kate y María. No vienes a tomar apuntes: escribes, lo lees en voz alta y lo corriges.</p>
+<section class="band" id="next"><div class="w"><h2>Tu siguiente paso: <b id="nx"></b></h2><div class="vias">
+<article id="v1"><small>Quiero conocer más</small><strong>14 €</strong><h3>Taller en directo</h3><p>Me interesa y quiero ver cómo trabajáis antes de decidir nada. En dos horas <strong>salgo con el primer borrador de mi programa</strong>.</p><a class="cta" href="#taller">Ver el taller</a></article>
+<article id="v2"><small>Ya lo tengo claro</small><strong>30 min</strong><h3>Llamada de claridad</h3><p>Quiero crear mi programa, llegar a <span id="v2m"></span> y <strong>saber qué paso tengo que mejorar primero</strong>.</p><button class="cta" id="kate" aria-expanded="false" aria-controls="filtro">Ver si es para mí</button></article></div>
+<div id="filtro" hidden><div id="fil"></div><p class="msg" id="msgk" role="status"></p></div></div></section>
+<section class="band rosa" id="taller"><div class="w"><h2><b>El taller:</b> dos horas para escribirlo</h2><p id="hon"></p><p style="max-width:36em;margin-top:18px">En directo y en grupo, con Kate y María. No vienes a tomar apuntes: <strong>escribes, lo lees en voz alta y lo corriges</strong>.</p>
 <div class="bl" id="bl"></div>
-<p style="max-width:36em;margin-top:24px">Sales con el primer borrador de tu programa: a quién acompañas, de dónde parte, a dónde llega y los tres pilares del camino.</p></div></section>
+<p style="max-width:36em;margin-top:24px">Sales con el primer borrador de tu programa: <strong>a quién acompañas, de dónde parte, a dónde llega y los tres pilares del camino</strong>.</p></div></section>
 <section class="band cielo"><div class="w men">
-<article><img src="img/kate.webp" alt="Kate Hoyos"><div><h3>Kate Hoyos</h3><p>Fue docente universitaria y formadora en empresas. Creó Valor Único para que profesionales del bienestar conviertan lo que saben en un programa propio.</p></div></article>
-<article><img src="img/maria.webp" alt="María Santamarta"><div><h3>María Santamarta</h3><p>Estudió Derecho y ADE, fue responsable de RR. HH. y emprende desde 2020. Trabaja la identidad emprendedora, la estrategia y la IA con criterio.</p></div></article></div></section>
-<section class="band tinta" id="plaza"><div class="w ins"><div id="izq"><div class="precio">14 €</div><p>Dos horas en directo. El contenido es el mismo en las dos fechas: elige la que te venga mejor.</p></div>
+<article><img src="img/kate.webp" alt="Kate Hoyos"><div><h3>Kate Hoyos</h3><p>Fue docente universitaria y formadora en empresas. <strong>Creó Valor Único</strong> para que profesionales del bienestar conviertan lo que saben en un programa propio.</p></div></article>
+<article><img src="img/maria.webp" alt="María Santamarta"><div><h3>María Santamarta</h3><p>Estudió Derecho y ADE, fue responsable de RR. HH. y emprende desde 2020. Trabaja <strong>la identidad emprendedora, la estrategia y la IA con criterio</strong>.</p></div></article></div></section>
+<section class="band" id="voces"><div class="w"><h2><b>Lo que dicen</b> quienes han trabajado con Kate</h2><div class="voces"><blockquote>«Hacen fácil lo complejo, tienen una gran capacidad de conectar ideas, ordenarlas y darles forma.»<cite>Yoana Vidal · Coach de Autoestima</cite></blockquote><blockquote>«Dejé de estar abrumada y con falta de visión para empezar a tomar acción y reconocer las bases de mi propósito.»<cite>Alma Laura · Breast Wellness Specialist</cite></blockquote></div></div></section>
+<section class="band tinta" id="plaza"><div class="w ins"><div id="izq"><div class="precio">14 €</div><p>Dos horas en directo. <strong>El contenido es el mismo en las dos fechas</strong>: elige la que te venga mejor.</p></div>
 <form id="f"><fieldset class="fechas"><legend>¿Qué día vienes?</legend>
 <label><input type="radio" name="d" id="d16" value="16" checked><span><b>Sábado 16 de enero</b>10:00, hora de España</span></label>
 <label><input type="radio" name="d" id="d20" value="20"><span><b>Miércoles 20 de enero</b>18:30, hora de España</span></label></fieldset>
 <button class="cta">Quiero mi plaza</button><p class="msg" id="msg" role="status"></p></form></div>
-<div class="w" id="directa"><div class="dir"><div><h3>¿Prefieres hablarlo con Kate?</h3><p>Un análisis gratuito de 30 minutos, sin pasar antes por el taller. Si Valor Único encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá.</p></div><div><button class="cta sec" id="kate">Quiero hablar con Kate</button><p class="msg" id="msgk" role="status"></p></div></div></div></section>
-<section class="hoja"><div class="w"><button class="lk" id="otra">Repetir el diagnóstico</button> <a class="lk" href="privacidad.html" target="_blank" rel="noopener" style="display:inline-block;color:inherit;margin-left:20px">Privacidad</a></div></section>
+</section>
+<section class="hoja"><div class="w"><button class="lk" id="otra">Repetir el diagnóstico</button></div></section>
 </div>
+<footer class="pie"><a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -148,27 +183,117 @@ const Q=[
 {k:'Por qué le eligieron',q:'¿Por qué te eligió la última persona que te pagó?',o:['Por confianza: ya me conocía o me recomendaron','Por el precio, el horario o la cercanía','Por mi formación o mi herramienta','Porque me vio en redes y conectó con mi forma de ser y comunicar','Porque se vio reflejada en mi historia','No lo sé, no se lo pregunté','Todavía no me ha pagado nadie']},
 {k:'Qué hizo para captar',q:'La última semana que trabajaste, ¿qué hiciste para conseguir clientes?',o:['Nada, no me dio tiempo','Nada, espero a que me recomienden','Publicar en redes','Escribir o hablar con personas interesadas','Seguir un sistema: los mismos pasos que me traen clientes de manera recurrente']},
 {k:'Ofrecerse',r:1,q:'La última vez que alguien te contó un problema que sabes resolver, ¿qué hiciste?',o:['Le dije cómo trabajo y cuánto cuesta','Le mencioné por encima lo que hago, sin ofrecerle mis servicios','Le ayudé en ese momento, gratis','Algo dentro de mí quería ayudar, pero pensé que aún me faltaba preparación']},
-{k:'Ganancia',r:1,q:'Si entraran clientes todos los meses, ¿qué sería lo más valioso para ti?',o:['Llegar a fin de mes con tranquilidad','Disfrutar de recibir ingresos por dedicarme a lo que me llena','Elegir con quién trabajo','Llegar a más personas sin trabajar más horas','Confirmar que no me equivoqué al emprender']}];
+{k:'Ganancia',r:1,q:'Si entraran clientes todos los meses, ¿qué sería lo más valioso para ti?',o:['Llegar a fin de mes con tranquilidad','Disfrutar de recibir ingresos por dedicarme a lo que me llena','Elegir con quién trabajo','Llegar a más personas sin trabajar más horas','Confirmar que no me equivoqué al emprender']},
+{k:'Meta de ingresos',q:'¿Cuánto quieres ingresar al mes con tu negocio?',o:['1.000 € al mes','2.000 € al mes','3.000 € al mes','5.000 € al mes o más']}];
+const META=10,CIF=[1000,2000,3000,5000];
 const N=Q.length;const V=JSON.stringify(Q);
-const CREE=['Cuesta explicarlo cuando falta decidirlo: a quién acompañas y a dónde llega.',
-'Si quien te lee no entiende qué cambia contigo, publicar más trae más visitas y la misma agenda.',
-'Una sesión suelta hay que venderla otra vez cada semana. Un recorrido con principio y final se decide una sola vez.',
-'Si la gente lo deja a las pocas sesiones, siempre estás buscando a la siguiente. Que lleguen hasta el final también te devuelve horas.',
-'Ya sabes a dónde quieres llegar. El paso que toca ahora es el que ves marcado arriba. Los siguientes se apoyan en él.',
-'La IA escribe rápido. Si no le dices qué te diferencia, escribe lo mismo que para cualquiera.',
-'Cuesta creer en ti cuando no sabes decir qué te hace diferente. Ponerlo en una frase no quita la duda, pero te da algo concreto que decir.',
-'Otra formación te da una herramienta más. No te dice a quién ofrecérsela ni cómo contarlo.'];
+const CREE=['Cuesta explicarlo cuando falta decidirlo: <strong>a quién acompañas y a dónde llega.</strong>',
+'Si quien te lee no entiende qué cambia contigo, <strong>publicar más trae más visitas y la misma agenda</strong>.',
+'Una sesión suelta hay que venderla otra vez cada semana. <strong>Un recorrido con principio y final se decide una sola vez</strong>.',
+'Si la gente lo deja a las pocas sesiones, <strong>siempre estás buscando a la siguiente</strong>. Que lleguen hasta el final también te devuelve horas.',
+'Ya sabes a dónde quieres llegar. <strong>El paso que toca ahora es el que ves marcado arriba</strong>. Los siguientes se apoyan en él.',
+'La IA escribe rápido. Si no le dices qué te diferencia, <strong>escribe lo mismo que para cualquiera</strong>.',
+'Cuesta creer en ti cuando no sabes decir qué te hace diferente. Ponerlo en una frase no quita la duda, pero <strong>te da algo concreto que decir</strong>.',
+'Otra formación te da una herramienta más. <strong>No te dice a quién ofrecérsela ni cómo contarlo</strong>.'];
+const OYE=['«Te falta una buena frase para la bio».','«Publica todos los días y sé constante».','«Aprende técnicas de cierre».','«Organízate mejor».','«Márcate objetivos y haz un calendario».','«Crea todo tu contenido con IA».','«Repítete que puedes».','«Fórmate en algo más».'];
+const PRO=[['Te cuesta explicar lo que haces','te preguntan a qué te dedicas y cada vez respondes algo distinto.'],
+['Las redes no te traen clientes','publicas, te dan «me gusta» y nadie pide cita.'],
+['Les interesa, pero no pagan','te dicen «me lo pienso» y no vuelven a escribir.'],
+['O atiendes o buscas clientes','una semana atiendes mucho, no buscas a nadie y a la siguiente te sobran huecos.'],
+['No sabes qué paso toca ahora','empiezas tres cosas el lunes y el viernes siguen a medias.'],
+['No le sacas partido a la IA','te escribe un texto correcto que podría ser de cualquiera.'],
+['Dudas de lo que te hace diferente','bajas el precio antes de que te lo pidan.'],
+['Sientes que te falta otra formación','terminas un curso y ya miras el siguiente.']];
+const HAZ=[['Escribe a quién acompañas y qué ha cambiado cuando termina.','Léeselo a alguien de fuera y pídele que te lo repita.'],
+['Pregunta a tres personas que te siguen qué creen que haces.','Si cada una dice una cosa, corrige eso antes de publicar más.'],
+['Apunta cómo empieza, cuánto dura, cómo termina y cuánto cuesta.','Cuéntaselo así a la próxima persona que te diga «me interesa».'],
+['Cuenta cuántas sesiones hizo cada una de tus cinco últimas personas.','Calcula cuántas veces al mes vuelves a empezar de cero.'],
+['Elige solo el paso donde pone «Estás aquí».','Trabaja en él dos semanas y deja quietos los demás.'],
+['Reúne tres frases reales de personas a las que has ayudado, sin sus nombres.','Dáselas a la IA antes de pedirle ningún texto.'],
+['Pregunta a dos personas a las que has ayudado qué les sirvió de ti.','Apunta sus palabras tal cual.'],
+['Escribe qué podrás ofrecer después que no puedas ofrecer hoy.','Si no te sale nada, todavía no te apuntes.']];
+/* primer problema: el paso donde se rompe. título, se nota cuando, lo que sueles oír, lo que pasa */
+const UNO=[['No está claro a quién acompañas','alguien te lee y te pregunta «pero ¿tú qué haces exactamente?».','«Elige un nicho».','La pista está en quienes ya te han pagado. <strong>Mira qué tienen en común y deja de ofrecer lo demás</strong>.'],
+['Quien compara no ve por qué elegirte a ti','te preguntan el precio antes que cualquier otra cosa.','«Enseña tus títulos y certificados».','Otra persona tiene los mismos títulos. <strong>Lo que no tiene es tu historia</strong>, ni lo que cuentan de ti las personas a las que ayudaste.'],
+['Tus sesiones no tienen un final a la vista','alguien se encuentra mejor y deja de venir.','«Vende bonos de diez sesiones».','Un bono vende horas. <strong>Quien lo compra sigue sin saber a dónde llega</strong>. Eso lo enseña un recorrido con principio, logros y final.'],
+['Cada mes vuelves a buscar desde cero','paras una semana y no entra nadie nuevo.','«Monta un embudo y pon anuncios».','Un embudo repite lo que ya funciona a mano. <strong>Antes hay que saber qué pasos te traen clientes</strong>.'],
+['Desde dentro no se ve todo','te recomiendan, pero no saben explicar bien qué haces.','«Si funciona, no lo toques».','Puede funcionar y aun así perder a gente por el camino. <strong>Para verlo hace falta alguien que no te conozca</strong>.'],
+['Falta la primera persona que te pague','te piden consejo, lo das y nadie sabe que podría contratarte.','«Primero haz la web, el logo y las redes».','Para la primera persona no necesitas nada de eso. <strong>Necesitas saber qué problema acompañas y hablar con quien lo tiene</strong>.'],
+['Ayudas, pero no llegas a ofrecerlo','termina la conversación y no has dicho cómo trabajas ni cuánto cuesta.','«Apréndete un guion de venta».','No hace falta un guion. <strong>Basta con decir cómo empieza, cuánto dura y cuánto cuesta</strong>.']];
+const MAS=[[0,1,7],[6,1,7],[2,3,1],[1,5,3],[1,5,7],[7,0,1]];
+const LUEGO=['Que quien te lee sepa enseguida <strong>si hablas de su caso</strong>.','Con el foco claro, toca <strong>que te elijan por algo que es tuyo</strong>.','Cuando te eligen por eso, hace falta un recorrido con final, <strong>para que no se vayan a la cuarta sesión</strong>.','Con un recorrido que funciona, ya merece la pena <strong>repetir cada semana los pasos que traen clientes</strong>.'];
+const REG='Si te falta un dato, pregúntamelo. No te lo inventes y no me halagues.';
+const PR=[`Ayúdame a aclarar a quién acompaño.
+
+Lo que ofrezco hoy, con su precio: [lista]
+A qué vinieron mis tres últimas personas, sin nombres: [lista]
+Lo que pone ahora mi bio: [texto]
+
+1. Dime qué tienen en común esas personas.
+2. Propón tres formas de decir a quién acompaño y con qué problema, sin nombrar mi herramienta.
+3. Dime qué dejarías de ofrecer y por qué.
+
+${REG}`,`Ayúdame a encontrar por qué me eligen a mí.
+
+A quién acompaño: [quién]
+Lo que me han dicho personas a las que ayudé, con sus palabras y sin nombres: [frases]
+Lo que he vivido o trabajado antes de dedicarme a esto: [resumen]
+
+1. Dime qué se repite en esas frases.
+2. Une lo que se repite con algo de mi historia. Si no encaja, dímelo.
+3. Escribe tres versiones de: «Acompaño a… que ahora… a llegar a…». Tacha las que podría firmar cualquiera.
+
+${REG}`,`Ayúdame a convertir mis sesiones en un recorrido con final.
+
+Cómo llegó alguien a quien ayudé, sin su nombre: [situación]
+Cómo se fue: [situación]
+Lo que hicimos en medio, en orden: [lista]
+
+1. Saca los tres cambios que vivió esa persona, en orden.
+2. Escríbelos como logros suyos, no como técnicas mías.
+3. Dime cómo sabría esa persona que ha llegado a cada uno.
+
+${REG}`,`Ayúdame a encontrar los pasos que ya me traen clientes.
+
+Cómo llegaron mis cinco últimas personas, sin nombres: [lista]
+Qué hice yo en los días anteriores: [lista]
+Horas a la semana que puedo dedicar: [número]
+
+1. Dime qué se repite y qué fue casualidad.
+2. Propón tres pasos que pueda repetir cada semana en esas horas.
+3. Dime qué número apuntar para saber si funciona.
+
+${REG}`,`Busca los puntos débiles de cómo cuento mi trabajo.
+
+Lo que pone mi bio: [texto]
+Cómo explico mi programa: [texto]
+Qué decidió a la última persona que me pagó, sin su nombre: [respuesta]
+
+1. Dime qué entendería alguien que no me conoce.
+2. Señala dónde lo que digo y lo que decidió a esa persona no coinciden.
+3. Dime las tres preguntas que me haría antes de pagar.
+
+${REG}`,`Ayúdame a preparar una conversación con alguien a quien podría acompañar.
+
+El problema que sé acompañar: [problema]
+Por qué lo conozco: [experiencia]
+
+1. Dime dónde puedo encontrar a tres personas que lo tengan.
+2. Escribe cinco preguntas para entender qué han probado ya, sin vender nada.
+3. Ayúdame a explicar en cuatro frases cómo empezaría, cuánto dura, cómo termina y cuánto cuesta.
+
+${REG}`];
 const T=[
-{n:'Foco',si:'Tu bio habla a alguien concreto, y vienen a por eso.',b:'El ruido',d:'Qué te están diciendo desde fuera, qué es tuyo y a quién quieres acompañar.'},
-{n:'Diferencia',si:'Te eligieron por algo que es tuyo.',b:'La promesa',d:'De dónde parte la persona y a dónde llega, en una frase que suene a ti y que otra persona pueda repetir.'},
-{n:'Proceso',si:'La última persona que se fue había terminado un programa.',b:'Los tres pilares',d:'Los tres logros que sostienen el recorrido, para que nadie se vaya a la cuarta sesión sin saber qué falta.'},
-{n:'Sistema',si:'Sigues un sistema que te trae clientes de manera recurrente.',b:'El sistema para atraer clientes',d:'No se trabaja en el taller. En Valor Único, nuestro programa, se trabajan las primeras ventas en orgánico. Embudos y automatización van después.'}];
+{n:'Foco',si:'Tu bio habla a alguien concreto, y vienen a por eso.',b:'El ruido',d:'Qué te están diciendo desde fuera, qué es tuyo y <strong>a quién quieres acompañar</strong>.'},
+{n:'Diferenciación',si:'Te eligieron por algo que es tuyo.',b:'La promesa',d:'De dónde parte la persona y a dónde llega, <strong>en una frase que suene a ti</strong> y que otra persona pueda repetir.'},
+{n:'Proceso',si:'La última persona que se fue había terminado un programa.',b:'Los tres pilares',d:'<strong>Los tres logros que sostienen el recorrido</strong>, para que nadie se vaya a la cuarta sesión sin saber qué falta.'},
+{n:'Sistema',si:'Sigues un sistema que te trae clientes de manera recurrente.',b:'El sistema para atraer clientes',d:'<strong>No se trabaja en el taller</strong>. En Valor Único, nuestro programa, se trabajan las primeras ventas en orgánico. Embudos y automatización van después.'}];
 const R=[
-{t:'<b>Se rompe</b> en el foco',e:['Escribe todo lo que ofreces hoy, con su precio.','Marca lo que te compraron las tres últimas personas. Si nadie te ha comprado aún, marca lo que más te piden.','Elige una sola cosa. Durante dos semanas, habla solo de esa.']},
-{t:'<b>Se rompe</b> en la diferencia',e:['Escribe: «Acompaño a… que ahora… a llegar a…». Sin nombrar tu herramienta.','Díselo a cinco personas que no sepan nada de tu sector.','Pídeles que lo repitan con sus palabras. Donde duden, ahí hay que corregir.']},
-{t:'<b>Se rompe</b> en el proceso',e:['Piensa en alguien a quien ayudaste de verdad. Escribe cómo llegó y cómo se fue.','Anota los tres cambios que ocurrieron en medio, en orden.','Escríbelos como logros de esa persona, sin poner tus herramientas.']},
-{t:'<b>Se rompe</b> en el sistema',l:'Por lo que cuentas, se entiende qué ofreces, te eligen por algo que es tuyo y la última persona terminó su programa. Pero todavía no tienes unos pasos que repitas cada semana para que lleguen clientes. El taller no trabaja ese paso. Antes de tocar el marketing, conviene mirar si quien lo lee entiende lo mismo que tú.'},
-{t:'<b>Por lo que cuentas,</b> aguanta',l:'Los cuatro pasos se sostienen con lo que has contestado. Desde fuera a veces se ve otra cosa, y eso no lo detecta un cuestionario. Kate puede mirarlo contigo.'},
+{t:'<b>«Se rompe»</b> en el foco',e:['Escribe todo lo que ofreces hoy, con su precio.','Marca lo que te compraron las tres últimas personas. Si nadie te ha comprado aún, marca lo que más te piden.','Elige una sola cosa. Durante dos semanas, habla solo de esa.']},
+{t:'<b>«Se rompe»</b> en la diferenciación',e:['Escribe: «Acompaño a… que ahora… a llegar a…». Sin nombrar tu herramienta.','Díselo a cinco personas que no sepan nada de tu sector.','Pídeles que lo repitan con sus palabras. Donde duden, ahí hay que corregir.']},
+{t:'<b>«Se rompe»</b> en el proceso',e:['Piensa en alguien a quien ayudaste de verdad. Escribe cómo llegó y cómo se fue.','Anota los tres cambios que ocurrieron en medio, en orden.','Escríbelos como logros de esa persona, sin poner tus herramientas.']},
+{t:'<b>«Se rompe»</b> en el sistema',l:'Por lo que cuentas, se entiende qué ofreces, te eligen por algo que es tuyo y la última persona terminó su programa. Pero todavía no tienes unos pasos que repitas cada semana para que lleguen clientes. El taller no trabaja ese paso. Antes de tocar el marketing, conviene mirar si quien lo lee entiende lo mismo que tú.',e:['Apunta qué hiciste antes de que llegara cada una de tus tres últimas personas.','Busca lo que se repite. Ese es tu primer paso.','Repítelo el mismo día durante cuatro semanas y apunta cuántas conversaciones salen.']},
+{t:'<b>Por lo que cuentas,</b> aguanta',l:'Los cuatro pasos se sostienen con lo que has contestado. Desde fuera a veces se ve otra cosa, y eso no lo detecta un cuestionario. Kate puede mirarlo contigo.',e:['Pide a alguien que no te conozca que lea tu bio y te diga qué haces.','Pregunta a la última persona que te pagó qué le hizo decidirse.','Compara las dos respuestas con lo que pone en tu web.']},
 {t:'<b>Aún no se rompe:</b> está empezando',l:'Todavía no cobras por acompañar. Decirte ahora qué falla en tu negocio sería inventarlo. Lo que toca es la primera persona que te pague.',e:['Escribe en una frase qué problema sabes acompañar, sin nombrar tu herramienta.','Busca a tres personas que lo tengan y pregúntales qué han probado ya.','A una de ellas, dile cómo la acompañarías y cuánto cuesta.']}];
 const BIO=[['Se lee tu profesión, no el problema que resuelves.','Tu bio dice tu profesión o tus herramientas. No dice qué problema resuelves ni a quién.'],
 ['Se lee una invitación, no a quién ayudas.','Tu bio invita a reservar, pero no dice para qué ni a quién.'],
@@ -190,18 +315,19 @@ const PROC=[['La última persona que se fue vino una sola vez.','La última pers
 const AGENDA=['Tienes el mes que viene casi vacío, aunque algunos meses va bien.','Tienes citas para el mes que viene, pero menos de las que necesitas para llegar a fin de mes.','Tienes lleno el mes que viene, pero no sabes de dónde vendrán las próximas personas.','Tienes lleno el mes que viene y sabes de dónde vendrán las próximas personas.'];
 const FRENO=['','La última vez mencionaste lo que haces, pero no ofreciste tus servicios. Esa persona pudo irse sin saber que podía contratarte.','La última vez ayudaste gratis. Esa persona se llevó la solución y pudo no llegar a saber que ese es tu trabajo.','La última vez quisiste ayudar y pensaste que te faltaba preparación. Esa persona se fue sin saber que podías hacerlo.'];
 const sinCobrar=()=>a[0]===4||a[1]===4;
-const vis=()=>Q.map((_,i)=>i).filter(i=>!(sinCobrar()&&i>4&&i<8)&&!(a[6]===6&&i===7));
-const sig=i=>vis().find(x=>x>i)??N,ant=i=>vis().filter(x=>x<i).pop();
-const cree=(i,ok)=>i===0&&ok[0]?'Tu bio ya lo dice. Falta decirlo igual de claro cuando hablas: de dónde parte la persona y a dónde llega.':
-i===2&&ok[2]?'Es más fácil decir que sí cuando se ve de dónde se parte y a dónde se llega.':
-i===3&&ok[2]?'Buscar clientes lleva menos horas cuando se entiende a la primera qué ofreces.':
-i===6&&ok[1]?'Ya te eligen por algo que es tuyo. Escríbelo y tenlo delante cuando dudes.':CREE[i];
+const vis=()=>[META,0,1,2,3,4,5,6,7,8,9].filter(i=>!(sinCobrar()&&i>4&&i<8)&&!(a[6]===6&&i===7));
+const sig=i=>{const v=vis();return v[v.indexOf(i)+1]??N},ant=i=>{const v=vis();return i<N?v[v.indexOf(i)-1]:v.at(-1)};
+const eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),meta=()=>CIF[a[META]]||2000;
+const cree=(i,ok)=>i===0&&ok[0]?'Tu bio ya lo dice. <strong>Falta decirlo igual de claro cuando hablas</strong>: de dónde parte la persona y a dónde llega.':
+i===2&&ok[2]?'<strong>Es más fácil decir que sí</strong> cuando se ve de dónde se parte y a dónde se llega.':
+i===3&&ok[2]?'<strong>Buscar clientes lleva menos horas</strong> cuando se entiende a la primera qué ofreces.':
+i===6&&ok[1]?'<strong>Ya te eligen por algo que es tuyo</strong>. Escríbelo y tenlo delante cuando dudes.':CREE[i];
 let a=[],at=0,txt='',orden=[];
 const mezcla=n=>{const x=[...Array(n).keys()];for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-const nuevo=()=>{a=[];at=0;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.o.map((_,i)=>i))};
+const nuevo=()=>{a=[];at=META;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.o.map((_,i)=>i))};
 function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><div class="meta"><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
 function pinta(foco){
- const c=$('q');
+ const c=$('q');$('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops">${orden[at].map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${q.o[i]}</button>`).join('')}</div>`;
   if(q.m){const sel=new Set(a[at]||[]);c.querySelector('h2').insertAdjacentHTML('afterend','<p class="pista" id="pista" aria-live="polite"></p>');c.insertAdjacentHTML('beforeend','<div class="fila"><button class="cta" id="sigue">Seguir</button></div>');
    const est=()=>{const lleno=sel.size>=q.m;$('pista').textContent=lleno?'Ya tienes tres. Para cambiar, quita una.':'Marca hasta tres.';$('sigue').disabled=!sel.size;c.querySelectorAll('[data-i]').forEach(b=>{const on=sel.has(+b.dataset.i);b.setAttribute('aria-pressed',on);b.disabled=lleno&&!on})};
@@ -212,23 +338,65 @@ function pinta(foco){
  if($('atras'))$('atras').onclick=()=>{at=ant(at);pinta(true)};
  if(foco){c.querySelector('h2').focus({preventScroll:true});const y=c.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)c.scrollIntoView({block:'start'})}
 }
+const copia=async()=>{let ok=true;try{await navigator.clipboard.writeText($('pr').textContent)}catch{ok=false;const g=getSelection();g.selectAllChildren($('pr'))}$('msgc').textContent=ok?'Copiado.':'Está seleccionado: cópialo con el menú o con Cmd + C.'};
+const px=i=>Math.max(0,+$(i).value||0);
+function cuenta(){
+ const m=px('cm'),s=px('cs'),v=px('cv'),p=px('cp'),hay=m&&s&&v;$('nums').hidden=!hay;
+ if(!hay){$('aler').textContent='Rellena los tres números.';$('aler').className='aler';$('altp').textContent='';return}
+ const ses=Math.ceil(m/s),sem=Math.ceil(ses/4.33),per=Math.ceil(ses/v),g=p?Math.ceil(m/p):0,pl=(n,x,y)=>eur(n)+' '+(n===1?x:y);
+ $('nums').innerHTML=[[ses,ses===1?'sesión al mes':'sesiones al mes'],[sem,sem===1?'sesión a la semana':'sesiones a la semana'],[per,per===1?'persona nueva al mes':'personas nuevas al mes']].map(([n,t])=>`<div><b>${eur(n)}</b>${t}</div>`).join('');
+ const no=sem>=20;$('aler').className='aler'+(no?' no':'');
+ $('aler').innerHTML=no?`<strong>Con sesiones sueltas, esa meta no se sostiene.</strong> Son ${eur(sem)} a la semana, todas las semanas, y falta prepararlas y encontrar ${pl(per,'persona nueva','personas nuevas')} cada mes. <strong>Hace falta otro sistema: un programa.</strong> Es lo que te ayudamos a diseñar.`:
+ sem>10?`Son ${sem} sesiones a la semana. Prepararlas y <strong>encontrar ${pl(per,'persona nueva','personas nuevas')} cada mes</strong> va aparte.`:
+ per>3?`Las sesiones caben en tu semana. Lo difícil es <strong>encontrar ${pl(per,'persona nueva','personas nuevas')}</strong> este mes, el que viene y el siguiente.`:'Con estos números, las sesiones caben en tu semana. Falta que <strong>esas personas lleguen todos los meses</strong>.';
+ $('altp').innerHTML=!g?'':`Necesitas <strong>${pl(g,'persona','personas')} al mes</strong>${g<per?`, no ${eur(per)}`:''}. Si las acompañas en grupo, <strong>tus horas no crecen con cada una</strong>.${g>=per?' Con ese precio no necesitas menos personas: prueba a subirlo.':''}`;
+}
+['cm','cs','cv','cp'].forEach(i=>$(i).oninput=cuenta);
+/* preguntas antes de la llamada: [pregunta, opciones, opciones que no pasan, por qué] */
+let caso={};
+const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y empezar ya','Quiero crearlo, pero más adelante','Estoy mirando opciones','Solo tengo una duda concreta'],[1,2,3],'La llamada es para quien quiere empezar ya. Si todavía lo estás pensando, en el taller ves cómo trabajamos.'],
+['¿Has acompañado ya a alguien, aunque fuera gratis?',['Sí','Todavía no'],[1],'Para la llamada hace falta haber acompañado a alguien, porque el programa sale de ahí. En el taller defines a quién y con qué.'],
+['Son doce semanas, desde el 2 de febrero. ¿Puedes reservarle unas horas cada semana?',['Sí','Tendría que organizarme, pero sí','Ahora mismo no'],[2],'Sin horas, el programa se queda a medias. El taller son dos horas y te llevas el borrador para cuando puedas.'],
+['Si ves que encaja contigo, ¿puedes invertir en un programa?',['Sí','Sí, si puedo pagarlo a plazos','Ahora mismo no'],[2],'Si ahora no puedes invertir en un programa, el taller te da un primer paso por 14 €.']];
+function filtra(b){
+ const qs=PRE.map((_,i)=>i).filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
+ const volver=n?'<button class="lk" id="fatras">Volver</button>':'';
+ if(no!==undefined)c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">Ahora te conviene más el taller</h3><p>${PRE[no][3]}</p><a class="cta" href="#taller">Ver el taller</a>`;
+ else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div><h3 tabindex="-1">${q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
+ else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Kate mira contigo tu resultado y te dice qué haría primero. Si Valor Único, nuestro programa, encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá. La llamada no tiene coste.</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir a Kate</button>`;
+  $('mens').textContent=`Tu mensaje: «Hola, Kate. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero crear mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
+  $('wa').onclick=()=>{$('msgk').textContent='Es una prueba: todavía no se puede pedir hora con Kate.'}}
+ if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
+ c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
+}
 function fin(ir){
+ $('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  at=N+1;const v=vis();Q.forEach((_,i)=>{if(!v.includes(i))a[i]=null});
  const ok=[a[4]===3&&a[5]===2,a[6]===3||a[6]===4,a[1]===3,a[7]===4],f=ok.indexOf(false),empieza=sinCobrar()||a[6]===6,freno=a[8]>0,r=empieza?5:f<0?4:f,duda=r===0&&a[4]===3&&a[5]===3,Y=r===0?{...R[0],l:foco(a[4],a[5])[1],...(duda?{t:'<b>Por comprobar:</b> el foco'}:{})}:r===1?{...R[1],l:DIF[a[6]][1],...(a[6]===5?{e:['Escribe a la última persona que te pagó: «¿Por qué me elegiste a mí?».','Copia su respuesta tal cual, sin arreglarla.','Con esas palabras, escribe a quién acompañas y a dónde llega.']}:{})}:r===2?{...R[2],l:PROC[a[1]][1]}:R[r],X={...Y,t:!freno?Y.t:r===4?'<b>Te frena</b> ofrecerte':r===5?Y.t:Y.t+', y te frena ofrecerte',l:r===4&&freno?'Por lo que cuentas, los cuatro pasos aguantan. Lo que falta es decirlo cuando tienes delante a quien lo necesita.':Y.l};
- $('q').innerHTML=`<div class="barra"><i style="width:100%"></i></div><div class="meta"><span>Tu resultado</span><button id="atras">Cambiar respuestas</button></div><h2 style="margin:0 0 18px">${X.t.replace(/<\/?b>/g,'')}</h2><a class="cta" href="#res">Ver por qué y qué hacer</a>`;
- $('atras').onclick=()=>{at=0;$('res').hidden=true;pinta(true)};
- $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(el foco|la diferencia|el proceso|el sistema|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');$('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
- $('tres').innerHTML=T.map((t,i)=>`<li class="${ok[i]?'':'no'} ${i===r?'pr':''}"><small>${ok[i]?'Aguanta':i===0&&a[4]===3&&a[5]===3?'Por comprobar':i===r?'Aquí se rompe':'También falla'}</small><h3>${t.n}</h3><p>${ok[i]?i===1?(a[6]===3?'La última persona conectó con tu forma de ser y comunicar.':'La última persona se vio reflejada en tu historia.'):t.si:i===0?foco(a[4],a[5])[0]:i===1?(DIF[a[6]]||[''])[0]:i===2?(PROC[a[1]]||[''])[0]:SIST[a[7]]||''}</p></li>`).join('');
- $('pasos').hidden=r===5;$('freno').hidden=!freno;$('frt').textContent=FRENO[a[8]];
- $('miedo').textContent=Q[2].o[a[2]];$('deseo').textContent=Q[9].o[a[9]];$('hon').textContent=r<3?(a[0]>1?'Un taller no arregla un negocio en dos horas.':'Un taller no te va a llenar la agenda.')+' Te enseña qué arreglar primero, y sales con ese paso empezado.':r===5?'Un taller no te va a traer a esa primera persona. Sales sabiendo a quién acompañas y qué le ofreces.':'';
- const base=r===3||r===4;['creer','hoy','taller'].forEach(i=>$(i).hidden=base);$('creer').hidden=base||r===5;
- if(!base){$('pares').innerHTML=a[3].map(i=>`<div><h3>${Q[3].o[i]}</h3><p>${cree(i,ok)}</p></div>`).join('');$('ej').innerHTML=X.e.map(e=>`<li>${e}</li>`).join('');$('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('')}
- $('izq').innerHTML=base?'<h2><b>30 minutos</b> para mirarlo con Kate</h2><p style="margin-top:18px">Un análisis gratuito de tu programa: cómo está planteado, cómo lo cuentas y dónde se frena. Si nuestro programa, Valor Único, encaja contigo, Kate te lo propondrá al final. Si no encaja, te lo dirá.</p>':'<div class="precio">14 €</div><p>Dos horas en directo. El contenido es el mismo en las dos fechas: elige la que te venga mejor.</p>';
- document.querySelector('.fechas').hidden=base;$('f').querySelector('.cta').textContent=base?'Quiero mi análisis gratuito':'Quiero mi plaza';$('msg').textContent='Versión de prueba: todavía no se puede reservar.';$('msgk').textContent='';$('directa').hidden=base;
- $('res').hidden=false;if(ir){$('rt').focus({preventScroll:true});$('res').scrollIntoView()}
+ $('q').innerHTML=`<div class="barra"><i style="width:100%"></i></div><div class="meta"><span>Tu resultado</span><button id="atras">Cambiar respuestas</button></div><h2 tabindex="-1" style="margin:0 0 18px">${X.t.replace(/<\/?b>/g,'')}</h2><a class="cta" href="#res">Ver por qué y qué hacer</a>`;
+ $('atras').onclick=()=>{at=META;$('res').hidden=true;pinta(true)};
+ $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(el foco|la diferenciación|el proceso|el sistema|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');$('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
+ const dato=i=>ok[i]?(i===1?(a[6]===3?'La última persona conectó con tu forma de ser y comunicar.':'La última persona se vio reflejada en tu historia.'):T[i].si):i===0?(BIO[a[4]]||a[4]===3?foco(a[4],a[5])[0]:''):i===1?(DIF[a[6]]||[''])[0]:i===2?(PROC[a[1]]||[''])[0]:SIST[a[7]]||'';
+ const nodo=(c,m,e,n,p,q)=>`<li class="${c}"><i aria-hidden="true">${m}</i><div><small>${e}</small><h3>${n}</h3><p>${p}</p>${q?`<p class="hoydia">${q}</p>`:''}</div></li>`;
+ const aqui=(n,p)=>nodo('aqui','','Estás aquí',n,p);
+ $('mt').textContent=eur(meta())+' € al mes';
+ $('ruta').innerHTML=(r===5?aqui('Tu primera persona','Alguien que te pague por acompañarle. Con eso ya hay algo que mirar.'):'')+T.map((t,i)=>i===r?nodo('aqui',i+1,duda?'Estás aquí · Por comprobar':'Estás aquí · Aquí «se rompe»',t.n,dato(i)):ok[i]&&r!==5?nodo('ya','✓',i<r?'Aguanta':'Ya lo tienes',t.n,dato(i)):nodo('',i+1,i===r+1||(r===5&&!i)?'Lo que toca después':'Más adelante',t.n,LUEGO[i],r!==5&&dato(i)?'Hoy: '+dato(i)[0].toLowerCase()+dato(i).slice(1):'')).join('')+(r===4?aqui(freno?'Ofrecerte':'Una mirada de fuera',freno?'Decirlo cuando tienes delante a quien lo necesita.':'Alguien que compruebe si lo que cuentas se entiende igual al otro lado.'):'')+nodo('goal','','Tu meta',eur(meta())+' € al mes',Q[9].o[a[9]]||'');
+ $('freno').hidden=!freno;$('frt').textContent=FRENO[a[8]];
+ $('miedo').textContent=Q[2].o[a[2]];$('deseo').textContent=Q[9].o[a[9]];$('hon').textContent=r<3?(a[0]>1?'Un taller no arregla un negocio en dos horas.':'Un taller no te va a llenar la agenda.')+' Te enseña qué arreglar primero, y sales con ese paso empezado.':r===5?'Un taller no te va a traer a esa primera persona. Sales sabiendo a quién acompañas y qué le ofreces.':r===3||freno?'El taller no trabaja lo que te frena ahora. Te sirve si quieres revisar lo anterior: a quién acompañas y a dónde llega.':'Los cuatro pasos aguantan. El taller te sirve si quieres ponerlos por escrito y oír cómo se entienden.';
+ const SOLAPA=[0,6,2,null,null,null][r],mm=[...a[3],...MAS[r].filter(i=>!a[3].includes(i))].map((i,n)=>[i,(i===SOLAPA?9:0)+n]).sort((x,y)=>x[1]-y[1]).slice(0,2).map(x=>x[0]);
+ const pb=(n,t,sy,o,v,h,x='')=>`<article class="pb"><span class="no">${n}</span><h3>${t}</h3><p class="sym"><b>Se nota cuando</b> ${sy}</p><div class="mt"><div class="my"><small>Lo que sueles oír</small><p>${o}</p></div><div class="tr"><small>Lo que pasa de verdad</small><p>${v}</p></div></div><div class="fx"><small>Qué hacer</small><ol>${h.map(e=>`<li>${e}</li>`).join('')}</ol></div>${x}</article>`;
+ const u=UNO[r===4&&freno?6:r],e1=r===4&&freno?['Escribe en una frase cómo trabajas, cuánto dura y cuánto cuesta.','Dila en voz alta hasta que te salga sin disculparte.','Úsala la próxima vez que te cuenten un problema que sabes resolver.']:X.e;
+ $('mitos').innerHTML=pb('Problema 1 · '+(r===4&&!freno?'Por comprobar':'El que toca ahora'),duda?'Falta comprobar a quién acompañas':u[0],u[1],u[2],u[3],e1,
+ `<div class="prompt"><div class="pr-h"><small>De regalo: un prompt para tu IA</small><button class="cta" id="copia">Copiar el prompt</button></div><pre id="pr" tabindex="0"></pre><p id="msgc" role="status">Rellena los [corchetes] sin nombres de clientes y pégalo en Claude, ChatGPT o la que uses.</p></div>`)+
+ mm.map((i,n)=>pb(`Problema ${n+2} · ${a[3].includes(i)?'Lo has marcado':'También es habitual'}`,PRO[i][0],PRO[i][1],OYE[i],r===5&&i===3?'Las horas se van en empezar de cero con cada persona. Con un recorrido claro, <strong>la siguiente no te obliga a inventarlo otra vez</strong>.':r===5&&i===6?CREE[6]:cree(i,ok),r===5&&i===3?['Reserva dos horas a la semana.','Úsalas para hablar con personas que tengan el problema que sabes acompañar.']:HAZ[i])).join('');
+ $('pr').textContent=PR[r];$('copia').onclick=copia;
+ $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
+ $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
+ $('nx').textContent='dos formas de seguir';$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,t:(r===5?'estoy empezando':r===4?(freno?'me frena ofrecerme':'los cuatro pasos aguantan'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Versión de prueba: todavía no se puede reservar.';$('msgk').textContent='';
+ $('res').hidden=false;if(ir){$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 }
-$('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Es una prueba: '+($('taller').hidden?'todavía no se puede pedir hora con Kate.':'todavía no se puede reservar plaza ni pagar.')};
-$('kate').onclick=()=>{$('msgk').textContent='Es una prueba: todavía no se puede pedir hora con Kate.'};
+$('f').onsubmit=e=>{e.preventDefault();$('msg').textContent='Es una prueba: todavía no se puede reservar plaza ni pagar.'};
+$('kate').onclick=()=>{$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);filtra([])};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
 const start=d=>{nuevo();if(d?.v===V){({a,at,txt,orden}=d)}at>N?fin():pinta()};
