@@ -26,11 +26,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero header{border-bottom:1.5px solid #F3E9D2;padding-bottom:20px}.hero header .w{display:flex;justify-content:space-between;align-items:center;gap:16px}.hero header span{font:500 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--naranja);text-align:right}.hero header img{display:block;height:22px;width:auto;filter:brightness(0) invert(1)}
 .cab{max-width:860px;margin:44px auto 0}
 .cab .txt{padding-bottom:30px}.cab h1{font-size:clamp(38px,5.6vw,68px);text-wrap:balance;color:#fff}.cab h1 b{color:#fff;margin-bottom:6px}.cab .txt{text-align:center}.cab h1 em{color:var(--naranja);display:block}.cab h1 span{display:block;font-size:.56em;line-height:1.12;margin-top:.3em}.cab .txt .ey{font:500 14px/1 var(--mono);color:var(--cielo);margin:0 auto 18px}.cab .txt p{margin-inline:auto;font-size:20px;line-height:1.4;margin-top:16px;max-width:30em}
-#q{position:relative;color:var(--tinta);background:#fff;border:3px solid var(--naranja);border-radius:24px;max-width:720px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 34px;overflow:hidden;text-align:center;box-shadow:0 24px 60px -12px #00000080}
-.tope{position:relative;background:var(--naranja);margin:0 calc(-1*clamp(16px,4vw,36px)) 30px;padding:14px clamp(16px,4vw,36px) 18px}
-.tope span{display:block;min-height:44px;font:500 16px/44px var(--mono)}
-.tope button{position:absolute;left:clamp(16px,4vw,36px);top:14px;min-height:44px;background:none;border:0;padding:0;font:500 15px var(--mono);text-decoration:underline;text-underline-offset:4px}
-.barra{height:10px;border-radius:10px;background:#0B364030;overflow:hidden}.barra i{display:block;height:100%;border-radius:10px;background:var(--tinta);transition:width .3s}
+#q{position:relative;color:var(--tinta);background:#fff;border:0;border-radius:22px;max-width:720px;margin:0 auto;padding:28px clamp(16px,4vw,36px) 34px;text-align:center;box-shadow:0 24px 60px -12px #00000080}
+.tope{position:relative;margin-bottom:6px}
+.tope span{display:block;min-height:44px;margin-top:8px;font:500 15px/44px var(--mono);color:#B03A15}
+.tope button{position:absolute;left:0;bottom:0;min-height:44px;background:none;border:0;padding:0;font:15px var(--mono);color:var(--suave);text-decoration:underline;text-underline-offset:4px}
+.barra{height:6px;border-radius:6px;background:#DDEBF3;overflow:hidden}.barra i{display:block;height:100%;border-radius:6px;background:var(--teja);transition:width .3s}
 #q h2{font-size:clamp(32px,4.6vw,46px);line-height:1.06;margin:0 auto 26px;max-width:15em;text-wrap:balance;outline:0}
 [hidden]{display:none!important}
 .pares{margin-top:30px}.pares>div{display:grid;grid-template-columns:1fr 1.2fr;gap:6px 40px;padding:20px 0;border-top:1px solid #ffffff40}.pares h3{color:var(--cielo)}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .metas{grid-template-columns:1fr 1fr}.metas button{display:block;text-align:center;padding:22px 10px 20px;font-weight:400}.metas b{display:block;font:400 clamp(38px,6.4vw,60px)/1 var(--display);white-space:nowrap;margin-bottom:8px}
 .varias button::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--tinta);border-radius:6px;background:#fff}.varias button[aria-pressed=true]::before{border-color:#fff;background:var(--naranja);box-shadow:inset 0 0 0 3px #fff}
 @media(min-width:721px){.varias{grid-template-columns:1fr 1fr}}
-#q .fila{justify-content:center}#q .sale{font:500 15px/1.3 var(--mono);color:#B03A15;margin-bottom:14px}#q .fin h2{font-size:clamp(44px,7.4vw,76px);line-height:1;margin-bottom:18px;max-width:none}#q .fin h2 b{display:block;font:400 1em/1 var(--display);text-transform:uppercase}#q .fin h2 em{font-style:normal;color:var(--teja)}#q .fin h2 small{display:block;font-size:.5em;margin-top:.3em;color:var(--suave)}#q .fin p.ex{max-width:26em;margin:0 auto 24px;font-size:20px;line-height:1.4}
+#q .fila{justify-content:center}#q .fin{padding-top:10px}#q .sale{font:500 15px/1.3 var(--mono);color:#B03A15;margin-bottom:14px}#q .fin h2{font-size:clamp(44px,7.4vw,76px);line-height:1;margin-bottom:18px;max-width:none}#q .fin h2 b{display:block;font:400 1em/1 var(--display);text-transform:uppercase}#q .fin h2 em{font-style:normal;color:var(--teja)}#q .fin h2 small{display:block;font-size:.5em;margin-top:.3em;color:var(--suave)}#q .fin p.ex{max-width:26em;margin:0 auto 24px;font-size:20px;line-height:1.4}
 textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--papel);border:1.5px solid var(--suave);border-radius:14px;padding:14px 16px;min-height:120px;resize:vertical}
 .fila{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
 .cta{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:56px;padding:16px 28px;border:0;border-radius:99px;background:var(--teja);color:#fff;font:500 16px/1.25 var(--mono);text-decoration:none;transition:background .2s}
@@ -124,7 +124,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 @media(max-width:720px){
 .hero{padding-top:16px}.hero header{padding-bottom:16px}.hero header img{height:18px}.hero header span{font-size:11px;letter-spacing:.05em}
 .cab{margin-top:24px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:38px}.cab .txt .ey{font-size:13px;margin-bottom:12px}
-#q{padding-bottom:22px;border-radius:20px}.tope{margin-bottom:22px;padding-block:6px 14px}.tope button{top:6px}#q h2{font-size:31px;margin-bottom:18px}
+#q{padding-block:20px 22px;border-radius:20px}.tope{margin-bottom:2px}#q h2{font-size:31px;margin-bottom:18px}
 .ops{gap:10px}.ops button{padding:11px 14px;min-height:54px;font-size:18px}.metas button{padding:18px 6px 16px;font-size:16px}
 .eco,.exp,.frn,.dos,.ej,.men,.voces,.ins,.cta2,.alt,.mt{grid-template-columns:1fr}.pb{padding:24px 18px}.mt>div{padding:16px 18px 20px}.pr-h .cta{width:100%}.ruta{margin-top:30px}.ruta li{grid-template-columns:40px minmax(0,1fr);gap:14px;padding-bottom:26px}.ruta li::before{left:18px;top:20px;bottom:-20px}.ruta i{width:40px;height:40px;font-size:18px}.ruta .aqui>div{padding:18px 18px 20px}.ruta .aqui p{font-size:19px}.nums{gap:8px;font-size:15px}.nums div{padding:14px 11px}.nums b{font-size:44px}.eco>div:first-child{padding-left:20px}
 .bl div{grid-template-columns:1fr}.men article{grid-template-columns:96px minmax(0,1fr)}.men img{width:96px;height:122px}
@@ -338,7 +338,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#taller"]'))ev['Pulsó ver el taller']='Sí'});
 const mezcla=n=>{const x=[...Array(n).keys()];for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
 const nuevo=()=>{id=([...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''));turno=0;ultimo=hecho=frase='';ev={};a=[];at=META;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.o.map((_,i)=>i))};
-function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="tope"><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}<div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div></div>`}
+function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="tope"><div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
 function pinta(foco){
  const c=$('q');$('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops${at===META?' metas':''}">${orden[at].map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${at===META?q.o[i].replace(/^(\S+ €) /,'<b>$1</b> '):q.o[i]}</button>`).join('')}</div>`;
@@ -388,7 +388,7 @@ function fin(ir){
  at=N+1;const v=vis();Q.forEach((_,i)=>{if(!v.includes(i))a[i]=null});
  const ok=[a[4]===3&&a[5]===2,a[6]===3||a[6]===4,a[1]===3,a[7]===4],f=ok.indexOf(false),empieza=sinCobrar()||a[6]===6,freno=a[8]>0,r=empieza?5:f<0?4:f,duda=r===0&&a[4]===3&&a[5]===3,Y=r===0?{...R[0],l:foco(a[4],a[5])[1],...(duda?{t:'<b>Por comprobar:</b> el foco'}:{})}:r===1?{...R[1],l:DIF[a[6]][1],...(a[6]===5?{e:['Escribe a la última persona que te pagó: «¿Por qué me elegiste a mí?».','Copia su respuesta tal cual, sin arreglarla.','Con esas palabras, escribe a quién acompañas y a dónde llega.']}:{})}:r===2?{...R[2],l:PROC[a[1]][1]}:R[r],X={...Y,t:!freno?Y.t:r===4?'<b>Te frena</b> ofrecerte':r===5?Y.t:Y.t+', y te frena ofrecerte',l:r===4&&freno?'Por lo que cuentas, los cuatro pasos aguantan. Lo que falta es decirlo cuando tienes delante a quien lo necesita.':Y.l};
  $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(el foco|la diferenciación|el proceso|el sistema|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');
- $('q').innerHTML=`<div class="tope"><span>Tu resultado</span><div class="barra"><i style="width:100%"></i></div></div><div class="fin"><p class="sale">Tu plan para ${eur(meta())} € al mes</p><h2 tabindex="-1">${$('rt').innerHTML}</h2><p class="ex">${r===5?'Lo que toca es la primera persona que te pague.':AGENDA[a[0]]}</p><a class="cta" href="#res">Ver mi plan</a><div class="fila"><button class="lk" id="atras">Cambiar respuestas</button></div></div>`;
+ $('q').innerHTML=`<div class="fin"><p class="sale">Tu plan para ${eur(meta())} € al mes</p><h2 tabindex="-1">${$('rt').innerHTML}</h2><p class="ex">${r===5?'Lo que toca es la primera persona que te pague.':AGENDA[a[0]]}</p><a class="cta" href="#res">Ver mi plan</a><div class="fila"><button class="lk" id="atras">Cambiar respuestas</button></div></div>`;
  $('atras').onclick=()=>{at=META;$('res').hidden=true;pinta(true)};
  $('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
  const dato=i=>ok[i]?(i===1?(a[6]===3?'La última persona conectó con tu forma de ser y comunicar.':'La última persona se vio reflejada en tu historia.'):T[i].si):i===0?(BIO[a[4]]||a[4]===3?foco(a[4],a[5])[0]:''):i===1?(DIF[a[6]]||[''])[0]:i===2?(PROC[a[1]]||[''])[0]:SIST[a[7]]||'';
