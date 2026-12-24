@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cielo{background:var(--cielo)}.tinta{background:var(--tinta);color:var(--papel)}
 /* portada y cuestionario */
 .hero{background:var(--tinta);color:var(--papel);padding:20px 0 64px}
-.hero header{border-bottom:1.5px solid #F3E9D2;padding-bottom:20px}.hero header img{display:block;height:22px;width:auto;filter:brightness(0) invert(1)}
+.hero header{border-bottom:1.5px solid #F3E9D2;padding-bottom:20px}.hero header .w{display:flex;justify-content:space-between;align-items:center;gap:16px}.hero header span{font:500 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--naranja);text-align:right}.hero header img{display:block;height:22px;width:auto;filter:brightness(0) invert(1)}
 .cab{max-width:860px;margin:44px auto 0}
 .cab .txt{padding-bottom:30px}.cab h1{font-size:clamp(38px,5.6vw,68px);text-wrap:balance;color:#fff}.cab h1 b{color:#fff;margin-bottom:6px}.cab .txt{text-align:center}.cab h1 em{color:var(--naranja);display:block}.cab h1 span{display:block;font-size:.56em;line-height:1.12;margin-top:.3em}.cab .txt .ey{font:500 14px/1 var(--mono);color:var(--cielo);margin:0 auto 18px}.cab .txt p{margin-inline:auto;font-size:20px;line-height:1.4;margin-top:16px;max-width:30em}
 #q{position:relative;color:var(--tinta);background:#fff;border:3px solid var(--naranja);border-radius:24px;max-width:720px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 34px;overflow:hidden;text-align:center;box-shadow:0 24px 60px -12px #00000080}
@@ -122,7 +122,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .hoja dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin:12px 0 0}.hoja dt,.hoja dd{margin:0;padding:8px 12px 8px 0;border-top:1px solid var(--linea)}.hoja dt{color:var(--suave)}
 .pista{margin:-12px 0 18px;font-size:17px;color:var(--suave)}.ops button:disabled{opacity:.5;cursor:default}.cta:disabled{opacity:.45;cursor:default}
 @media(max-width:720px){
-.hero{padding-top:16px}.hero header{padding-bottom:16px}.hero header img{height:18px}
+.hero{padding-top:16px}.hero header{padding-bottom:16px}.hero header img{height:18px}.hero header span{font-size:11px;letter-spacing:.05em}
 .cab{margin-top:24px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:38px}.cab .txt .ey{font-size:13px;margin-bottom:12px}
 #q{padding-bottom:22px;border-radius:20px}.tope{margin-bottom:22px;padding-block:6px 14px}.tope button{top:6px}#q h2{font-size:31px;margin-bottom:18px}
 .ops{gap:10px}.ops button{padding:11px 14px;min-height:54px;font-size:18px}.metas button{padding:18px 6px 16px;font-size:16px}
@@ -131,7 +131,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .pares>div{grid-template-columns:1fr}.cta{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="hero"><header><div class="w"><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"></div></header><div class="w">
+<div class="hero"><header><div class="w"><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"><span>Tu plan paso a paso</span></div></header><div class="w">
 <div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu plan para ingresar <em>2.000 € al mes</em> <span>con tu negocio de terapia, coaching o formación</span></h1>
 <p>Contesta once preguntas. Verás en qué punto del camino estás, dónde se rompe y qué toca después.</p></div></div>
 <main id="q"></main>
