@@ -114,6 +114,8 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .dos p{margin-top:10px}.dos div+div h3{color:#FFC2AC}
 .ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
 .ej ol{padding-left:1.3em;display:grid;gap:14px;font-size:21px;line-height:1.4}.ej li::marker{font-family:var(--display);color:var(--teja)}
+/* resultado «bases definidas»: solo llamada */
+.solo #v1,.solo #taller,.solo #plaza,body:not(.solo) #cierre{display:none}#cierre .precio{font-size:clamp(80px,13vw,150px)}#fil .antes{margin-bottom:14px}#filtro #fsig{margin-top:0}
 /* taller */
 .bl{display:grid;gap:0;margin-top:32px;border-top:1.5px solid var(--tinta)}
 .bl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 32px;padding:20px 0;border-bottom:1.5px solid var(--tinta)}
@@ -166,7 +168,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 <section class="eco"><div><p>Si los próximos tres meses son como los últimos</p><blockquote id="miedo"></blockquote></div><div><p>Lo más valioso para ti si entraran clientes todos los meses</p><blockquote id="deseo"></blockquote></div></section>
 <section class="band" id="next"><div class="w"><h2>Tu siguiente paso: <b id="nx"></b></h2><div class="vias">
 <article id="v1"><small>Quiero conocer más</small><strong>14 €</strong><h3>Taller en directo</h3><p>Me interesa y quiero ver cómo trabajáis antes de decidir nada. En dos horas <strong>salgo con el primer borrador de mi programa</strong>.</p><a class="cta" href="#taller">Ver el taller</a></article>
-<article id="v2"><small>Ya lo tengo claro</small><strong>30 min</strong><h3>Llamada de claridad</h3><p>Quiero crear mi programa, llegar a <span id="v2m"></span> y <strong>saber qué paso tengo que mejorar primero</strong>.</p><button class="cta" id="kate" aria-expanded="false" aria-controls="filtro">Ver si es para mí</button></article></div>
+<article id="v2"><small id="v2s">Ya lo tengo claro</small><strong>30 min</strong><h3 id="v2h">Llamada de claridad</h3><p id="v2p"></p><button class="cta" id="kate" aria-expanded="false" aria-controls="filtro">Ver si es para mí</button></article></div>
 <div id="filtro" hidden><div id="fil"></div><p class="msg" id="msgk" role="status"></p></div></div></section>
 <section class="band rosa" id="taller"><div class="w"><h2><b>El taller:</b> dos horas para escribirlo</h2><p id="hon"></p><p style="max-width:36em;margin-top:18px">En directo y en grupo, con Kate y María. No vienes a tomar apuntes: <strong>escribes, lo lees en voz alta y lo corriges</strong>.</p>
 <div class="bl" id="bl"></div>
@@ -181,6 +183,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 <label><input type="radio" name="d" id="d20" value="20"><span><b>Miércoles 20 de enero</b>18:30, hora de España</span></label></fieldset>
 <button class="cta">Quiero mi plaza</button><p class="msg" id="msg" role="status"></p></form></div>
 </section>
+<section class="band tinta" id="cierre"><div class="w ins"><div class="precio">30 min</div><div><p>Un cuestionario solo sabe lo que tú le cuentas. <strong>Kate te pregunta lo que aquí no ha salido</strong>.</p><a class="cta" href="#next">Contárselo a Kate</a></div></div></section>
 <section class="hoja"><div class="w"><button class="lk" id="otra">Repetir el diagnóstico</button></div></section>
 </div>
 <footer class="pie"><a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></footer>
@@ -307,7 +310,7 @@ const R=[
 {t:'<b>Se rompe</b> en «la diferenciación»',e:['Escribe: «Acompaño a… que ahora… a llegar a…». Sin nombrar tu herramienta.','Díselo a cinco personas que no sepan nada de tu sector.','Pídeles que lo repitan con sus palabras. Donde duden, ahí hay que corregir.']},
 {t:'<b>Se rompe</b> en «el proceso»',e:['Piensa en alguien a quien ayudaste de verdad. Escribe cómo llegó y cómo se fue.','Anota los tres cambios que ocurrieron en medio, en orden.','Escríbelos como logros de esa persona, sin poner tus herramientas.']},
 {t:'<b>Se rompe</b> en «el sistema»',l:'Por lo que cuentas, se entiende qué ofreces, te eligen por algo que es tuyo y la última persona terminó su programa. Pero todavía no tienes unos pasos que repitas cada semana para que lleguen clientes. El taller no trabaja ese paso. Antes de tocar el marketing, conviene mirar si quien lo lee entiende lo mismo que tú.',e:['Apunta qué hiciste antes de que llegara cada una de tus tres últimas personas.','Busca lo que se repite. Ese es tu primer paso.','Repítelo el mismo día durante cuatro semanas y apunta cuántas conversaciones salen.']},
-{t:'<b>Por lo que cuentas,</b> aguanta',l:'Los cuatro pasos se sostienen con lo que has contestado. Desde fuera a veces se ve otra cosa, y eso no lo detecta un cuestionario. Kate puede mirarlo contigo.',e:['Pide a alguien que no te conozca que lea tu bio y te diga qué haces.','Pregunta a la última persona que te pagó qué le hizo decidirse.','Compara las dos respuestas con lo que pone en tu web.']},
+{t:'<b>Por lo que cuentas,</b> tienes las bases definidas',l:'Foco, diferenciación, proceso y sistema: los cuatro se sostienen con lo que has contestado. Pero un cuestionario solo sabe lo que tú le cuentas, y desde dentro no se ve todo. Si todavía no ingresas lo que quieres, algo se está trabando y aquí no ha salido.',e:['Pide a alguien que no te conozca que lea tu bio y te diga qué haces.','Pregunta a la última persona que te pagó qué le hizo decidirse.','Compara las dos respuestas con lo que pone en tu web.']},
 {t:'<b>Aún no se rompe:</b> está empezando',l:'Todavía no cobras por acompañar. Decirte ahora qué falla en tu negocio sería inventarlo. Lo que toca es la primera persona que te pague.',e:['Escribe en una frase qué problema sabes acompañar, sin nombrar tu herramienta.','Busca a tres personas que lo tengan y pregúntales qué han probado ya.','A una de ellas, dile cómo la acompañarías y cuánto cuesta.']}];
 const BIO=[['Se lee tu profesión, no el problema que resuelves.','Tu bio dice tu profesión o tus herramientas. No dice qué problema resuelves ni a quién.'],
 ['Se lee una invitación, no a quién ayudas.','Tu bio invita a reservar, pero no dice para qué ni a quién.'],
@@ -385,6 +388,25 @@ const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y 
 ['¿Has acompañado ya a alguien, aunque fuera gratis?',['Sí','Todavía no'],[1],'Para la llamada hace falta haber acompañado a alguien, porque el programa sale de ahí. En el taller defines a quién y con qué.'],
 ['Son doce semanas, desde el 2 de febrero. ¿Puedes reservarle unas horas cada semana?',['Sí','Tendría que organizarme, pero sí','Ahora mismo no'],[2],'Sin horas, el programa se queda a medias. El taller son dos horas y te llevas el borrador para cuando puedas.'],
 ['Si ves que encaja contigo, ¿puedes invertir en un programa?',['Sí','Sí, si puedo pagarlo a plazos','Ahora mismo no'],[2],'Si ahora no puedes invertir en un programa, el taller te da un primer paso por 14 €.']];
+/* resultado «bases definidas»: [ingresa ya su meta, en qué ayudar, quiere hablar] */
+const KS=['Llamada: ingresa su meta','Llamada: quiere hablar'],ING=['Sí, todos los meses','Unos meses sí y otros no','Todavía no'],HAB=['Sí, quiero la llamada','Prefiero contarlo antes por mensaje','Ahora mismo no'];
+let ayuda='';
+function filtraS(b){
+ const n=b.length,c=$('fil'),m=eur(meta())+' € al mes';$('msgk').textContent='';ev[KS[0]]=n>0?ING[b[0]]:'';ev[KS[1]]=n>2?HAB[b[2]]:'';ev['Llamada: resultado']=n<3?'Sin terminar':b[2]===2?'Ahora no':'Pasa';
+ const cb=t=>`<div class="paso"><span>${t}</span>${n?'<button class="lk" id="fatras">Volver</button>':''}</div>`,ops=o=>`<div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;
+ if(n===0)c.innerHTML=cb('Antes de la llamada: 1 de 3')+`<h3 tabindex="-1">¿Ingresas ya ${m} con tu negocio?</h3>`+ops(ING);
+ else if(n===1)c.innerHTML=cb('Antes de la llamada: 2 de 3')+(b[0]?'<p class="antes">Entonces algo se está trabando, aunque aquí no haya salido.</p>':'')+`<h3 tabindex="-1" id="labB">¿En qué sientes que podríamos ayudarte?</h3><textarea id="ayuda" aria-labelledby="labB" maxlength="400" placeholder="Cuéntalo con tus palabras"></textarea><div class="fila"><button class="cta" id="fsig">Seguir</button><button class="lk" id="fns">No lo sé</button></div>`;
+ else if(n===2)c.innerHTML=cb('Antes de la llamada: 3 de 3')+'<h3 tabindex="-1">¿Harías una llamada de 30 minutos con Kate para mirarlo?</h3>'+ops(HAB);
+ else if(b[2]===2)c.innerHTML=cb('Tu siguiente paso')+'<h3 tabindex="-1">De acuerdo, lo dejamos aquí</h3><p>Haz una prueba: pide a alguien que no te conozca que lea tu bio y te diga qué haces. Si no coincide con lo que querías decir, ahí tienes por dónde empezar.</p>';
+ else{c.innerHTML=cb('Tu siguiente paso')+`<h3 tabindex="-1">${b[2]?'Cuéntaselo a Kate por mensaje':'Escribe a Kate y buscáis hora'}</h3><p>${b[2]?'Kate lee lo que le cuentas y te contesta por WhatsApp. Si hace falta verlo con calma, te propondrá la llamada.':'Kate busca contigo dónde se está trabando. Si Valor Único, nuestro programa, encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá. La llamada no tiene coste.'}</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir a Kate</button>`;
+  const t=ayuda.trim().replace(/[.\s]+$/,'');
+  $('mens').textContent=`Tu mensaje: «Hola, Kate. He hecho el diagnóstico y me ha salido que tengo las bases definidas. ${[`Ya ingreso ${m}.`,`Unos meses ingreso ${m} y otros no.`,`Quiero llegar a ${m} y todavía no los ingreso.`][b[0]]}${t?` Creo que podríais ayudarme en esto: ${t}.`:' No sé qué se me está escapando.'}${b[2]?' ¿Cómo lo ves?':' ¿Cuándo podemos hablar?'}»`;
+  $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir a Kate desde aquí.'}}
+ if($('ayuda')){const x=$('ayuda');x.value=ayuda;const e=()=>{ayuda=x.value;$('fsig').disabled=!ayuda.trim()};x.oninput=e;e();$('fsig').onclick=()=>filtraS([...b,0]);$('fns').onclick=()=>{ayuda='';filtraS([...b,0])}}
+ c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtraS([...b,+x.dataset.f]));
+ if($('fatras'))$('fatras').onclick=()=>filtraS(b.slice(0,-1));
+ c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
+}
 function filtra(b){
  const qs=PRE.map((_,i)=>i).filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
  PRE.forEach((_,i)=>{const k=qs.indexOf(i);ev[KP[i]]=k>=0&&k<n?PRE[i][1][b[k]]:''});ev['Llamada: resultado']=no!==undefined?'Al taller':n===qs.length?'Pasa':'Sin terminar';
@@ -393,7 +415,7 @@ function filtra(b){
  else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div><h3 tabindex="-1">${q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Kate mira contigo tu resultado y te dice qué haría primero. Si Valor Único, nuestro programa, encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá. La llamada no tiene coste.</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir a Kate</button>`;
   $('mens').textContent=`Tu mensaje: «Hola, Kate. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero crear mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
-  $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede pedir hora con Kate.'}}
+  $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir a Kate desde aquí.'}}
  if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
 }
@@ -401,7 +423,7 @@ function fin(ir){
  $('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  at=N+1;const v=vis();Q.forEach((_,i)=>{if(!v.includes(i))a[i]=null});
  const ok=[a[4]===3&&a[5]===2,a[6]===3||a[6]===4,a[1]===3,a[7]===4],f=ok.indexOf(false),empieza=sinCobrar()||a[6]===6,freno=a[8]>0,r=empieza?5:f<0?4:f,duda=r===0&&a[4]===3&&a[5]===3,Y=r===0?{...R[0],l:foco(a[4],a[5])[1],...(duda?{t:'<b>Por comprobar:</b> el foco'}:{})}:r===1?{...R[1],l:DIF[a[6]][1],...(a[6]===5?{e:['Escribe a la última persona que te pagó: «¿Por qué me elegiste a mí?».','Copia su respuesta tal cual, sin arreglarla.','Con esas palabras, escribe a quién acompañas y a dónde llega.']}:{})}:r===2?{...R[2],l:PROC[a[1]][1]}:R[r],X={...Y,t:!freno?Y.t:r===4?'<b>Te frena</b> ofrecerte':r===5?Y.t:Y.t+', y te frena ofrecerte',l:r===4&&freno?'Por lo que cuentas, los cuatro pasos aguantan. Lo que falta es decirlo cuando tienes delante a quien lo necesita.':Y.l};
- $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(«el foco»|el foco|«la diferenciación»|«el proceso»|«el sistema»|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');
+ $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(«el foco»|el foco|«la diferenciación»|«el proceso»|«el sistema»|está empezando|las bases definidas|ofrecerte)/,'$1<em>$2</em>');
  $('q').innerHTML=`<div class="fin"><p class="sale">Tu ruta para ${eur(meta())} € al mes</p><h2 tabindex="-1">${$('rt').innerHTML}</h2><p class="ex">${r===5?'Lo que toca es la primera persona que te pague.':AGENDA[a[0]]}</p><a class="cta" href="#linea">Ver mi ruta</a><div class="fila"><button class="lk" id="atras">Cambiar respuestas</button></div></div>`;
  $('atras').onclick=()=>{at=META;$('res').hidden=true;pinta(true)};
  $('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
@@ -423,11 +445,13 @@ function fin(ir){
  $('pr').textContent=PR[r];$('copia').onclick=copia;
  $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
- $('nx').textContent='dos formas de seguir';$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,t:(r===5?'estoy empezando':r===4?(freno?'me frena ofrecerme':'los cuatro pasos aguantan'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Todavía no se puede reservar plaza.';$('msgk').textContent='';
+ const solo=r===4&&!freno;document.body.classList.toggle('solo',solo);[...KP,...KS,'Llamada: resultado'].forEach(k=>delete ev[k]);
+ $('nx').textContent=solo?'una mirada de fuera':'dos formas de seguir';$('v2s').textContent=solo?'Llamada de claridad':'Ya lo tengo claro';$('v2h').textContent=solo?'Que alguien lo mire contigo':'Llamada de claridad';$('kate').textContent=solo?'Contárselo a Kate':'Ver si es para mí';
+ $('v2p').innerHTML=solo?'Kate no conoce tu negocio, y por eso ve lo que tú ya das por hecho. Primero cuéntanos <strong>en qué crees que podríamos ayudarte</strong>.':'Quiero crear mi programa, llegar a <span id="v2m"></span> y <strong>saber qué paso tengo que mejorar primero</strong>.';if(!solo)$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,solo,t:(r===5?'estoy empezando':r===4?(freno?'me frena ofrecerme':'tengo las bases definidas'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Todavía no se puede reservar plaza.';$('msgk').textContent='';
  hecho=X.t.replace(/<\/?b>/g,'');frase=txt;$('res').hidden=false;if(ir){manda();$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 }
 $('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fecha elegida']=({16:'Sábado 16 de enero',20:'Miércoles 20 de enero'})[new FormData(e.target).get('d')]||'';manda();$('msg').textContent='Todavía no se puede reservar plaza ni pagar.'};
-$('kate').onclick=()=>{$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);filtra([])};
+$('kate').onclick=()=>{$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);(caso.solo?filtraS:filtra)([])};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
 const start=d=>{nuevo();if(d?.v===V){({a,at,txt,orden}=d)}at>N?fin():pinta()};
