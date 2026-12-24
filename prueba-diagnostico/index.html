@@ -18,28 +18,30 @@ h1 b,h2 b{display:block;font:400 1.02em/1.04 var(--display);text-transform:upper
 h3{font:400 30px/1.08 var(--serif)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--teja);outline-offset:3px}
-.aviso{background:var(--cielo);color:var(--tinta);font:14px/1.4 var(--mono);text-align:center;padding:8px 16px}
 .w{max-width:1080px;margin:0 auto;padding-inline:20px}
 .band{padding-block:clamp(52px,8vw,96px)}
 .cielo{background:var(--cielo)}.tinta{background:var(--tinta);color:var(--papel)}
 /* portada y cuestionario */
 .hero{background:var(--tinta);color:var(--papel);padding:20px 0 64px}
-.hero header img{height:26px;width:auto;filter:brightness(0) invert(1)}
-.cab{max-width:860px;margin:28px auto 0}
+.hero header{border-bottom:1.5px solid #F3E9D2;padding-bottom:20px}.hero header img{display:block;height:22px;width:auto;filter:brightness(0) invert(1)}
+.cab{max-width:860px;margin:44px auto 0}
 .cab .txt{padding-bottom:30px}.cab h1{font-size:clamp(38px,5.6vw,68px);text-wrap:balance;color:#fff}.cab h1 b{color:#fff;margin-bottom:6px}.cab .txt{text-align:center}.cab h1 em{color:var(--naranja);display:block}.cab h1 span{display:block;font-size:.56em;line-height:1.12;margin-top:.3em}.cab .txt .ey{font:500 14px/1 var(--mono);color:var(--cielo);margin:0 auto 18px}.cab .txt p{margin-inline:auto;font-size:20px;line-height:1.4;margin-top:16px;max-width:30em}
-#q{position:relative;color:var(--tinta);background:#fff;border:0;border-radius:22px;max-width:860px;margin:0 auto;padding:24px clamp(18px,4vw,44px) 28px;box-shadow:0 10px 0 var(--teja)}
-.barra{height:6px;border-radius:6px;background:#DDEBF3;overflow:hidden}.barra i{display:block;height:100%;background:var(--teja);transition:width .3s}
-.meta{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:14px var(--mono);color:var(--suave)}
-.meta button{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-#q h2{font-size:clamp(29px,4.2vw,42px);line-height:1.06;margin:4px 0 20px;outline:0}
+#q{position:relative;color:var(--tinta);background:#fff;border:3px solid var(--naranja);border-radius:24px;max-width:720px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 34px;overflow:hidden;text-align:center;box-shadow:0 24px 60px -12px #00000080}
+.tope{position:relative;background:var(--naranja);margin:0 calc(-1*clamp(16px,4vw,36px)) 30px;padding:14px clamp(16px,4vw,36px) 18px}
+.tope span{display:block;min-height:44px;font:500 16px/44px var(--mono)}
+.tope button{position:absolute;left:clamp(16px,4vw,36px);top:14px;min-height:44px;background:none;border:0;padding:0;font:500 15px var(--mono);text-decoration:underline;text-underline-offset:4px}
+.barra{height:10px;border-radius:10px;background:#0B364030;overflow:hidden}.barra i{display:block;height:100%;border-radius:10px;background:var(--tinta);transition:width .3s}
+#q h2{font-size:clamp(32px,4.6vw,46px);line-height:1.06;margin:0 auto 26px;max-width:15em;text-wrap:balance;outline:0}
 [hidden]{display:none!important}
 .pares{margin-top:30px}.pares>div{display:grid;grid-template-columns:1fr 1.2fr;gap:6px 40px;padding:20px 0;border-top:1px solid #ffffff40}.pares h3{color:var(--cielo)}
-.ops{display:grid;gap:10px}
-.ops button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--papel);border:1.5px solid var(--linea);border-radius:14px;padding:14px 16px;min-height:58px;line-height:1.3;transition:border-color .15s,background .15s}
-.ops button::before{content:"";flex:none;width:20px;height:20px;border:1.5px solid var(--tinta);border-radius:50%;background:#fff}
-.ops button[aria-pressed=true]{background:#E6F3FD;border-color:var(--tinta)}
-.ops button[aria-pressed=true]::before{background:var(--teja);box-shadow:inset 0 0 0 4px #fff}
-@media(hover:hover){.ops button:hover{border-color:var(--tinta);background:#E6F3FD}}
+.ops{display:grid;gap:12px}
+.ops button{display:flex;gap:14px;align-items:center;text-align:left;background:#DDEEFB;border:2px solid #A9CFEC;border-radius:14px;padding:15px 20px;min-height:62px;font-weight:700;line-height:1.3;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.ops button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+@media(hover:hover){.ops button:not(:disabled):hover{background:var(--tinta);border-color:var(--tinta);color:#fff;transform:translateY(-2px)}}
+.metas{grid-template-columns:1fr 1fr}.metas button{display:block;text-align:center;padding:22px 10px 20px;font-weight:400}.metas b{display:block;font:400 clamp(38px,6.4vw,60px)/1 var(--display);white-space:nowrap;margin-bottom:8px}
+.varias button::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--tinta);border-radius:6px;background:#fff}.varias button[aria-pressed=true]::before{border-color:#fff;background:var(--naranja);box-shadow:inset 0 0 0 3px #fff}
+@media(min-width:721px){.varias{grid-template-columns:1fr 1fr}}
+#q .fila{justify-content:center}#q .sale{font:500 15px/1.3 var(--mono);color:#B03A15;margin-bottom:14px}#q .fin h2{font-size:clamp(44px,7.4vw,76px);line-height:1;margin-bottom:18px;max-width:none}#q .fin h2 b{display:block;font:400 1em/1 var(--display);text-transform:uppercase}#q .fin h2 em{font-style:normal;color:var(--teja)}#q .fin h2 small{display:block;font-size:.5em;margin-top:.3em;color:var(--suave)}#q .fin p.ex{max-width:26em;margin:0 auto 24px;font-size:20px;line-height:1.4}
 textarea{width:100%;font:19px/1.45 var(--texto);color:inherit;background:var(--papel);border:1.5px solid var(--suave);border-radius:14px;padding:14px 16px;min-height:120px;resize:vertical}
 .fila{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
 .cta{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:56px;padding:16px 28px;border:0;border-radius:99px;background:var(--teja);color:#fff;font:500 16px/1.25 var(--mono);text-decoration:none;transition:background .2s}
@@ -118,20 +120,18 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .hoja{background:#fff;border-top:1.5px dashed var(--suave);padding-block:32px;font-size:16px}
 .hoja summary{cursor:pointer;min-height:44px;font:500 15px/1.5 var(--mono)}
 .hoja dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin:12px 0 0}.hoja dt,.hoja dd{margin:0;padding:8px 12px 8px 0;border-top:1px solid var(--linea)}.hoja dt{color:var(--suave)}
-.pista{margin:-10px 0 14px;font-size:17px;color:var(--suave)}.varias button::before{border-radius:6px!important}.ops button:disabled{opacity:.5;cursor:default}.cta:disabled{opacity:.45;cursor:default}
+.pista{margin:-12px 0 18px;font-size:17px;color:var(--suave)}.ops button:disabled{opacity:.5;cursor:default}.cta:disabled{opacity:.45;cursor:default}
 @media(max-width:720px){
-.hero{padding-top:16px}.hero header img{height:21px}
-.cab{margin-top:18px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:38px}.cab .txt .ey{font-size:13px;margin-bottom:12px}
-#q{padding:16px 16px 20px;border-radius:18px;box-shadow:0 7px 0 var(--teja)}#q h2{font-size:28px;margin-bottom:14px}
-.ops button{padding:11px 14px;min-height:52px;font-size:18px}
+.hero{padding-top:16px}.hero header{padding-bottom:16px}.hero header img{height:18px}
+.cab{margin-top:24px}.cab .txt{padding-bottom:18px}.cab .txt p{font-size:17px;margin-top:10px}.cab h1{font-size:38px}.cab .txt .ey{font-size:13px;margin-bottom:12px}
+#q{padding-bottom:22px;border-radius:20px}.tope{margin-bottom:22px;padding-block:6px 14px}.tope button{top:6px}#q h2{font-size:31px;margin-bottom:18px}
+.ops{gap:10px}.ops button{padding:11px 14px;min-height:54px;font-size:18px}.metas button{padding:18px 6px 16px;font-size:16px}
 .eco,.exp,.frn,.dos,.ej,.men,.voces,.ins,.cta2,.alt,.mt{grid-template-columns:1fr}.pb{padding:24px 18px}.mt>div{padding:16px 18px 20px}.pr-h .cta{width:100%}.ruta{margin-top:30px}.ruta li{grid-template-columns:40px minmax(0,1fr);gap:14px;padding-bottom:26px}.ruta li::before{left:18px;top:20px;bottom:-20px}.ruta i{width:40px;height:40px;font-size:18px}.ruta .aqui>div{padding:18px 18px 20px}.ruta .aqui p{font-size:19px}.nums{gap:8px;font-size:15px}.nums div{padding:14px 11px}.nums b{font-size:44px}.eco>div:first-child{padding-left:20px}
 .bl div{grid-template-columns:1fr}.men article{grid-template-columns:96px minmax(0,1fr)}.men img{width:96px;height:122px}
 .pares>div{grid-template-columns:1fr}.cta{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="aviso">Versión de prueba: guarda las respuestas, pero no cobra</div>
-<div class="hero"><div class="w">
-<header><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"></header>
+<div class="hero"><header><div class="w"><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"></div></header><div class="w">
 <div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu plan para ingresar <em>2.000 € al mes</em> <span>con tu negocio de terapia, coaching o formación</span></h1>
 <p>Contesta once preguntas. Verás en qué punto del camino estás, dónde se rompe y qué toca después.</p></div></div>
 <main id="q"></main>
@@ -338,10 +338,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#taller"]'))ev['Pulsó ver el taller']='Sí'});
 const mezcla=n=>{const x=[...Array(n).keys()];for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
 const nuevo=()=>{id=([...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''));turno=0;ultimo=hecho=frase='';ev={};a=[];at=META;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.o.map((_,i)=>i))};
-function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><div class="meta"><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
+function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="tope"><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}<div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div></div>`}
 function pinta(foco){
  const c=$('q');$('tit').querySelector('em').textContent=eur(meta())+' € al mes';
- if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops">${orden[at].map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${q.o[i]}</button>`).join('')}</div>`;
+ if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops${at===META?' metas':''}">${orden[at].map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${at===META?q.o[i].replace(/^(\S+ €) /,'<b>$1</b> '):q.o[i]}</button>`).join('')}</div>`;
   if(q.m){const sel=new Set(a[at]||[]);c.querySelector('h2').insertAdjacentHTML('afterend','<p class="pista" id="pista" aria-live="polite"></p>');c.insertAdjacentHTML('beforeend','<div class="fila"><button class="cta" id="sigue">Seguir</button></div>');
    const est=()=>{const lleno=sel.size>=q.m;$('pista').textContent=lleno?'Ya tienes tres. Para cambiar, quita una.':'Marca hasta tres.';$('sigue').disabled=!sel.size;c.querySelectorAll('[data-i]').forEach(b=>{const on=sel.has(+b.dataset.i);b.setAttribute('aria-pressed',on);b.disabled=lleno&&!on})};
    c.querySelector('.ops').classList.add('varias');c.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);a[at]=[...sel];est()});$('sigue').onclick=()=>{at=sig(at);pinta(true)};est()}
@@ -379,7 +379,7 @@ function filtra(b){
  else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div><h3 tabindex="-1">${q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Kate mira contigo tu resultado y te dice qué haría primero. Si Valor Único, nuestro programa, encaja contigo, te lo propondrá al final. Si no encaja, te lo dirá. La llamada no tiene coste.</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir a Kate</button>`;
   $('mens').textContent=`Tu mensaje: «Hola, Kate. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero crear mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
-  $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Es una prueba: todavía no se puede pedir hora con Kate.'}}
+  $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede pedir hora con Kate.'}}
  if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
 }
@@ -387,9 +387,10 @@ function fin(ir){
  $('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  at=N+1;const v=vis();Q.forEach((_,i)=>{if(!v.includes(i))a[i]=null});
  const ok=[a[4]===3&&a[5]===2,a[6]===3||a[6]===4,a[1]===3,a[7]===4],f=ok.indexOf(false),empieza=sinCobrar()||a[6]===6,freno=a[8]>0,r=empieza?5:f<0?4:f,duda=r===0&&a[4]===3&&a[5]===3,Y=r===0?{...R[0],l:foco(a[4],a[5])[1],...(duda?{t:'<b>Por comprobar:</b> el foco'}:{})}:r===1?{...R[1],l:DIF[a[6]][1],...(a[6]===5?{e:['Escribe a la última persona que te pagó: «¿Por qué me elegiste a mí?».','Copia su respuesta tal cual, sin arreglarla.','Con esas palabras, escribe a quién acompañas y a dónde llega.']}:{})}:r===2?{...R[2],l:PROC[a[1]][1]}:R[r],X={...Y,t:!freno?Y.t:r===4?'<b>Te frena</b> ofrecerte':r===5?Y.t:Y.t+', y te frena ofrecerte',l:r===4&&freno?'Por lo que cuentas, los cuatro pasos aguantan. Lo que falta es decirlo cuando tienes delante a quien lo necesita.':Y.l};
- $('q').innerHTML=`<div class="barra"><i style="width:100%"></i></div><div class="meta"><span>Tu resultado</span><button id="atras">Cambiar respuestas</button></div><h2 tabindex="-1" style="margin:0 0 18px">${X.t.replace(/<\/?b>/g,'')}</h2><a class="cta" href="#res">Ver por qué y qué hacer</a>`;
+ $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(el foco|la diferenciación|el proceso|el sistema|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');
+ $('q').innerHTML=`<div class="tope"><span>Tu resultado</span><div class="barra"><i style="width:100%"></i></div></div><div class="fin"><p class="sale">Tu plan para ${eur(meta())} € al mes</p><h2 tabindex="-1">${$('rt').innerHTML}</h2><p class="ex">${r===5?'Lo que toca es la primera persona que te pague.':AGENDA[a[0]]}</p><a class="cta" href="#res">Ver mi plan</a><div class="fila"><button class="lk" id="atras">Cambiar respuestas</button></div></div>`;
  $('atras').onclick=()=>{at=META;$('res').hidden=true;pinta(true)};
- $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(el foco|la diferenciación|el proceso|el sistema|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');$('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
+ $('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
  const dato=i=>ok[i]?(i===1?(a[6]===3?'La última persona conectó con tu forma de ser y comunicar.':'La última persona se vio reflejada en tu historia.'):T[i].si):i===0?(BIO[a[4]]||a[4]===3?foco(a[4],a[5])[0]:''):i===1?(DIF[a[6]]||[''])[0]:i===2?(PROC[a[1]]||[''])[0]:SIST[a[7]]||'';
  const nodo=(c,m,e,n,p,q)=>`<li class="${c}"><i aria-hidden="true">${m}</i><div><small>${e}</small><h3>${n}</h3><p>${p}</p>${q?`<p class="hoydia">${q}</p>`:''}</div></li>`;
  const aqui=(n,p)=>nodo('aqui','','Estás aquí',n,p);
@@ -406,10 +407,10 @@ function fin(ir){
  $('pr').textContent=PR[r];$('copia').onclick=copia;
  $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
- $('nx').textContent='dos formas de seguir';$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,t:(r===5?'estoy empezando':r===4?(freno?'me frena ofrecerme':'los cuatro pasos aguantan'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Versión de prueba: todavía no se puede reservar.';$('msgk').textContent='';
+ $('nx').textContent='dos formas de seguir';$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,t:(r===5?'estoy empezando':r===4?(freno?'me frena ofrecerme':'los cuatro pasos aguantan'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Todavía no se puede reservar plaza.';$('msgk').textContent='';
  hecho=X.t.replace(/<\/?b>/g,'');frase=txt;$('res').hidden=false;if(ir){manda();$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 }
-$('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fecha elegida']=({16:'Sábado 16 de enero',20:'Miércoles 20 de enero'})[new FormData(e.target).get('d')]||'';manda();$('msg').textContent='Es una prueba: todavía no se puede reservar plaza ni pagar.'};
+$('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fecha elegida']=({16:'Sábado 16 de enero',20:'Miércoles 20 de enero'})[new FormData(e.target).get('d')]||'';manda();$('msg').textContent='Todavía no se puede reservar plaza ni pagar.'};
 $('kate').onclick=()=>{$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);filtra([])};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
