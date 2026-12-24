@@ -132,14 +132,14 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div class="hero"><header><div class="w"><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"><span>Tu ruta paso a paso</span></div></header><div class="w">
-<div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu ruta a <em>2.000 € al mes</em> <span>con tu negocio de terapia, coaching o formación</span></h1>
-<p>Contesta once preguntas. Verás en qué punto estás, dónde se rompe y qué toca después.</p></div></div>
+<div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu ruta para ingresar <em>2.000 € al mes</em> <span>con tu negocio de terapia, coaching o formación</span></h1>
+<p>Contesta once preguntas. Verás en qué punto del camino estás, dónde se rompe y qué toca después.</p></div></div>
 <main id="q"></main>
 </div></div>
 
 <div id="res" hidden>
 <section class="band ver"><div class="w"><h2 id="rt" tabindex="-1"></h2><div class="exp"><p id="ag"><span></span></p><p id="rl"></p></div></div></section>
-<section class="band pasos" id="pasos"><div class="w"><h2>Tu ruta a los <b id="mt"></b></h2><ol class="ruta" id="ruta"></ol></div></section>
+<section class="band pasos" id="pasos"><div class="w"><h2>Tu camino a los <b id="mt"></b></h2><ol class="ruta" id="ruta"></ol></div></section>
 <section class="band" id="freno" hidden><div class="w frn"><h2><small>El freno</small><b>Ofrecerte</b></h2><div><p id="frt"></p><p class="nota">El taller no trabaja esta parte. Valor Único, nuestro programa, sí.</p></div></div></section>
 <section class="band cielo" id="creer"><div class="w col"><h2><b>Lo que sueles oír</b> y lo que pasa de verdad</h2><p class="lead">Tres problemas y cómo empezar a arreglarlos. <strong>El primero es el que te toca ahora</strong>.</p><div id="mitos"></div></div></section>
 <section class="band" id="cuenta"><div class="w"><h2><b>Haz la cuenta</b> con tus números</h2><div class="cta2"><div class="campos">
@@ -388,7 +388,7 @@ function fin(ir){
  at=N+1;const v=vis();Q.forEach((_,i)=>{if(!v.includes(i))a[i]=null});
  const ok=[a[4]===3&&a[5]===2,a[6]===3||a[6]===4,a[1]===3,a[7]===4],f=ok.indexOf(false),empieza=sinCobrar()||a[6]===6,freno=a[8]>0,r=empieza?5:f<0?4:f,duda=r===0&&a[4]===3&&a[5]===3,Y=r===0?{...R[0],l:foco(a[4],a[5])[1],...(duda?{t:'<b>Por comprobar:</b> el foco'}:{})}:r===1?{...R[1],l:DIF[a[6]][1],...(a[6]===5?{e:['Escribe a la última persona que te pagó: «¿Por qué me elegiste a mí?».','Copia su respuesta tal cual, sin arreglarla.','Con esas palabras, escribe a quién acompañas y a dónde llega.']}:{})}:r===2?{...R[2],l:PROC[a[1]][1]}:R[r],X={...Y,t:!freno?Y.t:r===4?'<b>Te frena</b> ofrecerte':r===5?Y.t:Y.t+', y te frena ofrecerte',l:r===4&&freno?'Por lo que cuentas, los cuatro pasos aguantan. Lo que falta es decirlo cuando tienes delante a quien lo necesita.':Y.l};
  $('rt').innerHTML=X.t.replace(', y te frena ofrecerte',' <small>y te frena ofrecerte</small>').replace(/(<\/b>.*?)(el foco|la diferenciación|el proceso|el sistema|está empezando|aguanta|ofrecerte)/,'$1<em>$2</em>');
- $('q').innerHTML=`<div class="fin"><p class="sale">Tu ruta a ${eur(meta())} € al mes</p><h2 tabindex="-1">${$('rt').innerHTML}</h2><p class="ex">${r===5?'Lo que toca es la primera persona que te pague.':AGENDA[a[0]]}</p><a class="cta" href="#res">Ver mi ruta</a><div class="fila"><button class="lk" id="atras">Cambiar respuestas</button></div></div>`;
+ $('q').innerHTML=`<div class="fin"><p class="sale">Tu ruta para ${eur(meta())} € al mes</p><h2 tabindex="-1">${$('rt').innerHTML}</h2><p class="ex">${r===5?'Lo que toca es la primera persona que te pague.':AGENDA[a[0]]}</p><a class="cta" href="#res">Ver mi ruta</a><div class="fila"><button class="lk" id="atras">Cambiar respuestas</button></div></div>`;
  $('atras').onclick=()=>{at=META;$('res').hidden=true;pinta(true)};
  $('ag').firstChild.textContent=AGENDA[a[0]]||'';$('ag').hidden=r===5;$('rl').innerHTML=X.l.replace(/\s([^.]+\.)$/,' <strong>$1</strong>');
  const dato=i=>ok[i]?(i===1?(a[6]===3?'La última persona conectó con tu forma de ser y comunicar.':'La última persona se vio reflejada en tu historia.'):T[i].si):i===0?(BIO[a[4]]||a[4]===3?foco(a[4],a[5])[0]:''):i===1?(DIF[a[6]]||[''])[0]:i===2?(PROC[a[1]]||[''])[0]:SIST[a[7]]||'';
