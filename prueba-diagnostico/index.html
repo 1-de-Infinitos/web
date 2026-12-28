@@ -110,7 +110,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .eco .par p{font:500 15px/1.5 var(--mono);color:var(--cielo);padding-bottom:20px;margin-bottom:24px;border-bottom:1.5px solid rgba(186,221,249,.35)}.eco .par>div+div p{color:var(--suave);border-color:#F3C9B8}
 .eco blockquote{margin:auto 0;max-width:12em;font:400 clamp(32px,3.7vw,48px)/1.08 var(--serif)}.eco .par>div+div blockquote{color:var(--teja)}
 .eco .par::after{content:"→";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:500 24px/56px var(--mono);text-align:center}
-@media(max-width:760px){.eco .par{grid-template-columns:1fr}.eco .par p{min-height:0}.eco .par::after{display:none}}
+@media(max-width:760px){.eco .par{grid-template-columns:1fr}.eco .par p{min-height:0}.eco .par::after{display:none}.eco .par>div+div{position:relative}.eco .par>div+div::before{content:"↓";position:absolute;left:50%;top:-40px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:500 22px/48px var(--mono);text-align:center}}
 #hon{max-width:26em;margin-top:22px;font:italic 400 clamp(24px,2.6vw,30px)/1.25 var(--serif)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);margin-top:36px}
 .dos p{margin-top:10px}.dos div+div h3{color:#FFC2AC}
