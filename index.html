@@ -325,7 +325,8 @@ button{font:inherit;color:inherit}
     ['Son doce semanas, desde el 2 de febrero. ¿Puedes reservarle unas horas cada semana?',['Sí','Tendría que organizarme, pero sí','Ahora mismo no'],[2],'Sin horas, el programa se queda a medias. El taller son dos horas y te llevas el borrador para cuando puedas.'],
     ['Si ves que encaja contigo, ¿puedes invertir entre 600 y 800 € en un programa?',['Sí','Sí, si puedo pagarlo a plazos','Ahora mismo no'],[2],'Si ahora no puedes invertir en un programa, el taller te da un primer paso por 14 €.']
   ];
-  var TALLER='https://1deinfinitos.com/prueba-diagnostico/';
+  var TALLER=null; /* cuando el taller tenga página pública, poner aquí su URL */
+  var SIN=['La llamada es para quien quiere empezar ya.','Para crear un programa hace falta haber acompañado antes a alguien, aunque fuera gratis: así sabes qué le ayudó.','Sin horas cada semana, el programa se queda a medias.','Si ahora no puedes invertir en un programa, no es el momento de la llamada.'];
   var COMUNIDAD='https://chat.whatsapp.com/J7AlreoP1irK1U0NJQDEap';
   var desdeDiag=false;
   try{
@@ -342,12 +343,18 @@ button{font:inherit;color:inherit}
     var h;
     if(no>=0){
       c.appendChild(cab('Tu siguiente paso',b));
-      h=el('h3',{tabindex:'-1'},'Ahora te conviene más el taller');c.appendChild(h);
-      c.appendChild(el('p',{},PRE[no][3]));
-      var t=el('a',{'class':'cta',href:TALLER,style:'align-self:flex-start'},'Ver el taller');c.appendChild(t);
-      var p=el('p',{style:'font-size:16px'},'Si el taller tampoco te encaja ahora, ');
-      p.appendChild(el('a',{'class':'fsec',href:COMUNIDAD,target:'_blank',rel:'noopener'},'entra en la comunidad gratuita de WhatsApp'));
-      p.appendChild(document.createTextNode('.'));c.appendChild(p);
+      if(TALLER){
+        h=el('h3',{tabindex:'-1'},'Ahora te conviene más el taller');c.appendChild(h);
+        c.appendChild(el('p',{},PRE[no][3]));
+        c.appendChild(el('a',{'class':'cta',href:TALLER,style:'align-self:flex-start'},'Ver el taller'));
+        var p=el('p',{style:'font-size:16px'},'Si el taller tampoco te encaja ahora, ');
+        p.appendChild(el('a',{'class':'fsec',href:COMUNIDAD,target:'_blank',rel:'noopener'},'entra en la comunidad gratuita de WhatsApp'));
+        p.appendChild(document.createTextNode('.'));c.appendChild(p);
+      }else{
+        h=el('h3',{tabindex:'-1'},'Ahora te conviene más empezar por la comunidad');c.appendChild(h);
+        c.appendChild(el('p',{},SIN[no]+' Mientras tanto, la comunidad gratuita de WhatsApp es un buen lugar para empezar.'));
+        c.appendChild(el('a',{'class':'cta',href:COMUNIDAD,target:'_blank',rel:'noopener',style:'align-self:flex-start'},'Entrar en la comunidad'));
+      }
     }else if(n<PRE.length){
       c.appendChild(cab('Pregunta '+(n+1)+' de '+PRE.length,b));
       h=el('h3',{tabindex:'-1'},PRE[n][0]);c.appendChild(h);
