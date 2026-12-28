@@ -334,11 +334,12 @@ function cuenta(){
 let suyo=false;const ejemplo=()=>{const m=px('cm'),hoy=px('cs')*px('cv')*1.5;if(!suyo&&m)$('cp').value=Math.max(m<1500?300:m<2500?450:m<4000?600:900,Math.ceil(hoy/50)*50)};
 ['cm','cs','cv'].forEach(i=>$(i).oninput=()=>{ejemplo();cuenta()});$('cp').oninput=()=>{suyo=true;cuenta()};
 /* preguntas antes de la llamada: [pregunta, opciones, opciones que no pasan, por qué] */
-let caso={};const KP=['Llamada: momento','Llamada: ha acompañado','Llamada: horas','Llamada: invertir'];
+let caso={};const KP=['Llamada: momento','Llamada: ha acompañado','Llamada: horas','Llamada: invertir','Llamada: importancia'];
 const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y empezar ya','Quiero crearlo, pero más adelante','Estoy mirando opciones','Solo tengo una duda concreta'],[1,2,3],'La llamada es para quien quiere empezar ya. Si todavía lo estás pensando, en el taller ves cómo trabajamos.'],
 ['¿Has acompañado ya a alguien, aunque fuera gratis?',['Sí','Todavía no'],[1],'Para crear un programa hace falta haber acompañado antes a alguien, aunque fuera gratis: así sabes qué le ayudó. En el taller empiezas por definir a quién quieres ayudar y con qué.'],
 ['Si definimos que encajas y quisieras entrar a nuestro programa, ¿estarías disponible los martes y jueves, de 18 a 20 h?',['Sí','Tendría que organizarme, pero sí','Ahora mismo no'],[2],'Sin horas, el programa se queda a medias. El taller son dos horas y te llevas el borrador para cuando puedas.'],
-['Y en ese caso, ¿cuánto podrías invertir en un programa así?',['Hasta 300 €','Entre 300 y 600 €','Entre 600 y 900 €','Más de 900 €','Ahora mismo no puedo invertir'],[0,4],'Es un primer paso por 14 € y te llevas el borrador de tu programa.']];
+['Teniendo eso en cuenta, ¿cuánto invertirías en avanzar hacia ese objetivo?',['Hasta 300 €','Entre 300 y 600 €','Entre 600 y 900 €','Más de 900 €','Ahora mismo no puedo invertir'],[0,4],'Es un primer paso por 14 € y te llevas el borrador de tu programa.'],
+[()=>`Tu meta son ${eur(meta())} € al mes. ¿Qué importancia tiene para ti ahora mismo?`,['Es mi prioridad y quiero ponerme ya','Me importa, pero ahora tengo otras cosas por delante','Me gustaría, pero no me corre prisa'],[],'']];
 /* resultado «bases definidas»: [ingresa ya su meta, en qué ayudar, quiere hablar] */
 const KS=['Llamada: ingresa su meta','Llamada: quiere hablar'],ING=['Sí, todos los meses','Unos meses sí y otros no','Todavía no'],HAB=['Sí, quiero la llamada','Prefiero contarlo antes por mensaje','Ahora mismo no'];
 let ayuda='';
@@ -362,11 +363,11 @@ function filtraS(b){
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
 }
 function filtra(b){
- const qs=PRE.map((_,i)=>i).filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
+ const qs=[0,1,2,4,3].filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
  PRE.forEach((_,i)=>{const k=qs.indexOf(i);ev[KP[i]]=k>=0&&k<n?PRE[i][1][b[k]]:''});ev['Llamada: resultado']=no!==undefined?'Al taller':n===qs.length?'Pasa':'Sin terminar';
  const volver=n?'<button class="lk" id="fatras">Volver</button>':'';
  if(no!==undefined)c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">Ahora te conviene más el taller</h3><p>${PRE[no][3]}</p><button class="cta" id="alt">Ver el taller</button>`;
- else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div>${n?'':'<p class="antes">En la llamada vemos si eres una de las personas a las que podemos ayudar en Valor Único, nuestro programa. Para saberlo, antes te hacemos unas preguntas.</p>'}<h3 tabindex="-1">${q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
+ else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div>${n?'':'<p class="antes">En la llamada vemos si eres una de las personas a las que podemos ayudar en Valor Único, nuestro programa. Para saberlo, antes te hacemos unas preguntas.</p>'}<h3 tabindex="-1">${q.call?q():q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Escríbenos y buscamos hora. La llamada no tiene coste.</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir por WhatsApp</button>`;
   $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero crear mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
   $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
