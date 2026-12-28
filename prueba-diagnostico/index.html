@@ -191,7 +191,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 {
 const $=i=>document.getElementById(i);
 const Q=[
-{k:'Agenda',q:'¿Cómo tienes la agenda del mes que viene?',o:['Casi vacía, aunque algunos meses va bien','Con citas, pero menos de las que necesito para llegar a fin de mes','Llena, pero no sé de dónde vendrán las próximas personas','Llena, y sé de dónde vendrán las próximas personas','Aún no cobro por acompañar']},
+{k:'Agenda',q:'¿Cómo tienes la agenda de citas con clientes del mes que viene?',o:['Casi vacía, aunque algunos meses va bien','Con citas, pero menos de las que necesito para llegar a fin de mes','Llena, pero no sé de dónde vendrán las próximas personas','Llena, y sé de dónde vendrán las próximas personas','Aún no cobro por acompañar']},
 {k:'Última persona que se fue',q:'Piensa en la última persona que dejó de venir. ¿Qué pasó?',o:['Vino una vez y no volvió','Hizo tres o cuatro sesiones y lo dejó','Vino durante meses, sin un recorrido claro','Terminó un programa con principio y final','Todavía no he tenido a nadie']},
 {k:'Si nada cambia',q:'Si los próximos tres meses fueran como los tres últimos, ¿qué harías?',o:['Buscar trabajo','Seguir, pero con otro trabajo al lado','Aguantar un poco más, sin saber cuánto','Seguir igual, me da para vivir']},
 {k:'Cree que le falta',r:1,m:3,q:'¿Qué te falta para tener clientes todos los meses?',o:['Explicar lo que hago y que se entienda a la primera','Una estrategia para redes','Pasar del «me interesa» al pago','Tiempo: o atiendo o busco clientes','Orden: sé a dónde quiero llegar, pero no qué paso toca ahora','Aprovechar la IA y las herramientas','Creer más en mí y reconocer lo que me hace diferente','Otro certificado: siento que todavía me falta preparación']},
@@ -264,6 +264,9 @@ const PROC=[['La última persona que se fue vino una sola vez.','La última pers
 const AGENDA=['Tienes el mes que viene casi vacío, aunque algunos meses vayan bien.','Tienes citas para el mes que viene, pero menos de las que necesitas para llegar a fin de mes.','Tienes lleno el mes que viene, pero no sabes de dónde vendrán las próximas personas.','Tienes lleno el mes que viene y sabes de dónde vendrán las próximas personas.'];
 const FRENO=['','La última vez mencionaste lo que haces, pero no ofreciste tus servicios. Esa persona pudo irse sin saber que podía contratarte.','La última vez ayudaste gratis. Esa persona se llevó la solución y pudo no llegar a saber que ese es tu trabajo.','La última vez quisiste ayudar y pensaste que te faltaba preparación. Esa persona se fue sin saber que podías hacerlo.'];
 const sinCobrar=()=>a[0]===4||a[1]===4;
+/* la respuesta del tiempo cambia si no tiene la agenda llena de citas; en la hoja va a la misma columna y se distingue por «Agenda» */
+const flojo=()=>sinCobrar()||a[0]<2,NOPARA={o:'Tiempo: no paro en todo el día, pero casi nada me trae clientes',p:['No paras, y los ingresos siguen igual','preparas contenido, retocas la web o avanzas con tu programa, y llega el viernes sin haberle ofrecido nada a nadie.'],x:'Tienes el día lleno de cosas útiles, y por eso cuesta verlo. <strong>Pero casi ninguna acaba en alguien que sepa qué ofreces y cuánto cuesta.</strong> Sientes que avanzas, y el dinero no llega.'};
+const opc=(q,i)=>q===3&&i===3&&flojo()?NOPARA.o:Q[q].o[i];
 const vis=()=>[META,0,1,11,2,3,4,5,6,7,8,9].filter(i=>!(sinCobrar()&&i>4&&i<8)&&!(a[6]===6&&i===7));
 const sig=i=>{const v=vis();return v[v.indexOf(i)+1]??N},ant=i=>{const v=vis();return i<N?v[v.indexOf(i)-1]:v.at(-1)};
 const eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),meta=()=>CIF[a[META]]||2000;
@@ -291,7 +294,7 @@ const nuevo=()=>{id=([...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.to
 function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="tope"><div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
 function pinta(foco){
  const c=$('q');$('tit').querySelector('em').textContent=eur(meta())+' € al mes';
- if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops${at===META?' metas':''}">${orden[at].map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${at===META?q.o[i].replace(/^(\S+ €) /,'<b>$1</b> '):q.o[i]}</button>`).join('')}</div>`;
+ if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops${at===META?' metas':''}">${orden[at].map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${at===META?q.o[i].replace(/^(\S+ €) /,'<b>$1</b> '):opc(at,i)}</button>`).join('')}</div>`;
   if(q.m){const sel=new Set(a[at]||[]);c.querySelector('h2').insertAdjacentHTML('afterend','<p class="pista" id="pista" aria-live="polite"></p>');c.insertAdjacentHTML('beforeend','<div class="fila"><button class="cta" id="sigue">Seguir</button></div>');
    const est=()=>{const lleno=sel.size>=q.m;$('pista').textContent=lleno?'Ya tienes tres. Para cambiar, quita una.':'Marca hasta tres.';$('sigue').disabled=!sel.size;c.querySelectorAll('[data-i]').forEach(b=>{const on=sel.has(+b.dataset.i);b.setAttribute('aria-pressed',on);b.disabled=lleno&&!on})};
    c.querySelector('.ops').classList.add('varias');c.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);a[at]=[...sel];est()});$('sigue').onclick=()=>{at=sig(at);pinta(true)};est()}
@@ -373,7 +376,7 @@ function fin(ir){
  const u=UNO[r===4&&freno?6:r];
  const [et,fr]=r===5?['Para salir del inicio','El primero es el que toca resolver en el inicio.']:r===4?(freno?['Lo que te frena','El primero está relacionado con lo que te frena.']:['Por comprobar','']):duda?['Por comprobar','El primero está relacionado con que todavía es pronto para saber si has elegido bien a quién acompañas.']:['Donde se rompe tu ruta','El primero está relacionado con el paso donde se rompe tu ruta.'];
  $('prim').textContent=fr;$('mitos').innerHTML=pb('Bloqueo 1 · '+et,duda?'Falta comprobar a quién acompañas':u[0],u[1],u[2],u[3])+
- mm.map((i,n)=>pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,PRO[i][0],PRO[i][1],OYE[i],r===5&&i===3?'Las horas se van en empezar de cero con cada persona. Con un recorrido claro, <strong>la siguiente no te obliga a inventarlo otra vez</strong>.':r===5&&i===6?CREE[6]:cree(i,ok))).join('');
+ mm.map((i,n)=>{const np=i===3&&flojo(),pr=np?NOPARA.p:PRO[i];return pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,pr[0],pr[1],OYE[i],np?NOPARA.x:r===5&&i===6?CREE[6]:cree(i,ok))}).join('');
  
  $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
