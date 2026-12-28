@@ -275,6 +275,7 @@ i===2&&ok[2]?'Tu última persona terminó un programa con principio y final, as�
 i===3&&ok[2]?a[7]===4?'Ya tienes un programa con principio y final, así que lo que ofreces no es el problema. <strong>Pero cada hora que atiendes es una hora que no buscas.</strong>':'Ya tienes un programa con principio y final, así que lo que ofreces no es el problema. <strong>Lo que te falta es un sistema que te traiga clientes también mientras atiendes.</strong> Ahora, cuando alguien termina, te toca salir a buscar desde cero.':
 i===3&&a[7]===4?'Cuando alguien lo deja a las pocas sesiones, tú vuelves a tener un hueco que llenar. <strong>Y cada hora que atiendes es una hora que no buscas.</strong>':
  i===6&&ok[1]?'La última persona que te pagó te eligió por algo que es tuyo, y aun así sigues dudando. <strong>Saberlo no basta: la inseguridad vuelve cada vez que toca decir tu precio u ofrecer lo que haces.</strong> La confianza también se entrena, igual que se aprende a vender.':CREE[i];
+const MIRA=(new URLSearchParams(location.search).get('resp')||'').match(/^\d(\.\d(-\d)*){11}$/)?.[0];
 let a=[],at=0,txt='',orden=[];
 /* registro anónimo en la hoja: el identificador es al azar, dura lo que la página abierta y no se guarda en el navegador */
 const HOJA='https://script.google.com/macros/s/AKfycbyx_qNa4JsGkwecagWDq14pX0mVvPxjBc8ACqR610HPheEKy2RFv9MtsuBtXDlVKrGj/exec',PRUEBA=true;
@@ -285,7 +286,7 @@ function fila(){
  Q.forEach((q,i)=>{const x=v.includes(i)?a[i]:null;if(q.m)q.o.forEach((o,k)=>f['Le falta: '+o]=x?.includes(k)?'Sí':'');else f[q.k]=x==null?'':q.o[x]});
  return{...f,'Frase abierta':frase,Resultado:hecho,'Le frena ofrecerse':hecho?(a[8]>0?'Sí':'No'):'',...ev}}
 function manda(){
- if(!HOJA||!a.some(x=>x!=null))return;const f=fila(),j=JSON.stringify(f);if(j===ultimo)return;ultimo=j;
+ if(MIRA||!HOJA||!a.some(x=>x!=null))return;const f=fila(),j=JSON.stringify(f);if(j===ultimo)return;ultimo=j;
  fetch(HOJA,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({id,turno:++turno,fila:f})}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')manda()});addEventListener('pagehide',manda);
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#taller"]'))ev['Pulsó ver el taller']='Sí'});
@@ -389,7 +390,7 @@ $('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fec
 $('kate').onclick=()=>{$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);(caso.solo?filtraS:filtra)([])};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
-const start=d=>{nuevo();if(d?.v===V){({a,at,txt,orden}=d)}at>N?fin():pinta()};
+const start=d=>{nuevo();if(MIRA){a=MIRA.split('.').map((x,i)=>i===3?x.split('-').map(Number):+x);at=N;fin();const e=document.getElementById(location.hash.slice(1));if(e)setTimeout(()=>e.scrollIntoView(),500);return}if(d?.v===V){({a,at,txt,orden}=d)}at>N?fin():pinta()};
 h?.ready?h.ready(start):start(h?.data);
 }
 </script></body></html>
