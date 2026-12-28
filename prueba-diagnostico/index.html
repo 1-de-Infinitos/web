@@ -201,7 +201,8 @@ const Q=[
 {k:'Qué hizo para captar',q:'La última semana que trabajaste, ¿qué hiciste para conseguir clientes?',o:['Nada, no me dio tiempo','Nada, espero a que me recomienden','Darme a conocer: redes, charlas, talleres o eventos','Escribir o hablar con personas interesadas','Seguir un sistema: los mismos pasos que me traen clientes de manera recurrente']},
 {k:'Ofrecerse',r:1,q:'La última vez que alguien te contó un problema que sabes resolver, ¿qué hiciste?',o:['Le dije cómo trabajo y cuánto cuesta','Le mencioné por encima lo que hago, sin ofrecerle mis servicios','Le ayudé en ese momento, gratis','Algo dentro de mí quería ayudar, pero pensé que aún me faltaba preparación']},
 {k:'Ganancia',r:1,q:'Si entraran clientes todos los meses, ¿qué sería lo más valioso para ti?',o:['Llegar a fin de mes con tranquilidad','Disfrutar de recibir ingresos por dedicarme a lo que me llena','Elegir con quién trabajo','Llegar a más personas sin trabajar más horas','Confirmar que no me equivoqué al emprender']},
-{k:'Meta de ingresos',q:'¿Cuánto quieres ingresar al mes con tu negocio?',o:['1.000 € al mes','2.000 € al mes','3.000 € al mes','5.000 € al mes o más']}];
+{k:'Meta de ingresos',q:'¿Cuánto quieres ingresar al mes con tu negocio?',o:['1.000 € al mes','2.000 € al mes','3.000 € al mes','5.000 € al mes o más']},
+{k:'Programa',q:'¿Has intentado convertir lo que haces en un programa?',o:['No me lo había planteado','Lo he pensado, pero no sé por dónde empezar','Lo empecé y se quedó a medias','Lo tengo, pero casi nadie lo compra','Lo tengo y se vende']}];
 const META=10,CIF=[1000,2000,3000,5000];
 const N=Q.length;const V=JSON.stringify(Q);
 const CREE=['Puedes ayudar a muchas personas y de muchas maneras, y no quieres dejar a nadie fuera. <strong>Pero al intentar abarcarlo todo en una frase, no resuenas con nadie.</strong>',
@@ -263,7 +264,7 @@ const PROC=[['La última persona que se fue vino una sola vez.','La última pers
 const AGENDA=['Tienes el mes que viene casi vacío, aunque algunos meses vayan bien.','Tienes citas para el mes que viene, pero menos de las que necesitas para llegar a fin de mes.','Tienes lleno el mes que viene, pero no sabes de dónde vendrán las próximas personas.','Tienes lleno el mes que viene y sabes de dónde vendrán las próximas personas.'];
 const FRENO=['','La última vez mencionaste lo que haces, pero no ofreciste tus servicios. Esa persona pudo irse sin saber que podía contratarte.','La última vez ayudaste gratis. Esa persona se llevó la solución y pudo no llegar a saber que ese es tu trabajo.','La última vez quisiste ayudar y pensaste que te faltaba preparación. Esa persona se fue sin saber que podías hacerlo.'];
 const sinCobrar=()=>a[0]===4||a[1]===4;
-const vis=()=>[META,0,1,2,3,4,5,6,7,8,9].filter(i=>!(sinCobrar()&&i>4&&i<8)&&!(a[6]===6&&i===7));
+const vis=()=>[META,0,1,11,2,3,4,5,6,7,8,9].filter(i=>!(sinCobrar()&&i>4&&i<8)&&!(a[6]===6&&i===7));
 const sig=i=>{const v=vis();return v[v.indexOf(i)+1]??N},ant=i=>{const v=vis();return i<N?v[v.indexOf(i)-1]:v.at(-1)};
 const eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),meta=()=>CIF[a[META]]||2000;
 const cree=(i,ok)=>i===0&&ok[0]?'Cuando te preguntan, dices a quién ayudas. <strong>Falta explicar igual de claro el recorrido</strong>: de dónde parte la persona y a dónde llega.':
