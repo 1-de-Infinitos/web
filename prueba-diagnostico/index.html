@@ -101,7 +101,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .vias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:40px}.vias article{display:flex;flex-direction:column;align-items:flex-start;border-radius:22px;padding:clamp(24px,3vw,36px);background:var(--tinta);color:var(--papel);max-width:640px}.vias small{color:var(--cielo)}.vias article>strong{font:400 clamp(60px,8vw,92px)/1 var(--display);margin-bottom:18px}.vias p{margin:12px 0 24px}.vias .cta{margin-top:auto;width:100%}.vias .msg{margin:12px 0 0}
 .vias small{display:block;font:500 14px/1.3 var(--mono);margin-bottom:14px}#v2{background:var(--naranja);color:var(--tinta)}#v2 small{color:var(--tinta)}#v2 .cta{background:var(--tinta)}
 .tarda{margin-top:44px;background:#fff;border-radius:22px;padding:clamp(22px,3vw,34px);max-width:760px}.doce{margin-top:20px;border:2px solid var(--tinta);border-radius:22px;padding:clamp(22px,3vw,34px)}#taller,#plaza{display:none}.via-t #taller,.via-t #plaza{display:block}.via-t #v1{outline:4px solid var(--teja);outline-offset:4px}.irp{margin-top:26px}#v2p:not(:has(+[hidden])){margin-bottom:14px}.tarda h3,.doce h3{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin-bottom:12px}.doce p{max-width:38em}
-#filtro{margin-top:20px;background:#fff;border:2px solid var(--tinta);border-radius:22px;padding:clamp(20px,3.4vw,40px);scroll-margin-top:16px}#filtro h3{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin-bottom:18px;outline:0}#filtro .paso{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:14px var(--mono);color:var(--suave)}#filtro p{max-width:34em}#filtro .cta{margin-top:20px}#filtro .mens{margin-top:18px;padding:16px 18px;border-radius:14px;background:#DDEEFB}
+#filtro{margin:auto;width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:22px;padding:clamp(20px,3.4vw,40px);scroll-margin-top:16px}#filtro h3{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin-bottom:18px;outline:0}#filtro::backdrop{background:rgba(11,53,64,.72)}html:has(#filtro[open]){overflow:hidden}#fx{position:absolute;top:clamp(20px,3.4vw,40px);right:clamp(20px,3.4vw,40px);width:44px;height:44px;border:0;border-radius:50%;background:#DDEEFB;color:var(--tinta);font:26px/1 var(--mono);cursor:pointer}#filtro .paso{padding-right:58px;display:flex;justify-content:space-between;align-items:center;min-height:44px;font:14px var(--mono);color:var(--suave)}#filtro p{max-width:34em}#filtro .cta{margin-top:20px}#filtro .mens{margin-top:18px;padding:16px 18px;border-radius:14px;background:#DDEEFB}
 #freno,.rosa,#freno[hidden]+#creer{background:#FBE6DD}#freno{padding-block:clamp(36px,5vw,64px)}#freno .frn{display:block}.frc{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px clamp(24px,4vw,56px);align-items:center;background:#fff;border:2px solid var(--naranja);border-radius:22px;padding:clamp(26px,4vw,52px);box-shadow:0 18px 44px rgba(11,54,64,.13)}
 .frn small{display:block;font:500 15px/1 var(--mono);margin-bottom:14px}#frt{font-size:clamp(19px,1.7vw,22px);line-height:1.5}
 .nota{margin-top:20px;padding-top:16px;border-top:1.5px solid #E3B7A5}
@@ -116,6 +116,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .ej ol{padding-left:1.3em;display:grid;gap:14px;font-size:21px;line-height:1.4}.ej li::marker{font-family:var(--display);color:var(--teja)}
 /* resultado «bases definidas»: solo llamada */
 .solo #v1,.via-t #cierre{display:none}#cierre .precio{font-size:clamp(80px,13vw,150px)}#fil .antes{margin-bottom:14px}#filtro #fsig{margin-top:0}
+#filtro #luego{margin-top:32px}#msgk:empty{display:none}@media(max-width:480px){#filtro .paso{font-size:12px}#filtro .paso>span{white-space:nowrap}}
 /* taller */
 
 .desp{margin-top:40px;padding:22px 26px;border-radius:16px;background:var(--tinta);color:#fff}.desp b{display:block;font:400 24px/1.1 var(--display);text-transform:uppercase;margin-bottom:8px}.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
@@ -172,13 +173,15 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 <section class="eco"><div><p>Si los próximos tres meses fueran como los últimos, probablemente <span id="tendr">tendrías que</span>:</p><blockquote id="miedo"></blockquote></div><div><p>Lo más valioso para ti si entraran clientes todos los meses sería:</p><blockquote id="deseo"></blockquote></div></section>
 <section class="band" id="next"><div class="w"><h2>Tu siguiente paso: <b id="nx"></b></h2><div class="vias">
 <article id="v1"><small>Quiero mejorar las bases</small><strong>14 €</strong><h3>Taller en directo</h3><p>Quiero conoceros y dar un primer paso. En dos horas, en grupo, <strong>hago un borrador de mi promesa y de los pasos básicos</strong> de mi programa.</p><button class="cta" id="vert" aria-expanded="false" aria-controls="taller">Ver el taller</button></article>
-<article id="v2"><small id="v2s">Ya lo tengo claro</small><strong>30 min</strong><h3 id="v2h">Llamada de claridad</h3><p id="v2p"></p><p id="v2q">Miramos contigo tu resultado, te decimos qué haríamos primero y <strong>vemos si tu caso encaja con lo que trabajamos en Valor Único</strong>, nuestro programa de doce semanas.</p><button class="cta" id="kate" aria-expanded="false" aria-controls="filtro">Quiero mi llamada</button></article></div>
-<div id="filtro" hidden><div id="fil"></div><p class="msg" id="msgk" role="status"></p></div></div></section>
+<article id="v2"><small id="v2s">Ya lo tengo claro</small><strong>30 min</strong><h3 id="v2h">Llamada de claridad</h3><p id="v2p"></p><p id="v2q">Miramos contigo tu resultado, te decimos qué haríamos primero y <strong>vemos si tu caso encaja con lo que trabajamos en Valor Único</strong>, nuestro programa de doce semanas.</p><button class="cta" id="kate" aria-haspopup="dialog">Quiero mi llamada</button></article></div>
+</div></section>
+<dialog id="filtro" aria-label="Antes de la llamada"><button id="fx" aria-label="Cerrar">×</button><div id="fil"></div><p class="msg" id="msgk" role="status"></p></dialog>
 <section class="band rosa" id="taller"><div class="w"><h2><b>El taller:</b> dos horas para tu primer borrador</h2><p id="hon"></p><p style="max-width:36em;margin-top:18px">En directo y en grupo, con Kate y María. No vienes a tomar apuntes: <strong>escribes, lo lees en voz alta y lo corriges</strong>.</p>
 <a class="cta irp" href="#plaza">Quiero mi plaza</a>
 <div class="prog"><h3>Qué vamos a trabajar en el taller</h3><p id="blp"></p></div><div class="bl" id="bl"></div>
 <div class="sale"><h3>Sales con el primer borrador de tu programa</h3><ul><li>A quién acompañas</li><li>De dónde parte</li><li>A dónde llega</li><li>Los tres pilares del camino</li></ul></div>
- <p class="desp" style="max-width:none"><b>¿Y después?</b> Con ese borrador, el siguiente paso es convertirlo en un programa completo y empezar a montar tu sistema para conseguir clientes. Eso lo trabajamos en Valor Único, nuestro programa de doce semanas.</p></div></section>
+ <p class="desp" style="max-width:none"><b>¿Y después?</b> Con ese borrador, el siguiente paso es convertirlo en un programa completo y empezar a montar tu sistema para conseguir clientes. Eso lo trabajamos en Valor Único, nuestro programa de doce semanas.</p>
+<a class="cta irp" href="#plaza">Quiero mi plaza</a></div></section>
 <section class="band tinta" id="plaza"><div class="w ins"><div id="izq"><div class="precio">14 €</div><p>Dos horas en directo. <strong>El contenido es el mismo en las dos fechas</strong>: elige la que te venga mejor.</p></div>
 <form id="f"><fieldset class="fechas"><legend>¿Qué día vienes?</legend>
 <label><input type="radio" name="d" id="d16" value="16" checked><span><b>Sábado 16 de enero</b>10:00, hora de España</span></label>
@@ -335,7 +338,7 @@ const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y 
 /* resultado «bases definidas»: [ingresa ya su meta, en qué ayudar, quiere hablar] */
 const KS=['Llamada: ingresa su meta','Llamada: quiere hablar'],ING=['Sí, todos los meses','Unos meses sí y otros no','Todavía no'],HAB=['Sí, quiero la llamada','Prefiero contarlo antes por mensaje','Ahora mismo no'];
 let ayuda='';
-const luego=()=>{if($('luego'))return;const d=document.createElement('div');d.id='luego';d.innerHTML='<h3>Mientras te contestamos</h3><p>Mira cómo es Valor Único por dentro. En la llamada nos cuentas qué te ha resonado.</p><a class="cta" href="https://1deinfinitos.com/?desde=diagnostico" target="_blank" rel="noopener">Ver el programa</a>';$('fil').append(d)};
+const luego=()=>{if($('luego'))return;const d=document.createElement('div');d.id='luego';d.innerHTML='<h3>Mientras te contestamos</h3><p>Mira cómo es Valor Único por dentro. En la llamada nos cuentas qué te ha resonado.</p><a class="cta" href="https://1deinfinitos.com/?desde=diagnostico" target="_blank" rel="noopener">Ver el programa</a>';$('fil').append(d);d.scrollIntoView({block:'nearest'})};
 function filtraS(b){
  const n=b.length,c=$('fil'),m=eur(meta())+' € al mes';$('msgk').textContent='';ev[KS[0]]=n>0?ING[b[0]]:'';ev[KS[1]]=n>2?HAB[b[2]]:'';ev[KP[3]]=n>3?PRE[3][1][b[3]]:'';ev['Llamada: resultado']=n<3||n===3&&!b[2]?'Sin terminar':b[2]===2?'Ahora no':b[3]===2?'A la comunidad':'Pasa';
  const cb=t=>`<div class="paso"><span>${t}</span>${n?'<button class="lk" id="fatras">Volver</button>':''}</div>`,ops=o=>`<div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;
@@ -352,7 +355,7 @@ function filtraS(b){
  if($('ayuda')){const x=$('ayuda');x.value=ayuda;const e=()=>{ayuda=x.value;$('fsig').disabled=!ayuda.trim()};x.oninput=e;e();$('fsig').onclick=()=>filtraS([...b,0]);$('fns').onclick=()=>{ayuda='';filtraS([...b,0])}}
  c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtraS([...b,+x.dataset.f]));
  if($('fatras'))$('fatras').onclick=()=>filtraS(b.slice(0,-1));
- c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
+ c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
 }
 function filtra(b){
  const qs=PRE.map((_,i)=>i).filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
@@ -365,7 +368,7 @@ function filtra(b){
   $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
  if($('alt')&&no!==undefined)$('alt').onclick=()=>via(true);
  if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
- c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
+ c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
 }
 function fin(ir){
  $('tit').querySelector('em').textContent=eur(meta())+' € al mes';
@@ -396,14 +399,16 @@ function fin(ir){
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;suyo=false;ejemplo();cuenta();
  const solo=r===3||r===4,bases=r===4&&!freno;document.body.classList.toggle('solo',solo);document.querySelectorAll('.comob').forEach(x=>x.setAttribute('href','#next'));[...KP,...KS,'Llamada: resultado'].forEach(k=>delete ev[k]);
  $('nx').textContent=solo?(r===4&&freno?'una llamada':'una mirada de fuera'):'dos formas de empezar';$('v2s').textContent=solo?'Llamada de claridad':'Ya lo tengo claro';$('v2h').textContent=solo?'Que alguien lo mire contigo':'Llamada de claridad';$('kate').textContent=solo?'Quiero contároslo':'Quiero mi llamada';
- $('v2p').innerHTML=solo?(r===4&&freno?'Miramos contigo qué te frena.':'Quien no conoce tu negocio ve lo que tú ya das por hecho.')+' Primero cuéntanos <strong>en qué crees que podríamos ayudarte</strong>.':'Quiero crear mi programa, llegar a <span id="v2m"></span> y <strong>hacerlo con alguien que me acompañe paso a paso</strong>.';if(!solo)$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);$('v2q').hidden=solo;caso={r,solo,bases,t:(r===5?'estoy en el inicio':r===4?(freno?'me frena ofrecerme':'tengo las bases definidas'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Todavía no se puede reservar plaza.';$('msgk').textContent='';
+ $('v2p').innerHTML=solo?(r===4&&freno?'Miramos contigo qué te frena.':'Quien no conoce tu negocio ve lo que tú ya das por hecho.')+' Primero cuéntanos <strong>en qué crees que podríamos ayudarte</strong>.':'Quiero crear mi programa, llegar a <span id="v2m"></span> y <strong>hacerlo con alguien que me acompañe paso a paso</strong>.';if(!solo)$('v2m').textContent=eur(meta())+' € al mes';$('filtro').close();$('fil').innerHTML='';$('v2q').hidden=solo;caso={r,solo,bases,t:(r===5?'estoy en el inicio':r===4?(freno?'me frena ofrecerme':'tengo las bases definidas'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Todavía no se puede reservar plaza.';$('msgk').textContent='';
  via(!solo&&/^#(taller|plaza)$/.test(location.hash),false);hecho=X.t.replace(/<\/?b>/g,'');frase=txt;$('res').hidden=false;if(ir){manda();$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 }
 $('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fecha elegida']=({16:'Sábado 16 de enero',20:'Miércoles 20 de enero'})[new FormData(e.target).get('d')]||'';manda();$('msg').textContent='Todavía no se puede reservar plaza ni pagar.'};
 /* el taller se abre al elegirlo; la llamada va directa a sus preguntas */
-const via=(q,baja=true)=>{document.body.classList.toggle('via-t',q);$('vert').setAttribute('aria-expanded',q);if(q){$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);if(baja)$('taller').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+const via=(q,baja=true)=>{document.body.classList.toggle('via-t',q);$('vert').setAttribute('aria-expanded',q);if(q){$('filtro').close();if(baja)$('taller').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 $('vert').onclick=()=>via(true);
-$('kate').onclick=()=>{via(false);$('filtro').hidden=false;$('kate').setAttribute('aria-expanded',true);(caso.solo?filtraS:filtra)([])};
+/* se cierra sin perder lo contestado */
+$('kate').onclick=()=>{$('filtro').showModal();if($('fil').innerHTML)$('fil').querySelector('h3').focus();else(caso.solo?filtraS:filtra)([])};
+$('fx').onclick=()=>$('filtro').close();$('filtro').onclick=e=>{if(e.target!==$('filtro'))return;const q=$('filtro').getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)$('filtro').close()};
 $('otra').onclick=()=>{nuevo();$('res').hidden=true;pinta(true);scrollTo(0,0)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({a,at,txt,orden,v:V}));
 const start=d=>{nuevo();if(MIRA){a=MIRA.split('.').map((x,i)=>i===3?x.split('-').map(Number):+x);at=N;fin();const e=document.getElementById(location.hash.slice(1));if(e)setTimeout(()=>e.scrollIntoView(),500);return}if(d?.v===V){({a,at,txt,orden}=d)}at>N?fin():pinta()};
