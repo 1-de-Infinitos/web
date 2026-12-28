@@ -371,7 +371,7 @@ function fin(ir){
  const u=UNO[r===4&&freno?6:r];
  const [et,fr]=r===5?['Para salir del inicio','El primero es el que toca resolver en el inicio.']:r===4?(freno?['Lo que te frena','El primero está relacionado con lo que te frena.']:['Por comprobar','']):duda?['Por comprobar','El primero está relacionado con que todavía es pronto para saber si has elegido bien a quién acompañas.']:['Donde se rompe tu ruta','El primero está relacionado con el paso donde se rompe tu ruta.'];
  $('prim').textContent=fr;$('mitos').innerHTML=pb('Bloqueo 1 · '+et,duda?'Falta comprobar a quién acompañas':u[0],u[1],u[2],u[3])+
- mm.map((i,n)=>pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Lo has marcado':'También es habitual'}`,PRO[i][0],PRO[i][1],OYE[i],r===5&&i===3?'Las horas se van en empezar de cero con cada persona. Con un recorrido claro, <strong>la siguiente no te obliga a inventarlo otra vez</strong>.':r===5&&i===6?CREE[6]:cree(i,ok))).join('');
+ mm.map((i,n)=>pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,PRO[i][0],PRO[i][1],OYE[i],r===5&&i===3?'Las horas se van en empezar de cero con cada persona. Con un recorrido claro, <strong>la siguiente no te obliga a inventarlo otra vez</strong>.':r===5&&i===6?CREE[6]:cree(i,ok))).join('');
  
  $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
