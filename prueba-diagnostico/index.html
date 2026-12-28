@@ -168,7 +168,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 <section class="band" id="next"><div class="w"><h2>Tu siguiente paso: <b id="nx"></b></h2><div class="vias">
 <article id="v1"><small>Quiero conocer más</small><strong>14 €</strong><h3>Taller en directo</h3><p>Me interesa y quiero ver cómo trabajáis antes de decidir nada. En dos horas <strong>salgo con el primer borrador de mi programa</strong>.</p><a class="cta" href="#taller">Ver el taller</a></article>
 <article id="v2"><small id="v2s">Ya lo tengo claro</small><strong>30 min</strong><h3 id="v2h">Llamada de claridad</h3><p id="v2p"></p><button class="cta" id="kate" aria-expanded="false" aria-controls="filtro">Ver si es para mí</button></article></div>
-<div class="doce"><h3>Valor Único, nuestro programa</h3><p>En doce semanas trabajas tu programa: a quién ayudas, qué le prometes, qué pasos sigue y cómo lo ofreces a las primeras personas. <strong>Los ingresos dependen de cuántas te digan que sí, y eso no lo podemos prometer.</strong></p></div>
+<div class="doce"><h3>Valor Único, nuestro programa</h3><p>En doce semanas trabajas tu programa: a quién ayudas, qué le prometes, qué pasos sigue y cómo lo ofreces a las primeras personas. Y entrenas la mentalidad que hace falta para sostenerlo: qué haces cuando aparecen la duda, el miedo a cobrar o el síndrome del impostor. <strong>Los ingresos dependen de cuántas te digan que sí, y eso no lo podemos prometer.</strong></p></div>
 <div id="filtro" hidden><div id="fil"></div><p class="msg" id="msgk" role="status"></p></div></div></section>
 <section class="band rosa" id="taller"><div class="w"><h2><b>El taller:</b> dos horas para escribirlo</h2><p id="hon"></p><p style="max-width:36em;margin-top:18px">En directo y en grupo, con Kate y María. No vienes a tomar apuntes: <strong>escribes, lo lees en voz alta y lo corriges</strong>.</p>
 <div class="bl" id="bl"></div>
@@ -267,11 +267,11 @@ const sinCobrar=()=>a[0]===4||a[1]===4;
 const vis=()=>[META,0,1,11,2,3,4,5,6,7,8,9].filter(i=>!(sinCobrar()&&i>4&&i<8)&&!(a[6]===6&&i===7));
 const sig=i=>{const v=vis();return v[v.indexOf(i)+1]??N},ant=i=>{const v=vis();return i<N?v[v.indexOf(i)-1]:v.at(-1)};
 const eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),meta=()=>CIF[a[META]]||2000;
-const cree=(i,ok)=>i===0&&ok[0]?'Cuando te preguntan, dices a quién ayudas. <strong>Falta explicar igual de claro el recorrido</strong>: de dónde parte la persona y a dónde llega.':
-i===2&&ok[2]?'<strong>Es más fácil decir que sí</strong> cuando se ve de dónde se parte y a dónde se llega.':
-i===3&&ok[2]?'<strong>Buscar clientes lleva menos horas</strong> cuando se entiende a la primera qué ofreces.':
+const cree=(i,ok)=>i===0&&ok[0]?'Cuando te preguntan, dices a quién ayudas y con qué problema. <strong>Lo que no se ve todavía es qué cambia: cómo llega esa persona y cómo está cuando termina contigo.</strong> Entienden a qué te dedicas, pero no qué se llevan ellos.':
+i===2&&ok[2]?'Tu última persona terminó un programa con principio y final, así que el recorrido ya lo tienes. <strong>Pero quien te dice «me lo pienso» no lo conoce: ve el precio, pero no los pasos ni qué va a conseguir.</strong> Y como no lo tiene claro, lo deja para más adelante.':
+i===3&&ok[2]?a[7]===4?'Ya tienes un programa con principio y final, así que lo que ofreces no es el problema. <strong>Pero cada hora que atiendes es una hora que no buscas.</strong>':'Ya tienes un programa con principio y final, así que lo que ofreces no es el problema. <strong>Lo que te falta es un sistema que te traiga clientes también mientras atiendes.</strong> Ahora, cuando alguien termina, te toca salir a buscar desde cero.':
 i===3&&a[7]===4?'Cuando alguien lo deja a las pocas sesiones, tú vuelves a tener un hueco que llenar. <strong>Y cada hora que atiendes es una hora que no buscas.</strong>':
- i===6&&ok[1]?'<strong>Ya te eligen por algo que es tuyo</strong>. Escríbelo y tenlo delante cuando dudes.':CREE[i];
+ i===6&&ok[1]?'La última persona que te pagó te eligió por algo que es tuyo, y aun así sigues dudando. <strong>Saberlo no basta: la inseguridad vuelve cada vez que toca decir tu precio u ofrecer lo que haces.</strong> La confianza también se entrena, igual que se aprende a vender.':CREE[i];
 let a=[],at=0,txt='',orden=[];
 /* registro anónimo en la hoja: el identificador es al azar, dura lo que la página abierta y no se guarda en el navegador */
 const HOJA='https://script.google.com/macros/s/AKfycbyx_qNa4JsGkwecagWDq14pX0mVvPxjBc8ACqR610HPheEKy2RFv9MtsuBtXDlVKrGj/exec',PRUEBA=true;
