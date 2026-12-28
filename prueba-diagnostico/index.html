@@ -386,7 +386,7 @@ function fin(ir){
  $('prim').textContent=fr;$('mitos').innerHTML=pb('Bloqueo 1 · '+et,duda?'Falta comprobar a quién acompañas':u[0],u[1],u[2],u[3])+
  mm.map((i,n)=>{const np=i===3&&flojo(),pr=np?NOPARA.p:PRO[i];return pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,pr[0],pr[1],OYE[i],np?NOPARA.x:r===5&&i===6?CREE[6]:cree(i,ok))}).join('');
  
- $('bl').innerHTML=T.slice(0,3).map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
+ $('bl').innerHTML=T.slice(0,3).map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Aquí trabajas tu '+t.n.toLowerCase()}">${t.b}</h3><p>${t.d}</p></div>`).join('');
  $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;suyo=false;ejemplo();cuenta();
  const solo=r===3||r===4,bases=r===4&&!freno;document.body.classList.toggle('solo',solo);[...KP,...KS,'Llamada: resultado'].forEach(k=>delete ev[k]);
  $('nx').textContent=solo?(r===4&&freno?'una llamada':'una mirada de fuera'):'dos formas de seguir';$('v2s').textContent=solo?'Llamada de claridad':'Ya lo tengo claro';$('v2h').textContent=solo?'Que alguien lo mire contigo':'Llamada de claridad';$('kate').textContent=solo?'Quiero contároslo':'Ver si es para mí';
