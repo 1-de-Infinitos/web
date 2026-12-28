@@ -340,7 +340,7 @@ const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y 
 /* resultado «bases definidas»: [ingresa ya su meta, en qué ayudar, quiere hablar] */
 const KS=['Llamada: ingresa su meta','Llamada: quiere hablar'],ING=['Sí, todos los meses','Unos meses sí y otros no','Todavía no'],HAB=['Sí, quiero la llamada','Prefiero contarlo antes por mensaje','Ahora mismo no'];
 let ayuda='';
-const luego=()=>{if($('luego'))return;const d=document.createElement('div');d.id='luego';d.innerHTML='<h3>Mientras te contestamos</h3><p>Mira cómo es Valor Único por dentro. En la llamada nos cuentas qué te ha resonado.</p><a class="cta" href="https://1deinfinitos.com/" target="_blank" rel="noopener">Ver el programa</a>';$('fil').append(d)};
+const luego=()=>{if($('luego'))return;const d=document.createElement('div');d.id='luego';d.innerHTML='<h3>Mientras te contestamos</h3><p>Mira cómo es Valor Único por dentro. En la llamada nos cuentas qué te ha resonado.</p><a class="cta" href="https://1deinfinitos.com/?desde=diagnostico" target="_blank" rel="noopener">Ver el programa</a>';$('fil').append(d)};
 function filtraS(b){
  const n=b.length,c=$('fil'),m=eur(meta())+' € al mes';$('msgk').textContent='';ev[KS[0]]=n>0?ING[b[0]]:'';ev[KS[1]]=n>2?HAB[b[2]]:'';ev[KP[3]]=n>3?PRE[3][1][b[3]]:'';ev['Llamada: resultado']=n<3||n===3&&!b[2]?'Sin terminar':b[2]===2?'Ahora no':b[3]===2?'A la comunidad':'Pasa';
  const cb=t=>`<div class="paso"><span>${t}</span>${n?'<button class="lk" id="fatras">Volver</button>':''}</div>`,ops=o=>`<div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;
@@ -349,13 +349,12 @@ function filtraS(b){
  else if(n===2)c.innerHTML=cb('Antes de la llamada: 3 de 3')+'<h3 tabindex="-1">¿Harías una llamada de 30 minutos para mirarlo contigo?</h3>'+ops(HAB);
  else if(b[2]===2)c.innerHTML=cb('Tu siguiente paso')+'<h3 tabindex="-1">De acuerdo, lo dejamos aquí</h3><p>Tu resultado sigue en esta página por si quieres volver a leerlo. Si más adelante quieres mirarlo con alguien, escríbenos.</p>';
  else if(!b[2]&&n===3)c.innerHTML=cb('Una última pregunta')+`<h3 tabindex="-1">${PRE[3][0]}</h3>`+ops(PRE[3][1]);
- else if(b[3]===2)c.innerHTML=cb('Tu siguiente paso')+'<h3 tabindex="-1">Empieza por la comunidad</h3><p>Si ahora no puedes invertir en un programa, entra en nuestra comunidad gratuita de WhatsApp. Cuando sea tu momento, escríbenos y buscamos hora.</p><button class="cta" id="comu">Entrar en la comunidad</button>';
+ else if(b[3]===2)c.innerHTML=cb('Tu siguiente paso')+'<h3 tabindex="-1">Empieza por la comunidad</h3><p>Si ahora no puedes invertir en un programa, entra en nuestra comunidad gratuita de WhatsApp. Cuando sea tu momento, escríbenos y buscamos hora.</p><a class="cta" href="https://chat.whatsapp.com/J7AlreoP1irK1U0NJQDEap" target="_blank" rel="noopener">Entrar en la comunidad</a>';
  else{c.innerHTML=cb('Tu siguiente paso')+`<h3 tabindex="-1">${b[2]?'Cuéntanoslo por mensaje':'Escríbenos y buscamos hora'}</h3><p>${b[2]?'Leemos lo que nos cuentas y te contestamos por WhatsApp. Si hace falta verlo con calma, te proponemos la llamada.':(caso.bases?'Buscamos contigo dónde se está trabando.':'Miramos contigo tu resultado y te decimos qué haríamos primero.')+' Si Valor Único, nuestro programa, encaja contigo, te lo proponemos al final. Si no encaja, te lo decimos. La llamada no tiene coste.'}</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir por WhatsApp</button>`;
   const t=ayuda.trim().replace(/[.\s]+$/,'');
   $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. ${[`Ya ingreso ${m}.`,`Unos meses ingreso ${m} y otros no.`,`Quiero llegar a ${m} y todavía no los ingreso.`][b[0]]}${t?` Creo que podríais ayudarme en esto: ${t}.`:caso.bases?' No sé qué se me está escapando.':' Quiero saber qué mejorar primero.'}${b[2]?' ¿Cómo lo ves?':' ¿Cuándo podemos hablar?'}»`;
   $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
  if($('ayuda')){const x=$('ayuda');x.value=ayuda;const e=()=>{ayuda=x.value;$('fsig').disabled=!ayuda.trim()};x.oninput=e;e();$('fsig').onclick=()=>filtraS([...b,0]);$('fns').onclick=()=>{ayuda='';filtraS([...b,0])}}
- if($('comu'))$('comu').onclick=()=>{$('msgk').textContent='Falta poner aquí el enlace de la comunidad.'};
  c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtraS([...b,+x.dataset.f]));
  if($('fatras'))$('fatras').onclick=()=>filtraS(b.slice(0,-1));
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollIntoView({block:'nearest'});
