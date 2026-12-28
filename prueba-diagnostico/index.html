@@ -318,7 +318,9 @@ function cuenta(){
  per>3?`Las sesiones caben en tu semana. <strong>Lo difícil es encontrar ${pl(per,'persona nueva','personas nuevas')} este mes, el que viene y el siguiente.</strong> Con un programa, cada persona se queda más tiempo y no tienes que buscar tanto. Es lo que te ayudamos a diseñar.`:'Con estos números, las sesiones caben en tu semana. <strong>Falta que esas personas lleguen todos los meses.</strong> Para eso, lo primero es que se entienda qué ofreces y qué van a conseguir contigo. Es lo que te ayudamos a definir.';
  $('altp').innerHTML=!g?'':`Necesitas <strong>${pl(g,'persona','personas')} al mes</strong>${g<per?`, no ${eur(per)}`:''}. Si las acompañas en grupo, <strong>tus horas no crecen con cada una</strong>.${g>=per?' Con ese precio no necesitas menos personas: prueba a subirlo.':''}`;
 }
-['cm','cs','cv','cp'].forEach(i=>$(i).oninput=cuenta);
+/* precio de ejemplo del programa: según la meta y nunca por debajo de vez y media lo que hoy deja cada persona; si lo escribe ella, se respeta */
+let suyo=false;const ejemplo=()=>{const m=px('cm'),hoy=px('cs')*px('cv')*1.5;if(!suyo&&m)$('cp').value=Math.max(m<1500?300:m<2500?450:m<4000?600:900,Math.ceil(hoy/50)*50)};
+['cm','cs','cv'].forEach(i=>$(i).oninput=()=>{ejemplo();cuenta()});$('cp').oninput=()=>{suyo=true;cuenta()};
 /* preguntas antes de la llamada: [pregunta, opciones, opciones que no pasan, por qué] */
 let caso={};const KP=['Llamada: momento','Llamada: ha acompañado','Llamada: horas','Llamada: invertir'];
 const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear mi programa y empezar ya','Quiero crearlo, pero más adelante','Estoy mirando opciones','Solo tengo una duda concreta'],[1,2,3],'La llamada es para quien quiere empezar ya. Si todavía lo estás pensando, en el taller ves cómo trabajamos.'],
@@ -381,7 +383,7 @@ function fin(ir){
  mm.map((i,n)=>{const np=i===3&&flojo(),pr=np?NOPARA.p:PRO[i];return pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,pr[0],pr[1],OYE[i],np?NOPARA.x:r===5&&i===6?CREE[6]:cree(i,ok))}).join('');
  
  $('bl').innerHTML=T.map((t,i)=>`<div class="${i===r?'tuyo':''}"><h3 data-l="${duda?'Empieza por aquí':'Donde se te rompe a ti'}">${t.b}</h3><p>${t.d}</p></div>`).join('');
- $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;$('cp').value=[0,400,900,900,400][a[1]]||400;cuenta();
+ $('cm').value=meta();$('cs').value=60;$('cv').value=[1,4,10,10,4][a[1]]||4;suyo=false;ejemplo();cuenta();
  const solo=r===3||r===4,bases=r===4&&!freno;document.body.classList.toggle('solo',solo);[...KP,...KS,'Llamada: resultado'].forEach(k=>delete ev[k]);
  $('nx').textContent=solo?(r===4&&freno?'una llamada':'una mirada de fuera'):'dos formas de seguir';$('v2s').textContent=solo?'Llamada de claridad':'Ya lo tengo claro';$('v2h').textContent=solo?'Que alguien lo mire contigo':'Llamada de claridad';$('kate').textContent=solo?'Quiero contároslo':'Ver si es para mí';
  $('v2p').innerHTML=solo?(r===4&&freno?'Miramos contigo qué te frena.':'Quien no conoce tu negocio ve lo que tú ya das por hecho.')+' Primero cuéntanos <strong>en qué crees que podríamos ayudarte</strong>.':'Quiero crear mi programa, llegar a <span id="v2m"></span> y <strong>saber qué paso tengo que mejorar primero</strong>.';if(!solo)$('v2m').textContent=eur(meta())+' € al mes';$('filtro').hidden=true;$('kate').setAttribute('aria-expanded',false);caso={r,solo,bases,t:(r===5?'estoy en el inicio':r===4?(freno?'me frena ofrecerme':'tengo las bases definidas'):(duda?'tengo que comprobar ':'se me rompe ')+(duda?'':'en ')+['el foco','la diferenciación','el proceso','el sistema'][r]+(freno?' y me frena ofrecerme':''))};$('msg').textContent='Todavía no se puede reservar plaza.';$('msgk').textContent='';
