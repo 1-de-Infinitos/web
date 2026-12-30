@@ -386,13 +386,13 @@ function filtraS(b){
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
 }
 function filtra(b){
- const qs=[0,1,2,4,3].filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),/* «no me corre prisa» contesta también la del dinero antes de ir al taller: así se ve si detrás hay dinero */no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k])&&(q!==4||n===qs.length||PRE[3][2].includes(b[k+1])));$('msgk').textContent='';
+ const qs=[0,1,2,4,3].filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),/* «no me corre prisa» solo pasa a la llamada si después invertiría 600 € o más; con prisa basta con 300 € o más */no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k])&&(q!==4||n>k+1&&b[k+1]!==2&&b[k+1]!==3));$('msgk').textContent='';
  PRE.forEach((_,i)=>{const k=qs.indexOf(i);ev[KP[i]]=k>=0&&k<n?PRE[i][1][b[k]]:''});ev['Llamada: resultado']=no!==undefined?'Al taller':n===qs.length?'Pasa':'Sin terminar';
  const volver=n?'<button class="lk" id="fatras">Volver</button>':'';
  if(no!==undefined)c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">Ahora te conviene más el taller</h3><p>${caso.tiene?PRE[no][3].replace('el borrador para cuando puedas','una versión más clara de tu programa para cuando puedas').replace('el borrador de tu programa','una versión más clara de tu programa'):PRE[no][3]}</p><button class="cta" id="alt">Ver el taller</button>`;
  else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div>${n?'':'<p class="antes">En la llamada vemos si eres una de las personas a las que podemos ayudar en Valor Único, nuestro programa. Para saberlo, antes te hacemos unas preguntas.</p>'}<h3 tabindex="-1">${q.call?q():q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Escríbenos y buscamos hora. La llamada no tiene coste.</p><p class="mens" id="mens"></p><button class="cta" id="wa">Escribir por WhatsApp</button>`;
-  $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero ${caso.verbo} mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
+  $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero ${caso.verbo} mi programa y llegar a ${eur(meta())} € al mes.${b[qs.indexOf(4)]===2?' Ahora mismo no me corre prisa.':''} ¿Cuándo podemos hablar?»`;
   $('wa').onclick=()=>{ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
  if($('alt')&&no!==undefined)$('alt').onclick=()=>via(true);
  if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
