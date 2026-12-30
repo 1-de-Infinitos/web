@@ -362,7 +362,7 @@ const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear o mejorar mi p
 ['¿Has acompañado ya a alguien, aunque fuera gratis?',['Sí','Todavía no'],[1],'Para crear un programa hace falta haber acompañado antes a alguien, aunque fuera gratis: así sabes qué le ayudó. En el taller empiezas por definir a quién quieres ayudar y con qué.'],
 ['Si definimos que encajas y quisieras entrar a nuestro programa, ¿estarías disponible los martes y jueves, de 18 a 20 h?',['Sí','Tendría que organizarme, pero sí','Ahora mismo no'],[2],'Sin horas, el programa se queda a medias. El taller son dos horas y te llevas el borrador para cuando puedas.'],
 ['Teniendo eso en cuenta, ¿cuánto invertirías en avanzar hacia ese objetivo?',['Hasta 300 €','Entre 300 y 600 €','Entre 600 y 900 €','Más de 900 €','Ahora mismo no puedo invertir'],[0,4],'Es un primer paso por 14 € y te llevas el borrador de tu programa.'],
-[()=>`Tu meta son ${eur(meta())} € al mes. ¿Qué importancia tiene para ti ahora mismo?`,['Es mi prioridad y quiero ponerme ya','Me importa, pero ahora tengo otras cosas por delante','Me gustaría, pero no me corre prisa'],[],'']];
+[()=>`Tu meta son ${eur(meta())} € al mes. ¿Qué importancia tiene para ti ahora mismo?`,['Es mi prioridad y quiero ponerme ya','Me importa, pero ahora tengo otras cosas por delante','Me gustaría, pero no me corre prisa'],[2],'Ahora no te corre prisa, y está bien. En el taller ves qué le falta a tu programa, y con eso decides si es el momento.']];
 /* resultado «bases definidas»: [ingresa ya su meta, en qué ayudar, quiere hablar] */
 const KS=['Llamada: ingresa su meta','Llamada: quiere hablar'],ING=['Sí, todos los meses','Unos meses sí y otros no','Todavía no'],HAB=['Sí, quiero la llamada','Prefiero contarlo antes por mensaje','Ahora mismo no'];
 let ayuda='';
@@ -386,7 +386,7 @@ function filtraS(b){
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
 }
 function filtra(b){
- const qs=[0,1,2,4,3].filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k]));$('msgk').textContent='';
+ const qs=[0,1,2,4,3].filter(i=>i!==1||caso.r===5),n=b.length,c=$('fil'),/* «no me corre prisa» contesta también la del dinero antes de ir al taller: así se ve si detrás hay dinero */no=qs.find((q,k)=>k<n&&PRE[q][2].includes(b[k])&&(q!==4||n===qs.length||PRE[3][2].includes(b[k+1])));$('msgk').textContent='';
  PRE.forEach((_,i)=>{const k=qs.indexOf(i);ev[KP[i]]=k>=0&&k<n?PRE[i][1][b[k]]:''});ev['Llamada: resultado']=no!==undefined?'Al taller':n===qs.length?'Pasa':'Sin terminar';
  const volver=n?'<button class="lk" id="fatras">Volver</button>':'';
  if(no!==undefined)c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">Ahora te conviene más el taller</h3><p>${caso.tiene?PRE[no][3].replace('el borrador para cuando puedas','una versión más clara de tu programa para cuando puedas').replace('el borrador de tu programa','una versión más clara de tu programa'):PRE[no][3]}</p><button class="cta" id="alt">Ver el taller</button>`;
