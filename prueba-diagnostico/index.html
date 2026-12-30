@@ -118,7 +118,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
 .ej ol{padding-left:1.3em;display:grid;gap:14px;font-size:21px;line-height:1.4}.ej li::marker{font-family:var(--display);color:var(--teja)}
 /* resultado «bases definidas»: solo llamada */
-.solo #v1,.via-t #cierre{display:none}#cierre .precio{font-size:clamp(80px,13vw,150px)}#fil .antes{margin-bottom:14px}#filtro #fsig{margin-top:0}
+.solo #v1,.filtrada #cierre{display:none}#cierre .precio{font-size:clamp(80px,13vw,150px)}#fil .antes{margin-bottom:14px}#filtro #fsig{margin-top:0}
 #filtro #luego{margin-top:32px}#filtro .paso,#filtro .paso .lk{color:var(--teja)}#msgk:empty{display:none}@media(max-width:480px){#filtro .paso{font-size:12px}#filtro .paso>span{white-space:nowrap}}
 /* taller */
 
@@ -401,11 +401,12 @@ function filtra(b){
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Escríbenos y buscamos hora. La llamada no tiene coste.</p><p class="mens" id="mens"></p>${pideTel()}<button class="cta" id="wa">Escribir por WhatsApp</button>`;
   $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero ${caso.verbo} mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
   conTel();$('wa').onclick=()=>{if(!pasaTel())return;ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
- if($('alt')&&no!==undefined)$('alt').onclick=()=>via(true);
- if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));
+ if($('alt')&&no!==undefined)$('alt').onclick=()=>{/* a quien el filtro manda al taller no se le vuelve a ofrecer la llamada */document.body.classList.add('filtrada');via(true)};
+ if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));document.body.classList.remove('filtrada');
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
 }
 function fin(ir){
+ document.body.classList.remove('filtrada');
  $('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  at=N+1;const v=vis();Q.forEach((_,i)=>{if(!v.includes(i))a[i]=null});
  const vende=a[1]===5&&a[11]===4,ok=[a[4]===3&&a[5]===2,a[6]===3||a[6]===4,a[1]===3||vende,a[7]===4&&a[0]===3],f=ok.indexOf(false),empieza=sinCobrar()||a[6]===6,freno=a[8]>0,r=empieza?5:f<0?4:f,duda=r===0&&a[4]===3&&a[5]===3||r===2&&a[1]===5||r===3&&a[7]===4,tiene=a[11]===3||a[11]===4&&r!==5,medias=a[11]===2,verbo=tiene?'mejorar':medias?'terminar':'crear',Y=r===0?{...R[0],l:foco(a[4],a[5])[1],...(duda?{t:'<b>Por comprobar:</b> el foco'}:{})}:r===1?{...R[1],l:DIF[a[6]][1]}:r===2?{...R[2],l:PROC[a[1]][1],...(duda?{t:'<b>Por comprobar:</b> el proceso'}:{})}:r===3&&duda?{t:'<b>Por comprobar:</b> el sistema',l:PASOS[a[0]===2?1:0][1]}:{...R[r],l:vende?R[r].l.replace('la última persona terminó su programa','tienes un programa que se vende'):R[r].l},X={...Y,t:!freno?Y.t:r===4?'<b>Te frena</b> ofrecerte':r===5?Y.t:Y.t+', y te frena ofrecerte',l:r===4&&freno?'Por lo que cuentas, los cuatro pasos aguantan. Lo que falta es decirlo cuando tienes delante a quien lo necesita.':Y.l};
