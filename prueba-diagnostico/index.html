@@ -373,6 +373,8 @@ const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear o mejorar mi p
 /* resultado «bases definidas»: [ingresa ya su meta, en qué ayudar, quiere hablar] */
 const KS=['Llamada: ingresa su meta','Llamada: quiere hablar'],ING=['Sí, todos los meses','Unos meses sí y otros no','Todavía no'],HAB=['Sí, quiero la llamada','Prefiero contarlo antes por mensaje','Ahora mismo no'];
 let ayuda='',pide=null;
+/* abre WhatsApp con el mensaje que ha visto en pantalla; si el navegador bloquea la ventana, va en la misma */
+const WA='34633301867',abreWa=()=>{const t=$('mens').textContent.replace(/^Tu mensaje: «|»$/g,''),u=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,v=window.open(u,'_blank');if(v)v.opener=null;else location.href=u;$('msgk').textContent='Se abre WhatsApp con tu mensaje escrito. Solo te queda enviarlo.'};
 const luego=()=>{if($('luego'))return;const d=document.createElement('div');d.id='luego';d.innerHTML='<h3>Mientras te contestamos</h3><p>Mira cómo es Valor Único por dentro. En la llamada nos cuentas qué te ha resonado.</p><a class="cta" href="https://1deinfinitos.com/?desde=diagnostico" target="_blank" rel="noopener">Ver el programa</a>';$('fil').append(d);d.scrollIntoView({block:'nearest'})};
 function filtraS(b){
  const n=b.length,c=$('fil'),m=eur(meta())+' € al mes';$('msgk').textContent='';ev[KS[0]]=n>0?ING[b[0]]:'';ev[KS[1]]=n>2?HAB[b[2]]:'';ev[KP[3]]=n>3?PRE[3][1][b[3]]:'';ev['Llamada: resultado']=n<3||n===3&&!b[2]?'Sin terminar':b[2]===2?'Ahora no':PRE[3][2].includes(b[3])?'A la comunidad':'Pasa';
@@ -386,7 +388,7 @@ function filtraS(b){
  else{c.innerHTML=cb('Tu siguiente paso')+`<h3 tabindex="-1">${b[2]?'Cuéntanoslo por mensaje':'Escríbenos y buscamos hora'}</h3><p>${b[2]?'Leemos lo que nos cuentas y te contestamos por WhatsApp. Si hace falta verlo con calma, te proponemos la llamada.':(caso.bases?'Buscamos contigo dónde se está trabando':'Miramos contigo tu resultado, te decimos qué haríamos primero')+' y vemos si tu caso encaja con lo que trabajamos en Valor Único, nuestro programa de doce semanas. La llamada no tiene coste.'}</p><p class="mens" id="mens"></p>${pideTel()}<button class="cta" id="wa">Escribir por WhatsApp</button>`;
   const t=ayuda.trim().replace(/[.\s]+$/,'');
   $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. ${[`Ya ingreso ${m}.`,`Unos meses ingreso ${m} y otros no.`,`Quiero llegar a ${m} y todavía no los ingreso.`][b[0]]}${t?` Creo que podríais ayudarme en esto: ${t}.`:caso.bases?' No sé qué se me está escapando.':' Quiero saber qué mejorar primero.'}${b[2]?' ¿Cómo lo ves?':' ¿Cuándo podemos hablar?'}»`;
-  conTel();$('wa').onclick=()=>{if(!pasaTel())return;ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
+  conTel();$('wa').onclick=()=>{if(!pasaTel())return;ev['Escribió a Kate']='Sí';manda();abreWa();luego()}}
  if($('ayuda')){const x=$('ayuda');x.value=ayuda;const e=()=>{ayuda=x.value;$('fsig').disabled=!ayuda.trim()};x.oninput=e;e();$('fsig').onclick=()=>filtraS([...b,0]);$('fns').onclick=()=>{ayuda='';filtraS([...b,0])}}
  c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtraS([...b,+x.dataset.f]));
  if($('fatras'))$('fatras').onclick=()=>filtraS(b.slice(0,-1));
@@ -400,7 +402,7 @@ function filtra(b){
  else if(n<qs.length){const [q,o]=PRE[qs[n]];c.innerHTML=`<div class="paso"><span>Antes de la llamada: ${n+1} de ${qs.length}</span>${volver}</div>${n?'':'<p class="antes">En la llamada vemos si eres una de las personas a las que podemos ayudar en Valor Único, nuestro programa. Para saberlo, antes te hacemos unas preguntas.</p>'}<h3 tabindex="-1">${q.call?q():q}</h3><div class="ops">${o.map((t,i)=>`<button data-f="${i}">${t}</button>`).join('')}</div>`;c.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>filtra([...b,+x.dataset.f]))}
  else{c.innerHTML=`<div class="paso"><span>Tu siguiente paso</span>${volver}</div><h3 tabindex="-1">La llamada es para ti</h3><p>Escríbenos y buscamos hora. La llamada no tiene coste.</p><p class="mens" id="mens"></p>${pideTel()}<button class="cta" id="wa">Escribir por WhatsApp</button>`;
   $('mens').textContent=`Tu mensaje: «Hola. He hecho el diagnóstico y me ha salido que ${caso.t}. Quiero ${caso.verbo} mi programa y llegar a ${eur(meta())} € al mes. ¿Cuándo podemos hablar?»`;
-  conTel();$('wa').onclick=()=>{if(!pasaTel())return;ev['Escribió a Kate']='Sí';manda();$('msgk').textContent='Todavía no se puede escribir desde aquí.';luego()}}
+  conTel();$('wa').onclick=()=>{if(!pasaTel())return;ev['Escribió a Kate']='Sí';manda();abreWa();luego()}}
  if($('alt')&&no!==undefined)$('alt').onclick=()=>{/* a quien el filtro manda al taller no se le vuelve a ofrecer la llamada */document.body.classList.add('filtrada');via(true)};
  if($('fatras'))$('fatras').onclick=()=>filtra(b.slice(0,-1));document.body.classList.remove('filtrada');
  c.querySelector('h3').focus({preventScroll:true});$('filtro').scrollTop=0;
