@@ -360,10 +360,10 @@ let suyo=false;const ejemplo=()=>{const m=px('cm'),hoy=px('cs')*px('cv')*1.5;if(
 /* preguntas antes de la llamada: [pregunta, opciones, opciones que no pasan, por qué] */
 let caso={},tel='';
 /* antes de abrir WhatsApp se pide el teléfono, para unir el mensaje con sus respuestas (pestaña «Llamadas» de la hoja) */
-const numero=t=>{let d=t.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/(?!^)\+/g,'');if(/^[6-9]\d{8}$/.test(d))d='+34'+d;return /^\+[1-9]\d{7,14}$/.test(d)?d:''};
-const pideTel=()=>TEL?'<label class="tel" for="tel">Tu teléfono<input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="600 000 000"></label><p class="aviso">Lo guardamos junto a tus respuestas para preparar la llamada antes de hablar contigo. Las vemos solo nosotras, Kate y María. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>':'';
-const conTel=()=>{const x=$('tel');if(!x)return;x.value=tel;x.oninput=()=>{tel=x.value;$('msgk').textContent=''}};
-const pasaTel=()=>{if(!TEL)return true;if(numero(tel)){pide={telefono:numero(tel),ayuda:ayuda.trim()};return true}$('msgk').textContent='Escribe tu teléfono completo. Si no es de España, con el prefijo: +52…';$('tel').focus();return false};
+const numero=t=>{let d=t.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/(?!^)\+/g,'');return (d.startsWith('+34')?/^\+34[6-9]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(d)?d:''};
+const pideTel=()=>TEL?'<label class="tel" for="tel">Tu teléfono, con el prefijo de tu país<input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+34 600 000 000"></label><p class="aviso">Lo guardamos junto a tus respuestas para preparar la llamada antes de hablar contigo. Las vemos solo nosotras, Kate y María. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>':'';
+const conTel=()=>{const x=$('tel');if(!x)return;x.value=tel||'+34 ';x.oninput=()=>{tel=x.value;$('msgk').textContent=''}};
+const pasaTel=()=>{if(!TEL)return true;if(numero(tel)){pide={telefono:numero(tel),ayuda:ayuda.trim()};return true}$('msgk').textContent='Escribe el teléfono completo, con el prefijo delante. Por ejemplo: +34 600 000 000. Si no es de España, cambia el +34 por el de tu país.';$('tel').focus();return false};
 const KP=['Llamada: momento','Llamada: ha acompañado','Llamada: horas','Llamada: invertir','Llamada: qué le haría dudar'];
 const PRE=[['¿Cuál se parece más a tu momento?',['Quiero crear o mejorar mi programa y empezar ya','Quiero hacerlo, pero más adelante','Estoy mirando opciones','Solo tengo una duda concreta'],[1,2,3],'La llamada es para quien quiere empezar ya. Si todavía lo estás pensando, en el taller ves cómo trabajamos.'],
 ['¿Has acompañado ya a alguien, aunque fuera gratis?',['Sí','Todavía no'],[1],'Para crear un programa hace falta haber acompañado antes a alguien, aunque fuera gratis: así sabes qué le ayudó. En el taller empiezas por definir a quién quieres ayudar y con qué.'],
