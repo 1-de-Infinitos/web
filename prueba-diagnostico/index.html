@@ -443,8 +443,8 @@ function fin(ir){
 }
 $('f').onsubmit=e=>{e.preventDefault();ev['Pulsó reservar plaza']='Sí';ev['Fecha elegida']=({16:'Sábado 16 de enero',20:'Miércoles 20 de enero'})[new FormData(e.target).get('d')]||'';manda();$('msg').textContent='Todavía no se puede reservar plaza ni pagar.'};
 /* el taller se abre al elegirlo; la llamada va directa a sus preguntas */
-const via=(q,baja=true)=>{document.body.classList.toggle('via-t',q);$('vert').setAttribute('aria-expanded',q);if(q){$('filtro').close();if(baja)$('taller').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
-$('vert').onclick=()=>via(true);$('fin30').onclick=e=>{e.preventDefault();$('kate').click()};
+const via=(q,baja=true)=>{document.body.classList.toggle('via-t',q);$('vert').setAttribute('aria-expanded',q);$('vert').textContent=q?'Ocultar el taller':'Ver todo lo que me llevo';if(q){$('filtro').close();if(baja)$('taller').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('vert').onclick=()=>via(!document.body.classList.contains('via-t'));$('fin30').onclick=e=>{e.preventDefault();$('kate').click()};
 /* se cierra sin perder lo contestado */
 $('kate').onclick=()=>{$('filtro').showModal();if($('fil').innerHTML)$('fil').querySelector('h3').focus();else(caso.solo?filtraS:filtra)([])};
 $('fx').onclick=()=>$('filtro').close();$('filtro').onclick=e=>{if(e.target!==$('filtro'))return;const q=$('filtro').getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)$('filtro').close()};
