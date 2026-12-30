@@ -315,7 +315,7 @@ i===3&&a[7]===4?'Cuando alguien termina o lo deja, tú vuelves a tener un hueco 
 const MIRA=(new URLSearchParams(location.search).get('resp')||'').match(/^\d(\.\d(-\d)*){11}$/)?.[0];
 let a=[],at=0,txt='',orden=[];
 /* registro anónimo en la hoja: el identificador es al azar, dura lo que la página abierta y no se guarda en el navegador */
-const HOJA='https://script.google.com/macros/s/AKfycbyx_qNa4JsGkwecagWDq14pX0mVvPxjBc8ACqR610HPheEKy2RFv9MtsuBtXDlVKrGj/exec',PRUEBA=true,TEL=false;
+const HOJA='https://script.google.com/macros/s/AKfycbyx_qNa4JsGkwecagWDq14pX0mVvPxjBc8ACqR610HPheEKy2RFv9MtsuBtXDlVKrGj/exec',PRUEBA=true,TEL=true;
 let id='',turno=0,ultimo='',ev={},hecho='',frase='';
 const origen=()=>{const u=new URLSearchParams(location.search);let d='';try{d=document.referrer?new URL(document.referrer).hostname:''}catch{}return(u.get('de')||['utm_source','utm_campaign','utm_content'].map(k=>u.get(k)).filter(Boolean).join(' · ')||(d===location.hostname?'':d)||'Directo').slice(0,120)};
 function fila(){
@@ -361,7 +361,7 @@ let suyo=false;const ejemplo=()=>{const m=px('cm'),hoy=px('cs')*px('cv')*1.5;if(
 let caso={},tel='';
 /* antes de abrir WhatsApp se pide el teléfono, para unir el mensaje con sus respuestas (pestaña «Llamadas» de la hoja) */
 const numero=t=>{let d=t.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/(?!^)\+/g,'');return (d.startsWith('+34')?/^\+34[6-9]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(d)?d:''};
-const pideTel=()=>TEL?'<label class="tel" for="tel">Tu teléfono, con el prefijo de tu país<input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+34 600 000 000"></label><p class="aviso">Lo guardamos junto a tus respuestas para preparar la llamada antes de hablar contigo. Las vemos solo nosotras, Kate y María. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>':'';
+const pideTel=()=>TEL?'<label class="tel" for="tel">Tu teléfono, con el prefijo de tu país<input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+34 600 000 000"></label><p class="aviso">Lo guardamos junto a tus respuestas para preparar la llamada antes de hablar contigo. Las vemos solo nosotras, Kate y María, y puedes pedirnos que lo borremos. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>':'';
 const conTel=()=>{const x=$('tel');if(!x)return;x.value=tel||'+34 ';x.oninput=()=>{tel=x.value;$('msgk').textContent=''}};
 const pasaTel=()=>{if(!TEL)return true;if(numero(tel)){pide={telefono:numero(tel),ayuda:ayuda.trim()};return true}$('msgk').textContent='Escribe el teléfono completo, con el prefijo delante. Por ejemplo: +34 600 000 000. Si no es de España, cambia el +34 por el de tu país.';$('tel').focus();return false};
 const KP=['Llamada: momento','Llamada: ha acompañado','Llamada: horas','Llamada: invertir','Llamada: qué le haría dudar'];
