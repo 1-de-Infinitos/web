@@ -221,7 +221,7 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .hero{padding-bottom:64px}
 /* el camino: huellas que se marcan al bajar */
 #res{position:relative}#res>section>.w{position:relative;z-index:2}#huellas{position:absolute;inset:0 auto auto 0;z-index:1;pointer-events:none;overflow:hidden}
-#huellas g{opacity:0;transition:opacity .35s}#huellas g.si{opacity:.42}#huellas g.ya{opacity:1}#huellas g{fill:var(--teja)}#huellas g.cl{fill:var(--naranja)}
+#huellas g{opacity:0;transition:opacity .35s}#huellas g.si{opacity:.42}#huellas g.ya,#huellas g.si.fi{opacity:1}#huellas g{fill:var(--teja)}#huellas g.cl{fill:var(--naranja)}
 /* tercera vuelta (31-dic, 14:41) */
 .ruta.sinb::after{display:none}
 #prg{background:radial-gradient(90% 90% at 100% 0,#1F5F6E,transparent 70%),var(--tinta);color:#fff}#prg h3,.ritmo h3{font:400 clamp(30px,3vw,38px)/1.1 var(--display);text-transform:uppercase}#prg h3{color:var(--naranja)}#prg svg{display:block;width:200px;height:auto;margin-bottom:14px}.al .tarda{padding:24px 28px}#prg svg path,#prg svg rect{fill:var(--cielo)}#prg svg rect{fill:var(--naranja)}
@@ -256,6 +256,15 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 @keyframes orilla{0%{offset-distance:0%;opacity:0}12%{opacity:1}75%{offset-distance:100%;opacity:1}85%,100%{offset-distance:100%;opacity:0}}@keyframes toca{0%{scale:1}35%{scale:1.05;box-shadow:0 0 0 12px #FF8B5E55}100%{scale:1}}
 .men article:first-child img{object-position:50% 18%!important}
 @media(max-width:720px){#res>#cierre{padding-bottom:104px!important}}.partes{max-width:880px}.partes>div{margin-top:18px;font-size:clamp(28px,2.9vw,37px)}
+/* quinta vuelta (31-dic, 15:00) */
+#v1{background:radial-gradient(90% 80% at 100% 0,#F79A70,transparent 70%),#EE7748!important}#v1 h3{color:#fff}
+.men article:first-child img{object-position:50% 27%!important}
+.partes{max-width:1000px}.partes>div{font-size:clamp(30px,3.6vw,46px)}
+.marca{background:var(--teja);color:#fff;font-size:17px;padding:14px 26px}.marca i{border-color:#fff}.marca i.si{background:#fff;border-color:#fff}
+.tapa .toca{display:flex;align-items:center;gap:10px;font:500 15px/1.35 var(--mono);text-align:left}.tapa .toca svg{flex:none;width:30px;height:30px}.tapa p:first-child{font-size:clamp(30px,3.1vw,38px)}.tapa button{min-height:54px;padding:12px 24px;font-size:16px;box-shadow:0 10px 22px -10px #0B3640b3}.tapa button+button{background:#fff;border-color:#fff}
+@media(max-width:720px){.marca{font-size:14px;padding:12px 18px}}
+@media(prefers-reduced-motion:no-preference){.pb:not(.vista) .tapa button:first-child{animation:pulso 2s ease-out infinite}.pb:not(.vista) .toca svg{animation:dedo 2s ease-in-out infinite}}
+@keyframes pulso{from{outline:0 solid #0B364099;outline-offset:0}to{outline:14px solid #0B364000;outline-offset:2px}}@keyframes dedo{0%,100%{translate:0 0}40%{translate:0 -7px}55%{translate:0 2px}}
 </style></head><body>
 <div class="hero"><header><div class="w"><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"><span class="con"><img src="img/kate.webp" alt=""><img src="img/maria.webp" alt="">Con Kate y María</span></div></header><div class="w">
 <div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu ruta hacia los <em>2.000 € al mes</em> <span>con tu negocio de coaching, mentoría, terapia o formación</span></h1>
@@ -539,11 +548,11 @@ function fin(ir){
  $('freno').hidden=!freno;$('frt').innerHTML=FRENO[a[8]];chat();
  $('tendr').textContent=a[2]===3?'podrías':'tendrías que';$('miedo').textContent=a[2]===3?'Seguir igual, te da para vivir':Q[2].o[a[2]];$('deseo').textContent=['Llegar a fin de mes con tranquilidad','Disfrutar de recibir ingresos por dedicarte a lo que te llena','Elegir con quién trabajas','Llegar a más personas sin trabajar más horas','Confirmar que no te equivocaste al emprender'][a[9]];
  const SOLAPA=[0,6,2,null,null,null][r],mm=[...a[3],...MAS[r].filter(i=>!a[3].includes(i))].map((i,n)=>[i,(i===6&&a[3].includes(6)?-9:i===SOLAPA?9:0)+n]).sort((x,y)=>x[1]-y[1]).slice(0,2).map(x=>x[0]);
- const pb=(n,t,sy,o,v)=>`<article class="pb"><span class="no">${n}</span><h3>${t}</h3><p class="sym"><b>Se nota cuando</b> ${sy}</p><div class="mt"><div class="my"><small>Lo que sueles oír</small><p><span>${o}</span></p></div><div class="giro"><div class="tr" inert tabindex="-1"><small>Lo que pasa de verdad</small><p>${v}</p></div><div class="tapa"><p>¿Te lo han dicho alguna vez?</p><div><button data-o="1">Sí, me suena</button><button data-o="0">No, nunca</button></div></div></div></div></article>`;
+ const pb=(n,t,sy,o,v,k)=>`<article class="pb" data-k="${k}"><span class="no">${n}</span><h3>${t}</h3><p class="sym"><b>Se nota cuando</b> ${sy}</p><div class="mt"><div class="my"><small>Lo que sueles oír</small><p><span>${o}</span></p></div><div class="giro"><div class="tr" inert tabindex="-1"><small>Lo que pasa de verdad</small><p>${v}</p></div><div class="tapa"><p>¿Te suena esta situación?</p><span class="toca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.500a1.500 1.500 0 0 1 3 0V10l5.200 1.100a2 2 0 0 1 1.600 2.200l-.7 5A3.200 3.200 0 0 1 14.900 21h-2.600a4 4 0 0 1-3.100-1.500L5.600 15a1.500 1.500 0 0 1 2.300-1.900L9 14.200Z"/></svg>Toca tu respuesta y desvela lo que pasa de verdad</span><div><button data-o="1">Sí, me suena</button><button data-o="0">No, nunca</button></div></div></div></div></article>`;
  const u=uno(r,freno,duda);
  const [et,fr]=r===5?['Para salir del inicio','El primero es el que toca resolver en el inicio.']:r===4?(freno?['Lo que te frena','El primero está relacionado con lo que te frena.']:['Por comprobar','']):duda?['Por comprobar',r===0?'El primero está relacionado con que todavía es pronto para saber si has elegido bien a quién acompañas.':'El primero está relacionado con lo que te toca comprobar.']:['Donde se rompe tu ruta','El primero está relacionado con el paso donde se rompe tu ruta.'];
- $('prim').textContent=fr;$('mitos').innerHTML=pb('Bloqueo 1 · '+et,u[0],u[1],u[2],u[3])+
- mm.map((i,n)=>{const np=i===3&&flojo(),pr=np?NOPARA.p:PRO[i];return pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,pr[0],i===0&&a[4]===3?'entienden a qué te dedicas, pero no te preguntan cómo trabajar contigo.':i===6&&sinCobrar()?'llevas semanas retocando lo que ofreces y todavía no se lo has enseñado a nadie.':pr[1],OYE[i],np?NOPARA.x:r===5&&i===6?CREE[6]:cree(i,ok))}).join('');juego();
+ $('prim').textContent=fr;$('mitos').innerHTML=pb('Bloqueo 1 · '+et,u[0],u[1],u[2],u[3],UNO[r===4&&freno?6:r][0])+
+ mm.map((i,n)=>{const np=i===3&&flojo(),pr=np?NOPARA.p:PRO[i];return pb(`Bloqueo ${n+2} · ${a[3].includes(i)?'Según tus respuestas':'También es habitual'}`,pr[0],i===0&&a[4]===3?'entienden a qué te dedicas, pero no te preguntan cómo trabajar contigo.':i===6&&sinCobrar()?'llevas semanas retocando lo que ofreces y todavía no se lo has enseñado a nadie.':pr[1],OYE[i],np?NOPARA.x:r===5&&i===6?CREE[6]:cree(i,ok),pr[0])}).join('');juego();
  
  $('prg').hidden=a[11]>3&&!tiene;$('prgt').innerHTML=a[11]===4&&ok[3]?'Ya tienes un programa y hay quien lo paga. <strong>Lo que toca mirar es qué te separa de tu meta.</strong>':PROGRAMA[a[11]];
  /* una sola promesa para todos: el taller da las bases, no arregla el paso donde se rompe (María y Kate, 30-dic) */const pu=a[11]>3&&!tiene?['','','Empieza por el final:']:a[11]===0&&a[1]===4?PUENTE0:PUENTE[Math.min(a[11],4)];
@@ -559,7 +568,7 @@ function fin(ir){
  hecho=X.t.replace(/<\/?b>/g,'');frase=txt;$('res').hidden=false;if(ir){manda();$('q').querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 }
 /* el camino: huellas que recorren la página por los márgenes, se paran en una orilla del puente y siguen en la otra */
-const HU={n:[],k:0,v:-1};
+const HU={n:[],k:0,v:-1};let hf=0;
 function camino(){const R=$('res'),sv=$('huellas');if(R.hidden)return;const W=R.clientWidth,H=R.offsetHeight,T=R.getBoundingClientRect().top,
  S=[...R.children].filter(e=>e.tagName==='SECTION'&&e.offsetParent&&!e.classList.contains('hoja')),caja=e=>{const b=e.getBoundingClientRect();return{a:b.top-T,z:b.bottom-T}},
  cw=S[0].querySelector('.w').getBoundingClientRect(),m=cw.left+20,z=Math.max(11,Math.min(26,m*.24)),x0=m<48?m/2:m-Math.min(52,m*.48),X={i:x0,d:W-x0},
@@ -568,13 +577,13 @@ function camino(){const R=$('res'),sv=$('huellas');if(R.hidden)return;const W=R.
  abre(X[lado[0]],caja(S[0]).a+14);
  S.forEach((e,i)=>{const x=X[lado[i]],ws=e.querySelectorAll(':scope>.w'),q=caja(ws[ws.length-1]),sig=S[i+1];
   if(e.id==='orilla'){const u=caja(e.querySelector('.puente')),h=u.z-u.a;baja(x,caja(e.querySelector('.lema b')).a);cierra();abre(X[lado[i+1]],u.a+h*(m<48?.66:.86));return}
-  if(!sig){const k=$('fin30').getBoundingClientRect(),z1=k.bottom-T,f=Math.min(62,caja(e).z-z1-z),X1=k.left+k.width/2,d=x>X1?1:-1,q1=f*.8;baja(x,z1+f-q1);p+=`Q${x} ${z1+f} ${x-d*q1} ${z1+f}L${X1+d*q1} ${z1+f}Q${X1} ${z1+f} ${X1} ${z1-8}`;cierra();return}
+  if(!sig){const k=$('fin30').getBoundingClientRect(),z1=k.bottom-T,f=Math.min(62,caja(e).z-z1-z),X1=k.left+k.width/2,d=x>X1?1:-1,q1=f*.8;baja(x,z1+f-q1);p+=`Q${x} ${z1+f} ${x-d*q1} ${z1+f}L${X1+d*q1} ${z1+f}Q${X1} ${z1+f} ${X1} ${z1-8}`;hf=Math.abs(x-X1)+f+60;cierra();return}
   const n=caja(sig.querySelector('.w')).a,x2=X[lado[i+1]];if(x2===x){baja(x,n);return}
   const g=Math.min(n-q.z,150),c=(n+q.z)/2,a=c-g*.42,b=c+g*.42;baja(x,a);p+=`C${x} ${c+g*.1} ${x+(x2-x)*.2} ${c-g*.06} ${(x+x2)/2} ${c}S${x2} ${c-g*.1} ${x2} ${b}`;y=b});
  cierra();const ns='http://www.w3.org/2000/svg',cl=S.filter(e=>e.classList.contains('tinta')).map(caja),pu=$('orilla').offsetParent?caja($('orilla').querySelector('.puente')):null,f=document.createDocumentFragment();HU.n=[];
- for(const d of tr){const t=document.createElementNS(ns,'path');t.setAttribute('d',d);const L=t.getTotalLength(),st=Math.max(46,z*3.3);for(let q=st/2,j=0;q<L;q+=d===tr.at(-1)&&L-q<190?st*.56:st,j++){const A=t.getPointAtLength(q),B=t.getPointAtLength(Math.min(L,q+2)),C=t.getPointAtLength(Math.max(0,q-2)),g=Math.atan2(B.y-C.y,B.x-C.x),o=(j%2?1:-1)*z*.42,G=document.createElementNS(ns,'g');
+ for(const d of tr){const t=document.createElementNS(ns,'path');t.setAttribute('d',d);const L=t.getTotalLength(),st=Math.max(72,z*5.4);for(let q=st/2,j=0;q<L;q+=d===tr.at(-1)&&L-q<hf?z*2:st,j++){const A=t.getPointAtLength(q),B=t.getPointAtLength(Math.min(L,q+2)),C=t.getPointAtLength(Math.max(0,q-2)),g=Math.atan2(B.y-C.y,B.x-C.x),o=(j%2?1:-1)*z*.42,G=document.createElementNS(ns,'g');
   G.setAttribute('transform',`translate(${(A.x-Math.sin(g)*o).toFixed(1)} ${(A.y+Math.cos(g)*o).toFixed(1)}) rotate(${(g*180/Math.PI+90).toFixed(1)}) scale(${(j%2?1:-1)*z/20} ${z/20})`);G.innerHTML='<path d="M-1-4.500C1.500-5.200 3.700-4 3.800-1.800C3.900.6 2.500 2.200 2.400 4.300C2.300 6.200 2.700 7 2.300 8.500C1.900 10-.8 10.300-1.500 8.500C-2.200 6.700-1.500 5-2.200 3C-2.900 1-4 .2-3.900-1.800C-3.800-3.300-2.600-4.100-1-4.500Z"/><ellipse cx="-2.700" cy="-7.200" rx="1.550" ry="2"/><ellipse cx="0" cy="-7.700" rx="1.050" ry="1.400"/><ellipse cx="2.100" cy="-7" rx=".95" ry="1.250"/><ellipse cx="3.800" cy="-5.800" rx=".85" ry="1.100"/><ellipse cx="4.900" cy="-4.200" rx=".75" ry=".95"/>';
-  if(cl.some(c=>A.y>c.a&&A.y<c.z)||pu&&A.y>pu.a+(pu.z-pu.a)*.5&&A.y<pu.z)G.classList.add('cl');f.append(G);HU.n.push([G,A.y])}}
+  if(cl.some(c=>A.y>c.a&&A.y<c.z)||pu&&A.y>pu.a+(pu.z-pu.a)*.5&&A.y<pu.z)G.classList.add('cl');if(d===tr.at(-1)&&L-q<hf)G.classList.add('fi');f.append(G);HU.n.push([G,A.y])}}
  sv.setAttribute('width',W);sv.setAttribute('height',H);sv.replaceChildren(f);HU.v=-1;HU.k=0;anda()}
 function anda(){if(HU.r||!HU.n.length)return;const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;HU.r=requestAnimationFrame(function paso(){const R=$('res').getBoundingClientRect(),V=innerHeight,M=document.documentElement.scrollHeight-V,pr=M>0?scrollY/M:1,Y=V*(.56+.44*pr**6)-R.top;
  let t=0;while(t<HU.n.length&&HU.n[t][1]<Y)t++;const df=t-HU.k;HU.k=quieto||Math.abs(df)<.5||Math.abs(df)>140?t:HU.k+df*.16;const v=Math.round(HU.k);
@@ -582,8 +591,8 @@ function anda(){if(HU.r||!HU.n.length)return;const quieto=matchMedia('(prefers-r
  HU.r=HU.k===t?0:requestAnimationFrame(paso)})}
 addEventListener('scroll',anda,{passive:true});let huT;new ResizeObserver(()=>{clearTimeout(huT);huT=setTimeout(()=>{bolita();camino()},160)}).observe($('res'));
 /* bloqueos: se contesta y la tarjeta se da la vuelta */
-function juego(){const l=[...$('mitos').children],n=l.length,o=[],di=()=>{const k=o.filter(x=>x!=null).length,s=o.filter(x=>x).length;[...$('pips').children].forEach((x,i)=>x.classList.toggle('si',i<k));$('cuantos').textContent=k<n?`Contesta y mira qué hay detrás: ${k} de ${n}`:s?`Te han dicho ${s===n?'los '+n:s+' de los '+n}. Ahora ya sabes qué hay detrás de cada uno.`:'No te habían dicho ninguno. Ahora ya sabes qué hay detrás de cada uno.'};
- l.forEach((c,i)=>c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{o[i]=+b.dataset.o;c.classList.add('vista');const t=c.querySelector('.tr');t.inert=false;c.querySelector('.tapa').inert=true;t.focus({preventScroll:true});di()}));di()}
+function juego(){Object.keys(ev).forEach(k=>k.startsWith('Le suena: ')&&delete ev[k]);const l=[...$('mitos').children],n=l.length,o=[],di=()=>{const k=o.filter(x=>x!=null).length,s=o.filter(x=>x).length;[...$('pips').children].forEach((x,i)=>x.classList.toggle('si',i<k));$('cuantos').textContent=k<n?`Toca y desvela qué hay detrás: ${k} de ${n}`:s?`Te ${s===1?'suena':'suenan'} ${s===n?'los '+n:s+' de los '+n}. Ahora ya sabes qué hay detrás de cada uno.`:'No te suena ninguno. Ahora ya sabes qué hay detrás de cada uno.'};
+ l.forEach((c,i)=>c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{o[i]=+b.dataset.o;ev['Le suena: '+c.dataset.k]=o[i]?'Sí':'No';manda();c.classList.add('vista');const t=c.querySelector('.tr');t.inert=false;c.querySelector('.tapa').inert=true;t.focus({preventScroll:true});di()}));di()}
 /* el freno: el mensaje que se escribe, se borra y se cambia por otro */
 let chT,chV=false;const DEJA=['','Yo trabajo un poco con esas cosas.','Prueba con esto y me cuentas.','Ánimo, ya verás como se pasa.'],IBA='Yo trabajo justo con eso. ¿Te cuento cómo?';
 function chat(){clearTimeout(chT);$('mia').textContent=DEJA[a[8]]||'';const b=$('bor'),e=$('est'),m=$('mia');if(matchMedia('(prefers-reduced-motion:reduce)').matches){m.classList.remove('no');e.textContent='Lo que no enviaste';b.textContent=IBA;return}
