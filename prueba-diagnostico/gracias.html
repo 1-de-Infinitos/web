@@ -44,7 +44,7 @@ ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);ga
 <script>
 /* un grupo por fecha; si solo hay uno, el mismo enlace en las dos */
 const GRUPO={sab:'',mie:''},DIA={sab:['Sábado 16 de enero','A las 10:00, hora de España'],mie:['Miércoles 20 de enero','A las 18:30, hora de España']};
-const $=i=>document.getElementById(i),pon=(d,f)=>{$('elige').hidden=!!d;$('listo').hidden=!d;if(d){$('dia').textContent=DIA[d][0];$('hora').textContent=DIA[d][1];if(GRUPO[d])$('grupo').href=GRUPO[d];else{$('grupo').href='#';$('grupo').onclick=e=>{e.preventDefault();$('nota').textContent='Aquí se abrirá el grupo de WhatsApp. Falta poner su enlace.'}}}if(f)(d?$('dia'):$('elige').querySelector('h2')).focus()};
+const $=i=>document.getElementById(i),pon=(d,f)=>{$('elige').hidden=!!d;$('listo').hidden=!d;if(d){$('dia').textContent=DIA[d][0];$('hora').textContent=DIA[d][1];if(GRUPO[d])$('grupo').href=GRUPO[d];else{$('grupo').textContent='Confirmar mi día por WhatsApp';$('grupo').href='https://wa.me/34633301867?text='+encodeURIComponent('Hola, acabo de reservar mi plaza en El puente. Voy el '+DIA[d][0].toLowerCase()+'.');$('nota').textContent='Se abre WhatsApp con el mensaje escrito y solo tienes que enviarlo. El enlace del taller te llega por correo.'}}if(f)(d?$('dia'):$('elige').querySelector('h2')).focus()};
 let g=null;try{g=localStorage.getItem('dia')}catch(e){}
 pon(DIA[g]?g:'');
 document.querySelectorAll('[data-dia]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('dia',b.dataset.dia)}catch(e){}pon(b.dataset.dia,1)});
