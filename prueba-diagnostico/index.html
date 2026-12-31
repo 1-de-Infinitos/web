@@ -302,7 +302,8 @@ input[type=number]{width:5.2em;font:400 30px/1 var(--display);color:var(--teja);
 .hero header .con .nom span{white-space:nowrap}.hero header .con .nom i{font-style:normal;color:var(--naranja);margin:0 .2em}@media(max-width:720px){.hero header .con .nom{display:block;line-height:1.35;text-align:left;font-size:10.5px}.hero header .con .nom>span:last-child{display:block}.hero header .con img{flex:none;width:34px!important;height:34px!important}.hero header .w{gap:10px}}@media(max-width:375px){.hero header .w>img{width:102px;height:auto}.hero header .con{gap:7px}}
 @media(max-width:350px){.hero header .w{gap:6px}.hero header .w>img{width:92px}.hero header .con{gap:5px}.hero header .con .nom{font-size:9.5px}.hero header .con img{width:26px!important;height:26px!important}}
 @media(max-width:420px){#linea li b{font-size:12.5px!important;letter-spacing:-.01em}}@media(max-width:365px){#linea li b{font-size:11px!important}}
-/* móvil: carril para las huellas (María, 31-dic 15:40) */@media(max-width:720px){#res>section>.w{padding-inline:32px}.pb .no{font-size:12.5px;letter-spacing:-.02em}#huellas g.si{opacity:.55}#huellas g.ya,#huellas g.si.fi{opacity:1}}@media(max-width:350px){#res>section>.w{padding-inline:28px}}
+.tapa .toca{order:3}
+/* móvil: carril para las huellas (María, 31-dic 15:40) */@media(max-width:720px){#res>section>.w{padding-inline:36px}.giro .tapa{padding-inline:12px}.giro .tapa div{flex-wrap:nowrap;width:100%;gap:8px}.tapa button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:13px;white-space:nowrap}.pb .no{font-size:12.5px;letter-spacing:-.02em}#huellas g.si{opacity:.55}#huellas g.ya,#huellas g.si.fi{opacity:1}}@media(max-width:350px){#res>section>.w{padding-inline:30px}.tapa button{font-size:11.5px;letter-spacing:-.03em}}
 </style></head><body>
 <div class="hero"><header><div class="w"><img src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"><span class="con"><img src="img/kate.webp" alt=""><img src="img/maria.webp" alt=""><span class="nom"><span>Kate Hoyos</span> <i aria-label="y">×</i> <span>María Santamarta</span></span></span></div></header><div class="w">
 <div class="cab"><div class="txt"><p class="ey">Gratis · 3 minutos</p><h1 id="tit">Tu ruta hacia los <em>2.000 € al mes</em> <span>con tu negocio de coaching, mentoría, terapia o formación</span></h1>
@@ -609,7 +610,7 @@ function fin(ir){
 const HU={n:[],k:0,v:-1};let hf=0;
 function camino(){const R=$('res'),sv=$('huellas');if(R.hidden)return;const W=R.clientWidth,H=R.offsetHeight,T=R.getBoundingClientRect().top,
  S=[...R.children].filter(e=>e.tagName==='SECTION'&&e.offsetParent&&!e.classList.contains('hoja')),caja=e=>{const b=e.getBoundingClientRect();return{a:b.top-T,z:b.bottom-T}},
- cw=S[0].querySelector('.w').getBoundingClientRect(),m=cw.left+parseFloat(getComputedStyle(S[0].querySelector('.w')).paddingLeft),z=Math.max(m<48?14:11,Math.min(26,m*.24)),x0=m<48?m/2:m-Math.min(52,m*.48),X={i:x0,d:W-x0},
+ cw=S[0].querySelector('.w').getBoundingClientRect(),m=cw.left+parseFloat(getComputedStyle(S[0].querySelector('.w')).paddingLeft),z=Math.max(m<48?14:11,Math.min(26,m*.24)),x0=m<48?m*.43:m-Math.min(52,m*.48),X={i:x0,d:W-x0},
  tapa=[],lado={};let l='d';for(let i=S.length-1;i>=0;i--){lado[i]=l;if(S[i].id!=='cierre')l=l==='d'?'i':'d'}
  const tr=[];let p='',y=0;const abre=(x,v)=>{p=`M${x} ${v}`;y=v},baja=(x,v)=>{if(v>y+8){const h=(v-y)/2,o=Math.min(m*.12,7);p+=`C${x-o} ${y+h*.6} ${x+o} ${y+h*1.4} ${x} ${v}`;y=v}},cierra=()=>{if(p)tr.push(p);p=''};
  abre(X[lado[0]],caja(S[0]).a+14);
