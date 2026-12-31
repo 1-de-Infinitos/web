@@ -305,6 +305,12 @@ const PUENTE=[['Hasta ahora has acompañado a cada persona sesión a sesión, y 
 ['Empezaste a crear tu programa y se quedó a medias. Cuando te preguntan cómo va, respondes «casi está», y llevas tiempo diciendo lo mismo porque siempre falta algo.','Para ver qué falta de verdad, empieza por el final:'],
 ['Ya tienes tu programa y le has dedicado muchas horas, pero casi nadie lo compra. Cuando lo enseñas te dicen «qué interesante», pero no se apuntan. Has cambiado el precio y los textos, y sigues sin saber si se entiende para qué sirve.','Antes de volver a cambiarlo, mira la base:'],
 ['Ya tienes tu programa y se vende, sobre todo a quien ya te conoce. Hay meses en los que se apuntan varias personas, pero otros en los que no se apunta nadie, y no sabes decir qué ha cambiado de uno a otro.','Antes de buscar la causa fuera, mira la base:']];
+/* qué hace en el taller, según sus respuestas y sin nombrar el paso (María, 31-dic) */
+const ELIGE='En las dos horas del taller empiezas por elegir a quién quieres acompañar y con qué problema',HACES={
+0:ELIGE+', para que quien te pregunte a qué te dedicas sepa si puedes ayudarle. Después escribes cómo llega esa persona, cómo se va y los tres pilares del camino.',
+1:'En las dos horas del taller escribes cómo llega la persona que acompañas y cómo se va, para que quien te compare con alguien de tu misma formación vea qué cambia contigo. Después ordenas los tres pilares del camino.',
+2:'En las dos horas del taller eliges a quién acompañas y escribes cómo llega y cómo se va. Con eso ordenas los tres pilares del camino, para que quien empieza contigo vea qué ha conseguido y qué viene después.',
+5:ELIGE+'. Después escribes cómo llega esa persona, cómo se va y los tres pilares del camino.'};
 /* quien aún no ha acompañado a nadie no puede leer «has acompañado a cada persona» */
 const PUENTE0='Todavía no has acompañado a nadie, y nunca te habías planteado empezar con un programa. Si lo diseñas ahora, la primera persona que te contrate sabrá cuánto dura y a dónde llega.';
 const AGENDA=['Tienes el mes que viene casi vacío, aunque algunos meses vayan bien.','Tienes citas para el mes que viene, pero menos de las que necesitas para llegar a fin de mes.','Tienes lleno el mes que viene, pero no sabes de dónde vendrán las próximas personas.','Tienes lleno el mes que viene y sabes de dónde vendrán las próximas personas.'];
@@ -444,7 +450,7 @@ function fin(ir){
  $('prg').hidden=a[11]>3&&!tiene;$('prgt').innerHTML=a[11]===4&&ok[3]?'Ya tienes un programa y hay quien lo paga. <strong>Lo que toca mirar es qué te separa de tu meta.</strong>':PROGRAMA[a[11]];
  /* una sola promesa para todos: el taller da las bases, no arregla el paso donde se rompe (María y Kate, 30-dic) */const pu=a[11]>3&&!tiene?['','Empieza por el final:']:PUENTE[Math.min(a[11],4)];
  $('v1s').textContent='Taller en directo para '+(tiene?'revisar':medias?'retomar':'empezar')+' tu programa';$('v1f').textContent=a[11]===0&&a[1]===4?PUENTE0:pu[0];$('v1f').hidden=!pu[0];$('v1u').textContent=pu[1];
- $('v1p').innerHTML='En dos horas eliges a qué persona acompañas y defines cómo llega, cómo se va y los tres pilares que la llevan de un lado al otro. <strong>'+(tiene?'Con eso revisas si la base de tu programa está bien puesta.':medias?'Lo comparas con lo que ya tienes escrito y ves qué falta y qué sobra.':'Te llevas el primer borrador de tu programa.')+'</strong>';
+ $('v1p').innerHTML=(HACES[r]||'')+' <strong>'+(tiene?'Con eso revisas si la base de tu programa está bien puesta.':medias?'Lo comparas con lo que ya tienes escrito y ves qué falta y qué sobra.':'Te llevas el primer borrador de tu programa.')+'</strong>';
  $('tlt').textContent=tiene?'dos horas para revisar tu programa':medias?'dos horas para retomar tu programa':'dos horas para tu primer borrador';$('sal').textContent=tiene?'Sales con una versión más clara de tu programa':medias?'Sales con la base para terminar tu programa':'Sales con el primer borrador de tu programa';$('des').textContent=tiene?'Con esa versión, el siguiente paso es mejorar el programa completo y':'Con ese borrador, el siguiente paso es convertirlo en un programa completo y empezar a';
  $('blp').textContent='Son tres partes, en este orden.';
  $('bl').innerHTML=T.slice(0,3).map((t,i)=>`<div><small>Parte ${i+1}</small><h3>${t.b}</h3><p>${t.d}</p></div>`).join('');
