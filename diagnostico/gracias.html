@@ -30,7 +30,7 @@ h2{font:400 clamp(32px,3.6vw,44px)/1.06 var(--serif)}#hora{font-size:21px;margin
 ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px clamp(24px,4vw,56px);margin-top:clamp(34px,4vw,48px)}li{display:flex;gap:16px}li svg{flex:none;width:30px;height:36px;fill:var(--teja);transform:rotate(12deg)}li:nth-child(even) svg{transform:rotate(12deg) scaleX(-1)}li b{display:block;font:400 28px/1.15 var(--serif);margin-bottom:4px}
 .fin{margin-top:40px;font-size:17px}
 @media(max-width:760px){.cta{font-size:15px;padding-inline:10px}.cta::after{margin-left:8px}.tar{grid-template-columns:1fr}.dib{order:-1;min-height:220px}ol{grid-template-columns:1fr}.con span{display:none}.con img{width:34px;height:34px}}
-</style></head><body>
+#nota b{font-weight:700;color:#0C3640}</style></head><body>
 <header><div class="w"><img class="lo" src="img/logo-1-de-infinitos.png" alt="1 de Infinitos"><div class="con"><img src="img/kate.webp" alt="Kate Hoyos"><img src="img/maria.webp" alt="María Santamarta"><span>Kate Hoyos × María Santamarta</span></div></div></header>
 <main class="w">
 <h1>Ya tienes tu plaza <b>en El puente</b></h1>
@@ -44,7 +44,7 @@ ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);ga
 <script>
 /* un grupo por fecha; si solo hay uno, el mismo enlace en las dos */
 const GRUPO={sab:'https://chat.whatsapp.com/DLuIa4Majz9CLKd2nHGm4k',mie:'https://chat.whatsapp.com/DLuIa4Majz9CLKd2nHGm4k'},DIA={sab:['Sábado 16 de enero','A las 10:00, hora de España'],mie:['Miércoles 20 de enero','A las 18:30, hora de España']};
-const $=i=>document.getElementById(i),pon=(d,f)=>{$('elige').hidden=!!d;$('listo').hidden=!d;if(d){$('dia').textContent=DIA[d][0];$('hora').textContent=DIA[d][1];if(GRUPO[d]){$('grupo').href=GRUPO[d];$('nota').textContent='Accede a la comunidad y entra en el grupo de tu taller, el del '+DIA[d][0].toLowerCase()+'. En el grupo se ve tu número. Si prefieres no entrar, el enlace del taller te llega por correo.'}else{$('grupo').textContent='Confirmar mi día por WhatsApp';$('grupo').href='https://wa.me/34633301867?text='+encodeURIComponent('Hola, acabo de reservar mi plaza en El puente. Voy el '+DIA[d][0].toLowerCase()+'.');$('nota').textContent='Se abre WhatsApp con el mensaje escrito y solo tienes que enviarlo. El enlace del taller te llega por correo.'}}if(f)(d?$('dia'):$('elige').querySelector('h2')).focus()};
+const $=i=>document.getElementById(i),pon=(d,f)=>{$('elige').hidden=!!d;$('listo').hidden=!d;if(d){$('dia').textContent=DIA[d][0];$('hora').textContent=DIA[d][1];if(GRUPO[d]){$('grupo').href=GRUPO[d];$('nota').innerHTML='<b>Accede a la comunidad y entra en el grupo de tu taller, el del '+DIA[d][0].toLowerCase()+'.</b> En el grupo se ve tu número. Si prefieres no entrar, el enlace del taller te llega por correo.'}else{$('grupo').textContent='Confirmar mi día por WhatsApp';$('grupo').href='https://wa.me/34633301867?text='+encodeURIComponent('Hola, acabo de reservar mi plaza en El puente. Voy el '+DIA[d][0].toLowerCase()+'.');$('nota').textContent='Se abre WhatsApp con el mensaje escrito y solo tienes que enviarlo. El enlace del taller te llega por correo.'}}if(f)(d?$('dia'):$('elige').querySelector('h2')).focus()};
 let g=null;try{g=localStorage.getItem('dia')}catch(e){}
 pon(DIA[g]?g:'');
 document.querySelectorAll('[data-dia]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('dia',b.dataset.dia)}catch(e){}pon(b.dataset.dia,1)});
