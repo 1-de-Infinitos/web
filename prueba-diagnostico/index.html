@@ -513,7 +513,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#taller"]'))ev['Pulsó ver el taller']='Sí'});
 const mezcla=n=>{const x=[...Array(n).keys()];for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
 const nuevo=()=>{pedido=alta=false;id=([...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''));turno=0;ultimo=hecho=frase='';ev={};a=[];ayuda='';at=META;txt='';orden=Q.map(q=>q.r?mezcla(q.o.length):q.ord||q.o.map((_,i)=>i))};
-function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="tope"><div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><span>${n<=T?`Pregunta ${n} de ${T}`:'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
+function cab(){const v=vis(),T=v.length,n=at<N?v.indexOf(at)+1:T+1;return `<div class="tope"><div class="barra"><i style="width:${Math.round(n/(T+1)*100)}%"></i></div><span>${n<=T?`Pregunta ${n} de ${T}`:at>N?'':'Opcional'}</span>${n>1?'<button id="atras">Volver</button>':''}</div>`}
 function pinta(foco){
  const c=$('q');$('tit').querySelector('em').textContent=eur(meta())+' € al mes';
  if(at<N){const q=Q[at];c.innerHTML=cab()+`<h2 tabindex="-1">${q.q}</h2><div class="ops${at===META?' metas':''}">${orden[at].filter(i=>!(at===11&&i>3&&sinCobrar())).map(i=>`<button data-i="${i}" aria-pressed="${a[at]===i}">${at===META?q.o[i].replace(/^(\S+ €) /,'<b>$1</b> '):opc(at,i)}</button>`).join('')}</div>`;
