@@ -64,6 +64,9 @@ body:has(#res[hidden]){display:flex;flex-direction:column;min-height:100svh}body
 /* pregunta del correo */
 #q .ya{font:500 15px/1.4 var(--mono);color:#B03A15;margin-bottom:14px}#q .que{font-size:21px;line-height:1.42;max-width:27em;margin:0 auto 24px;text-wrap:pretty}#q .que+h2{margin-bottom:18px}#q .que+h2 small{display:block;font-size:.55em;margin-top:.2em}
 .sino{grid-template-columns:1fr 1fr}.sino button{justify-content:center;text-align:center}@media(max-width:420px){.sino button{padding-inline:10px}}
+/* «Suena bien» manda (María, 1-ene): teja, flecha y halo hasta que se pulsa */
+.sino{grid-template-columns:1.35fr 1fr;align-items:stretch}#si[aria-pressed=false]{--pu:#C8441C;--ha:10px;background:linear-gradient(180deg,#D75528,#BD3D16);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 12px 26px -10px #C8441Ccc}#si[aria-pressed=false]::after{content:"→"}#no{background:#fff;border-color:#9DB6BD}
+@media(hover:hover){#si[aria-pressed=false]:hover{background:#A33412}}@media(prefers-reduced-motion:no-preference){#si[aria-pressed=false]{animation:pulsa 1.8s ease-out infinite}}@media(max-width:480px){.sino{grid-template-columns:1fr}}
 #pide{margin-top:26px;padding-top:24px;border-top:1.5px solid var(--linea)}#pide label{display:block;font:400 30px/1.1 var(--serif)}#pide .av{font:500 14px/1.4 var(--mono);color:#B03A15;margin:8px 0 16px}
 #pide input{width:100%;font:19px/1.3 var(--texto);color:inherit;background:var(--papel);border:1.5px solid var(--suave);border-radius:14px;padding:15px 16px;text-align:center}#pide .cta{width:100%;margin-top:12px}#pide .err{color:#9C3010;margin-top:8px;font-size:17px}
 #q .peq{font-size:16px;line-height:1.45;color:var(--suave);max-width:34em;margin:22px auto 0;text-wrap:pretty}#q .peq a{color:inherit}
